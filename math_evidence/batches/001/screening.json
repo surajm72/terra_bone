@@ -1,0 +1,116 @@
+{
+  "review_scope": "Bibliographic records, title pages, abstracts, dataset schemas, and targeted methods passages. This is preliminary source screening, not completed variable extraction or a formal risk-of-bias assessment.",
+  "sources": {
+    "D001": {
+      "study_design": "Administrative school and district census-style public-use collection",
+      "evidence_category": "descriptive_observational",
+      "unit_of_observation": "School or district; six school tables and one district table",
+      "identifiers": ["COMBOKEY", "LEAID", "SCHID"],
+      "linkability": "The school tables share COMBOKEY. Preserve identifiers as strings. A documented school-code crosswalk and time alignment are required before joining to Florida 2025 results.",
+      "limitations": ["Selected tables only; this is not the complete CRDC archive.", "Public-use student counts are perturbed for privacy. Reserve codes indicate missing, inapplicable, or suppressed values and must not become zero.", "School-level associations do not identify student-level causal effects.", "The source covers public schools; it does not represent every U.S. classroom."],
+      "reserve_codes": {"-3": "Processing Error", "-5": "Action Plan", "-6": "Force Certified", "-7": "Data are Indeterminable", "-9": "Not Applicable/Skipped", "-10": "Suppressed in Compliance with Executive Order", "-11": "Suppressed for Data Quality", "-13": "Missing DIND Skip Logic"},
+      "reserve_code_source": {"source_id": "D001_DOC1", "pdf_page": 12, "locator": "Table 1. Reserve Code Values"},
+      "rights_note": "Federal public-use data. Retain privacy protection and source reserve codes."
+    },
+    "D002": {
+      "study_design": "State assessment school aggregate results",
+      "evidence_category": "descriptive_observational",
+      "unit_of_observation": "School, plus a separate state-total row",
+      "identifiers": ["District Number", "School Number"],
+      "linkability": "Florida identifiers are not assumed to equal CRDC/NCES identifiers. A validated crosswalk is needed. The 2025 assessment and 2023-24 CRDC also describe different periods.",
+      "limitations": ["First-time test takers only, as stated in the workbook.", "An asterisk indicates suppression; percentages may not sum to 100 because of rounding.", "Exclude the state-total row from school-level analyses.", "One state and one assessment administration. Aggregate results alone do not establish causal effects."],
+      "source_locator": "Alg1 Sch worksheet, rows 1-6",
+      "rights_note": "Publicly downloadable state assessment results; no additional redistribution license is asserted."
+    },
+    "D003": {
+      "study_design": "Historical observational tutoring-system logs",
+      "evidence_category": "descriptive_observational",
+      "unit_of_observation": "Student problem-solving step",
+      "identifiers": ["Anon Student Id", "Row", "Problem Name", "Step Name"],
+      "linkability": "Anonymous student identifiers support within-dataset sequences, not joins to CRDC, Florida, or the papers' individual participants.",
+      "limitations": ["A historical software/classroom convenience sample, not a national probability sample.", "Hints, attempts, and response times are behavioral measures, not direct measures of motivation or boredom.", "The test, master, and submission files overlap; do not concatenate all files as independent observations.", "Do not use information recorded after an outcome as a predictor of that outcome."],
+      "rights_note": "Original Carnegie Learning/DataShop research data distributed by SIGKDD. Preserve attribution and consult the source's research-use terms before public redistribution.",
+      "terms_url": "https://www.kdd.org/kdd-cup/view/kdd-cup-2010-student-performance-evaluation/Rules"
+    },
+    "P001": {
+      "study_design": "Randomized educational-software evaluation across two student cohorts",
+      "evidence_category": "randomized_intervention",
+      "causal_interpretation": "Potential causal estimates apply to the assigned software packages and study populations, not every component of the packages.",
+      "limitations": ["Separate the Algebra I analyses from reading and sixth-grade mathematics.", "Implementation experience and software usage are not necessarily independently randomized."],
+      "review_locators": ["Title page: PDF page 2", "Findings for Algebra I products: report pages 32-36", "Product-specific Algebra I findings: report pages 48-50"],
+      "rights_note": "The report identifies itself as public domain."
+    },
+    "P002": {
+      "study_design": "Regression discontinuity around the double-dose assignment threshold",
+      "evidence_category": "quasi_experimental",
+      "causal_interpretation": "A local policy effect near the threshold, conditional on the regression-discontinuity assumptions. The intervention changes instructional time, peers, and pedagogy together.",
+      "limitations": ["Does not isolate extra time from peer composition or pedagogical changes.", "Chicago policy context; local effects need not generalize to every U.S. student.", "The acquired file is a 2014 working paper, not the 2015 journal version."],
+      "review_locators": ["Abstract: PDF page 2"],
+      "rights_note": "Copyrighted working paper made publicly downloadable by NBER; retain for this private research library."
+    },
+    "P003": {
+      "study_design": "Quasi-experimental analysis of policy-induced changes in algebra timing across cohorts",
+      "evidence_category": "quasi_experimental",
+      "causal_interpretation": "Policy-based estimates depend on comparability across cohorts and assumptions about concurrent changes. They are not estimates from random assignment of each student's course timing.",
+      "limitations": ["Placement and teacher assignments changed together.", "One district policy setting.", "The acquired CALDER working paper may differ from later publications."],
+      "review_locators": ["Abstract: PDF page 5", "Data and methodology: report page 8 onward"],
+      "rights_note": "Publicly archived CALDER working paper; no unrestricted redistribution license is asserted."
+    },
+    "P004": {
+      "study_design": "School-randomized trial of access to an online Algebra I course",
+      "evidence_category": "randomized_intervention",
+      "causal_interpretation": "The assigned offer/access package can support causal estimates for the trial population. This is not the same contrast as online versus face-to-face credit recovery in P005.",
+      "limitations": ["Focus on algebra-ready eighth graders in Maine and Vermont schools with limited local course access.", "Course knowledge and later course taking are different outcomes."],
+      "review_locators": ["Title and recommended citation: PDF pages 2-3", "Executive summary and research design sections"],
+      "rights_note": "The report identifies itself as public domain."
+    },
+    "P005": {
+      "study_design": "Student-randomized online versus face-to-face summer credit-recovery trial",
+      "evidence_category": "randomized_intervention",
+      "causal_interpretation": "Assignment identifies the effect of the course-delivery packages in the participating credit-recovery population. Engagement and teacher-support measures require separate analysis before calling them causal mediators.",
+      "limitations": ["Students had already failed ninth-grade Algebra I.", "Seventeen Chicago public high schools; summer 2011 and 2012.", "The acquired document is the original 2016 research brief, not a later journal article."],
+      "review_locators": ["Design, sample, and assignment: PDF page 2", "Classroom experience measures: PDF page 8"],
+      "rights_note": "Publicly downloadable AIR research brief; no unrestricted redistribution license is asserted."
+    },
+    "P006": {
+      "study_design": "Interrupted time-series cohort design with multiple comparisons",
+      "evidence_category": "quasi_experimental",
+      "causal_interpretation": "A policy analysis requiring assumptions about pre/post cohorts and concurrent reforms. Algebra and English requirements were part of the same policy change.",
+      "limitations": ["Do not assign the entire policy effect to Algebra I access alone.", "Chicago setting; effects may differ by entering achievement and school context."],
+      "review_locators": ["Abstract, authors, year, and DOI: PDF page 1"],
+      "rights_note": "Copyrighted journal article hosted by the authors' institution; retain for this private research library."
+    },
+    "P007": {
+      "study_design": "Two classroom experiments with randomized worked-example conditions",
+      "evidence_category": "randomized_intervention",
+      "causal_interpretation": "Estimates concern the assigned worked-example and explanation conditions and the measured algebra skills. Conceptual and procedural outcomes must remain separate.",
+      "limitations": ["Short instructional units and specific equation-solving tasks.", "Do not assume an effect on conceptual knowledge equals an effect on course passing or statewide scores."],
+      "review_locators": ["Citation and title: PDF page 1", "Abstract and experimental conditions: PDF page 2"],
+      "rights_note": "Author manuscript archived in ERIC; no unrestricted redistribution license is asserted."
+    },
+    "P008": {
+      "study_design": "Nonrandomized school-level delayed-treatment comparison with covariate adjustment",
+      "evidence_category": "quasi_experimental",
+      "causal_interpretation": "Adjusted group differences remain vulnerable to selection. The current study should not be labeled randomized because the introduction discusses earlier randomized experiments.",
+      "limitations": ["Treatment schools were assigned until the target teacher count was reached.", "Treatment and control schools differed in demographics; some treatment teachers had prior exposure.", "Complete-case analyses exclude students missing assessments."],
+      "review_locators": ["Current study assignment: PDF page 11", "Complete cases and demographic differences: PDF page 12", "Intervention and measures: PDF page 13"],
+      "rights_note": "In-press author manuscript; no unrestricted redistribution license is asserted."
+    },
+    "P009": {
+      "study_design": "Preregistered student-randomized trial in a nationally sampled public-high-school population",
+      "evidence_category": "randomized_intervention",
+      "causal_interpretation": "The intervention assignment can support causal estimates for the stated outcomes. Peer norms and school characteristics examined as moderators were not themselves randomly assigned.",
+      "limitations": ["Core grades and advanced mathematics enrollment are not isolated Algebra I test scores.", "Do not turn an interaction with peer norms into a standalone causal effect of peer norms."],
+      "review_locators": ["Abstract and study design: PDF pages 1-2", "Methods and preregistration sections"],
+      "rights_note": "Open-access Nature article; preserve the license and attribution in the source PDF."
+    },
+    "P010": {
+      "study_design": "Observational affect and behavior analyses across three learning environments",
+      "evidence_category": "associational_background",
+      "causal_interpretation": "Associations and affect transitions generate measurement ideas, not causal effect estimates for U.S. Algebra I classrooms.",
+      "limitations": ["The algebra environment is Aplusix with Philippine high-school students.", "The U.S. sample concerns college computer-literacy tutoring.", "Use as background on engagement constructs, not direct U.S. Algebra I evidence."],
+      "review_locators": ["Abstract: PDF page 1", "Learning environments: PDF page 8", "U.S. study methods: PDF pages 9-11", "Aplusix sample: PDF page 13"],
+      "rights_note": "Author-hosted manuscript; no unrestricted redistribution license is asserted."
+    }
+  }
+}

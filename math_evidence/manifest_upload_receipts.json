@@ -1,0 +1,41 @@
+{
+  "uploaded_at": "2026-11-30T17:18:49.925098+00:00",
+  "snapshots": [
+    {
+      "bucket": "alg_datasets",
+      "object_path": "manifests/batch_001/2786de3bab848b59e27d36b725587e53598237ef0ef88f124e86a596aa5b9095/manifest.json",
+      "storage_uri": "supabase://alg_datasets/manifests/batch_001/2786de3bab848b59e27d36b725587e53598237ef0ef88f124e86a596aa5b9095/manifest.json",
+      "sha256": "2786de3bab848b59e27d36b725587e53598237ef0ef88f124e86a596aa5b9095",
+      "bytes": 117186,
+      "status": "uploaded",
+      "verified": true
+    },
+    {
+      "bucket": "alg_research",
+      "object_path": "manifests/batch_001/2786de3bab848b59e27d36b725587e53598237ef0ef88f124e86a596aa5b9095/manifest.json",
+      "storage_uri": "supabase://alg_research/manifests/batch_001/2786de3bab848b59e27d36b725587e53598237ef0ef88f124e86a596aa5b9095/manifest.json",
+      "sha256": "2786de3bab848b59e27d36b725587e53598237ef0ef88f124e86a596aa5b9095",
+      "bytes": 117186,
+      "status": "uploaded",
+      "verified": true
+    },
+    {
+      "bucket": "alg_datasets",
+      "object_path": "manifests/batch_001/38ba0396828d8ff30d9dba13ebafb1aaf9732ac0e8de4291d4c3d15c5a061a81/MANIFEST.md",
+      "storage_uri": "supabase://alg_datasets/manifests/batch_001/38ba0396828d8ff30d9dba13ebafb1aaf9732ac0e8de4291d4c3d15c5a061a81/MANIFEST.md",
+      "sha256": "38ba0396828d8ff30d9dba13ebafb1aaf9732ac0e8de4291d4c3d15c5a061a81",
+      "bytes": 8150,
+      "status": "uploaded",
+      "verified": true
+    },
+    {
+      "bucket": "alg_research",
+      "object_path": "manifests/batch_001/38ba0396828d8ff30d9dba13ebafb1aaf9732ac0e8de4291d4c3d15c5a061a81/MANIFEST.md",
+      "storage_uri": "supabase://alg_research/manifests/batch_001/38ba0396828d8ff30d9dba13ebafb1aaf9732ac0e8de4291d4c3d15c5a061a81/MANIFEST.md",
+      "sha256": "38ba0396828d8ff30d9dba13ebafb1aaf9732ac0e8de4291d4c3d15c5a061a81",
+      "bytes": 8150,
+      "status": "uploaded",
+      "verified": true
+    }
+  ]
+}
