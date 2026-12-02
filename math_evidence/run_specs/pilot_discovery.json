@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "name": "algebra-pilot-discovery",
+  "mode": "discovery",
+  "inputs": {
+    "manifest": "../batches/001/manifest.json",
+    "data_root": "..",
+    "source_ids": ["D002", "D003", "P005", "D002_DOC1"]
+  },
+  "scope": {
+    "description": "First-pass taxonomy discovery spanning school aggregates, student tutor events, and a published Algebra I study. Sampling is for pipeline validation.",
+    "inclusion_criteria": [
+      "Only the explicitly selected manifest sources and partitions are eligible.",
+      "Extract Algebra I performance measures and engagement measures or explicitly labeled behavioral proxies.",
+      "Use the Florida fact sheet to interpret the Florida results, rather than treating documentation as an independent study."
+    ],
+    "exclusion_criteria": [
+      "Do not join anonymous tutor students to school aggregates or paper participants.",
+      "Exclude overlapping KDD master and test partitions from the training sample.",
+      "Do not infer missing numerical results, equate distinct outcome measures, or infer causal effects from descriptive records."
+    ],
+    "outcome_families": ["performance", "engagement"]
+  },
+  "sampling": {
+    "D002": {"method": "all", "partition": null},
+    "D003": {
+      "method": "hash_sample",
+      "partition": "algebra_2005_2006_train.txt",
+      "unit": "student",
+      "id_field": "Anon Student Id",
+      "max_units": 100,
+      "seed": 42
+    },
+    "P005": {"method": "all", "partition": null},
+    "D002_DOC1": {"method": "all", "partition": null}
+  },
+  "extraction": {
+    "version": "pilot-v1",
+    "settings": {
+      "preserve_raw_values": true,
+      "preserve_missing_and_suppression_codes": true,
+      "require_source_locators": true,
+      "preserve_observation_level_and_record_kind": true,
+      "keep_outcome_measures_distinct": true,
+      "unresolved_mappings": "flag_for_review"
+    }
+  },
+  "model": null,
+  "prompts": [],
+  "code": {"version": "run-spec-v1", "files": []},
+  "taxonomy": null,
+  "outputs": [
+    {"name": "taxonomy_candidate", "description": "Proposed variables, categories, aliases, and supporting evidence.", "required": true},
+    {"name": "review_report", "description": "Ambiguities, proposed merges and splits, and extraction or coverage issues.", "required": true}
+  ]
+}

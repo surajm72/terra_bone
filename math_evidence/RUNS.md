@@ -1,0 +1,167 @@
+# Evidence pipeline run specifications
+
+`runs.py` implements the first pipeline layer: select source files, verify their
+bytes, freeze a reproducible input contract, and record a run's lifecycle and
+outputs. It uses Python 3.9+ and the standard library on macOS/Linux. Commands
+return JSON; errors return JSON on stderr and a nonzero exit code.
+
+This layer works locally and makes no network requests or model calls. It does
+not yet extract evidence, execute sampling rules, discover a taxonomy, or build
+a dataset. Supabase bucket/object references are retained from the manifest;
+database persistence is a later layer.
+
+## Prepare the pilot
+
+From the repository root:
+
+```sh
+python3 math_evidence/runs.py validate math_evidence/run_specs/pilot_discovery.json
+python3 math_evidence/runs.py create math_evidence/run_specs/pilot_discovery.json
+```
+
+The pilot selects D002 (Florida school results), D003 (KDD tutor records), P005
+(the credit-recovery study), and D002_DOC1 (Florida assessment documentation).
+The full original files are hash-checked. D003's future extraction is restricted
+to the training partition and a seeded sample of at most 100 distinct students.
+The other sources use all of the selected file. The sample is for pipeline
+validation and is not a representative U.S. sample.
+
+Paths inside a spec resolve relative to that spec's directory. Source cache paths
+resolve relative to `inputs.data_root`, matching the manifest's
+`local_path_relative_to_math_evidence` convention. The CLI itself can be invoked
+from any working directory by supplying its absolute path and the spec path.
+
+Model and prompt configuration is intentionally unset in the pilot because
+extraction and discovery have not been implemented. A spec can be valid and
+its inputs `prepared` while `execution_configured` is false. Starting that run
+is blocked. Later, edit the original spec to select a model and real prompt
+files, then create a new frozen run. Never edit a frozen snapshot.
+
+## What a spec records
+
+| Field | Contract |
+| --- | --- |
+| `schema_version`, `name`, `mode` | Versioned contract and a `discovery` or `application` run. |
+| `inputs` | Manifest path, local raw-file root, and an explicit unique list of source IDs. No implicit source expansion. |
+| `scope` | Description, inclusion/exclusion criteria, and performance/engagement outcome families. Criteria are instructions for the later extractor, not executable filters in this layer. |
+| `sampling` | One explicit policy for each selected source, including archive partition and any sample unit, ID field, limit, and seed. |
+| `extraction` | Versioned extraction settings, retained verbatim for the future readers. |
+| `model` | `null` while planning, or `{ "provider": "...", "model_id": "...", "parameters": {} }`. Use a versioned model ID when the provider offers one. Credentials belong in the environment, outside run files. |
+| `prompts` | A list of `{ "name": "...", "version": "...", "path": "..." }`. Exact prompt bytes are archived and hashed. |
+| `code` | A declared code version and additional source-file paths. The run CLI and its local storage module are always archived; include all future pipeline modules and dependency lockfiles in `code.files`. |
+| `taxonomy` | `null` for discovery; a finalized version and exact file hash for application. |
+| `outputs` | Named expected artifacts, descriptions, and whether each is required before completion. Multiple files may be registered under a name. |
+
+Unknown fields, duplicate JSON keys/IDs, nonfinite numbers, invalid sample
+settings, missing files, and mismatched source hashes/sizes are rejected. Raw
+cache paths cannot escape their configured root, including through symlinks.
+
+Sampling policies are `{"method": "all", "partition": null}` or:
+
+```json
+{
+  "method": "hash_sample",
+  "partition": "algebra_2005_2006_train.txt",
+  "unit": "student",
+  "id_field": "Anon Student Id",
+  "max_units": 100,
+  "seed": 42
+}
+```
+
+The contract for the later sampler is: rank distinct nonmissing unit IDs by
+SHA-256 of the UTF-8 canonical JSON array `[seed, unit_id]`, breaking ties by
+the original string ID; take the first `max_units` IDs, then retain all their
+rows within the selected partition. Canonical JSON uses no extra whitespace
+and preserves Unicode characters. ID strings must preserve source spelling.
+This defines the intended sample without treating individual rows as independent
+students. Sampling execution and ID/partition checks belong to the extraction
+layer and are not claimed by `validate`.
+
+For application, `taxonomy` must contain `path`, `version`, and the file's
+64-character lowercase `sha256`. Its JSON must include matching `version` and
+`"status": "finalized"`. This checks the version/finalization envelope;
+validation of the taxonomy's scientific contents belongs to its future layer.
+The taxonomy's exact bytes are copied into the run, so edits to its original
+file cannot silently change an application run.
+
+## Frozen run records
+
+Creation prints the run directory. It contains:
+
+```text
+run.lock.json          Immutable definition, full fingerprint, source hashes,
+                      code/prompt/taxonomy hashes, and Python runtime version.
+snapshots/spec.json   Exact original run specification.
+snapshots/manifest.json
+snapshots/code/       Exact local code bytes, including uncommitted edits.
+snapshots/prompts/    Prompt bytes, when configured.
+snapshots/taxonomy/   Finalized taxonomy bytes, for application runs.
+state.json            Status, attempts, event history, and output receipts.
+locations.json        Local raw-file cache root; excluded from run identity.
+outputs/              Registered, content-addressed artifact copies.
+```
+
+Run IDs derive from the full input contract, including snapshots and the Python
+runtime. Repeating `create` with identical inputs reuses the existing record
+without resetting status, attempts, or outputs. Changing the manifest, selected
+sources, settings, prompts, taxonomy, code, or runtime creates a different ID.
+Raw source files stay in the existing cache rather than being duplicated.
+
+`runs/` is Git-ignored. Back up run directories separately if they need to survive
+loss of the local workspace. Fingerprints detect accidental changes; these are
+not digitally signed or tamper-proof audit records. A versioned model ID and
+frozen settings also do not guarantee identical future model responses.
+
+## Inspect, verify, and record work
+
+Replace `/path/to/run` with the directory returned by `create`:
+
+```sh
+python3 math_evidence/runs.py show /path/to/run
+python3 math_evidence/runs.py verify /path/to/run
+python3 math_evidence/runs.py verify /path/to/run --data-root /path/to/relocated/cache
+```
+
+`show` checks the frozen snapshots. `verify` additionally hashes the selected
+raw files and all registered output copies. A relocated cache must contain the
+same relative paths and exact bytes. Its original manifest/spec files and live
+prompt/taxonomy files are no longer needed to inspect a frozen run.
+
+The lifecycle is `prepared -> running -> completed` or
+`prepared -> running -> failed -> running`. A failed run requires a reason;
+each restart increments the attempt counter. Completion is terminal. A run
+cannot complete until every required output has been registered and its copied
+bytes verified. These commands record lifecycle events; they do not start an
+extractor or run a model:
+
+```sh
+python3 math_evidence/runs.py status /path/to/run running
+python3 math_evidence/runs.py record-output /path/to/run taxonomy_candidate /path/to/taxonomy_candidate.json
+python3 math_evidence/runs.py record-output /path/to/run review_report /path/to/review_report.json
+python3 math_evidence/runs.py status /path/to/run completed
+```
+
+For a failure:
+
+```sh
+python3 math_evidence/runs.py status /path/to/run failed --message "Reader failed on a source partition."
+```
+
+Registering identical bytes under the same output name is idempotent. Artifacts
+are copied before recording their receipts; changing the original output file
+afterward does not change the run. File locks serialize concurrent creates and
+state updates, and JSON state is replaced atomically. Worker scheduling and
+execution checkpointing are later work. Completion checks the artifact contract
+and file integrity, not the scientific correctness of artifact contents.
+
+## Verification
+
+```sh
+python3 -m unittest discover -s math_evidence -p 'test_*.py' -v
+```
+
+Tests use temporary fixture evidence and make no network or model calls. They
+cover input drift, snapshot integrity, application taxonomy pinning, run identity,
+concurrent creation, lifecycle/retry rules, output deduplication, relocation,
+and CLI behavior, alongside the existing collection tests.
