@@ -1,0 +1,153 @@
+# Algebra I taxonomy structure and discovery method
+
+Planning checkpoint: December 2, 2026, America/Los_Angeles.
+
+Status: draft design. The structure below and the
+[empty seed](../taxonomies/empty.json) are starting artifacts for review.
+Taxonomy validation, change application, model prompts, and discovery execution
+have not been implemented.
+
+Discovery will accept a base taxonomy, which can be empty, and produce a new
+candidate version. It will read evidence, compare meanings, and record proposed
+changes while processing the selected sources. The input taxonomy remains
+fixed; intermediate changes belong to a working candidate and its checkpoints.
+
+This expands the [pipeline roadmap](PIPELINE.md) and complements the
+[extraction plan](EVIDENCE_EXTRACTION.md). Extraction and discovery can run in
+successive batches, with distinct outputs: extracted evidence retains source
+meanings and values, while discovery proposes canonical definitions and
+mappings. Extraction coverage must not be limited to variables already present
+in the working taxonomy.
+
+## Base structure
+
+The taxonomy schema defines the permitted structure before discovery. Discovery
+populates and revises its contents. Changes to the schema itself require an
+explicit schema version change.
+
+The initial document is:
+
+```json
+{
+  "schema_version": 1,
+  "taxonomy_id": "us-algebra-i",
+  "version": "seed-v1",
+  "status": "seed",
+  "base_version": null,
+  "outcome_families": ["performance", "engagement"],
+  "variables": []
+}
+```
+
+`taxonomy_id` identifies the taxonomy across versions. `version` identifies a
+particular artifact; `base_version` records its predecessor where applicable.
+The run contract will additionally pin the input artifact's file hash.
+
+The proposed taxonomy lifecycle is `seed`, `candidate`, and `finalized`.
+These are distinct from the processing run's lifecycle. Only finalized versions
+can be used for application. An empty seed supplies the structure and the
+established outcome families without predeclaring discovered variables.
+
+## Variable definitions
+
+Each variable should have a stable ID that survives a rename. The following
+fields describe the intended contract; their exact JSON shapes and validation
+rules remain to be implemented.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable variable identifier, separate from its editable name. |
+| `name` | Canonical name. |
+| `definition` | Meaning and inclusion or exclusion boundaries. |
+| `data_type` | Proposed choices: continuous numeric, integer, boolean, categorical, ordinal, text, datetime, or unresolved while discovery is in progress. |
+| `unit` | Measurement unit where relevant; distinguish unknown from not applicable. |
+| `measurement_context` | Instrument, aggregation, denominator, scale, or other conditions needed to interpret and compare the measurement. |
+| `outcome_family` | Performance or engagement where supported; otherwise unset. This does not permanently assign the variable to X or Y. |
+| `observation_levels` | Levels supported by its evidence, retaining measurement differences between levels. |
+| `categories` | Stable category IDs, canonical labels, definitions, and explicit ordering for ordinal variables. Numeric variables do not enumerate every possible number. |
+| `aliases` | Alternate variable labels with scope and supporting evidence. Category aliases belong to the relevant category. |
+| `evidence_refs` | References to extracted definitions, fields, passages, and measurements supporting this variable. |
+| `review_status` | Whether the definition or change is provisional, reviewed, or unresolved. |
+
+Aliases need their original label, relevant source or context restrictions, and
+supporting evidence. Similar spelling alone does not establish an alias.
+Measurement conversions require explicit transformations and must not be
+represented as simple label aliases. Different instruments or aggregation levels
+can describe related concepts while requiring distinct variable definitions.
+
+## Associated discovery artifacts
+
+Keep the taxonomy, source mappings, and change history distinguishable:
+
+| Artifact | Responsibility |
+| --- | --- |
+| Candidate taxonomy | Current proposed canonical variables, types, units, categories, and aliases. |
+| Source mappings | Links from original fields and values to proposed canonical IDs, including scope, evidence, transformations, and unresolved matches. |
+| Change proposals and decisions | Requested changes, their rationale, supporting evidence, review state, and recorded decisions. |
+| Checkpoint and review report | Working state, processed evidence, unresolved items, and information needed to resume or review. |
+
+Mappings use stable IDs rather than copying editable names. Merging or splitting
+definitions must preserve identifier lineage and record the affected mappings.
+The observation values themselves remain in the evidence or dataset artifacts.
+
+## Discovery loop
+
+1. Load and verify the selected base taxonomy and input manifest. Create a
+   working candidate that records its base version.
+2. Read the next evidence batch. Preserve the extracted source fields,
+   definitions, values, populations, measurement context, and source locations.
+3. Compare candidate concepts with the working taxonomy. Check definitions,
+   measurement context, units, observation level, and category meanings as well
+   as labels. An existing approved mapping may be reused within its scope.
+4. Produce explicit proposals: match an existing definition, add a variable,
+   add a category, add an alias, revise a definition, merge, split, or leave an
+   item unresolved. Each proposal identifies its evidence and rationale.
+5. Validate proposal structure and references in code. Record provisional
+   additions in the candidate. Ambiguous equivalences, merges, splits, and
+   changes that alter existing meanings become review items before affected
+   mappings are accepted. Model similarity alone does not approve a change.
+6. Save a checkpoint of the candidate, proposals, mappings, and processed
+   evidence so the run can resume and decisions can be inspected.
+7. After processing the selected inputs, reconcile the complete candidate and
+   revisit earlier mappings affected by later discoveries. Reaching the end of
+   the input does not by itself resolve outstanding semantic conflicts.
+8. Review the candidate and record accept, rename, merge, split, or reject
+   decisions. Finalize a new version once required definitions and conflicts
+   have been addressed; remaining unmapped evidence stays explicitly unresolved.
+
+For the first pass, review the proposed taxonomy before application. Working
+candidate updates are provisional and must not silently overwrite finalized
+definitions. Preserve model and prompt versions alongside the evidence and
+decision records.
+
+## Discovery and analysis
+
+The loop grows the vocabulary and source mappings while files are processed.
+Estimating associations or causal effects is separate analytical work. A paper
+can supply a reported estimate as evidence, but discovering a variable or alias
+does not estimate its effect on performance or engagement.
+
+After review, application uses the finalized taxonomy across the selected
+evidence to build a consistent dataset. This ensures that records processed
+early and late in discovery use the same approved definitions and mappings.
+
+## Run integration
+
+Add an optional `base_taxonomy` reference to discovery's run specification,
+pinning its path, version, and hash. Use the empty seed for the first run and a
+previous finalized version for subsequent discovery runs. Preserve existing
+run-specification compatibility and frozen records when adding this capability.
+
+The existing `taxonomy` reference remains the finalized taxonomy required for
+application. Current code requires `taxonomy: null` during discovery and has no
+`base_taxonomy` input yet; the new seed cannot currently be used as a discovery
+input through the CLI.
+
+## Next implementation milestone
+
+Implement the taxonomy contract and its validators, then exercise the proposal
+and mapping rules on a small set of hand-checked examples: a new categorical
+variable, a new category, a supported alias, and an ambiguous match. Use those
+examples alongside the extraction record examples to establish the boundary
+between source evidence and canonical meanings before implementing the full
+readers and discovery loop.

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "taxonomy_id": "us-algebra-i",
+  "version": "seed-v1",
+  "status": "seed",
+  "base_version": null,
+  "outcome_families": ["performance", "engagement"],
+  "variables": []
+}

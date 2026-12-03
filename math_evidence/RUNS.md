@@ -10,6 +10,13 @@ not yet extract evidence, execute sampling rules, discover a taxonomy, or build
 a dataset. Supabase bucket/object references are retained from the manifest;
 database persistence is a later layer.
 
+The [pipeline roadmap](plans/PIPELINE.md) records the overall goal, design
+decisions, and implementation status. The
+[evidence extraction plan](plans/EVIDENCE_EXTRACTION.md) records the proposed
+next stage. The [taxonomy discovery design](plans/TAXONOMY_DISCOVERY.md) describes
+the draft base structure and update loop; discovery execution and base-taxonomy
+input support are not implemented yet.
+
 ## Prepare the pilot
 
 From the repository root:
