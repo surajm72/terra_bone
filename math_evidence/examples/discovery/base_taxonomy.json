@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "taxonomy_id": "synthetic-example",
+  "version": "example-v1",
+  "status": "finalized",
+  "base_version": null,
+  "outcome_families": [
+    "performance",
+    "engagement"
+  ],
+  "variables": [
+    {
+      "id": "example_instructional_format",
+      "name": "instructional_format",
+      "definition": "Instructional delivery format in this synthetic example.",
+      "data_type": "categorical",
+      "role": "context",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "measurement_context": {
+        "concept": "synthetic instructional format"
+      },
+      "outcome_family": null,
+      "observation_levels": [
+        "student"
+      ],
+      "categories": [
+        {
+          "id": "example_online",
+          "label": "online",
+          "order": null,
+          "aliases": [
+            {
+              "label": "Online",
+              "source_id": null,
+              "evidence_refs": [
+                "synthetic_example_review"
+              ],
+              "review_status": "reviewed"
+            }
+          ],
+          "evidence_refs": [
+            "synthetic_example_review"
+          ],
+          "review_status": "reviewed"
+        },
+        {
+          "id": "example_in_person",
+          "label": "in_person",
+          "order": null,
+          "aliases": [
+            {
+              "label": "Face-to-face",
+              "source_id": null,
+              "evidence_refs": [
+                "synthetic_example_review"
+              ],
+              "review_status": "reviewed"
+            },
+            {
+              "label": "In person",
+              "source_id": null,
+              "evidence_refs": [
+                "synthetic_example_review"
+              ],
+              "review_status": "reviewed"
+            }
+          ],
+          "evidence_refs": [
+            "synthetic_example_review"
+          ],
+          "review_status": "reviewed"
+        }
+      ],
+      "aliases": [
+        {
+          "label": "Delivery mode",
+          "source_id": null,
+          "evidence_refs": [
+            "synthetic_example_review"
+          ],
+          "review_status": "reviewed"
+        }
+      ],
+      "evidence_refs": [
+        "synthetic_example_review"
+      ],
+      "review_status": "reviewed",
+      "record_kinds": [
+        "source_row"
+      ]
+    }
+  ]
+}

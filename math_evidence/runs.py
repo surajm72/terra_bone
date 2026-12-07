@@ -8,6 +8,7 @@ Run `python3 math_evidence/runs.py --help` for the command-line interface.
 import argparse
 import fcntl
 import hashlib
+import importlib.metadata
 import json
 import math
 import os
@@ -155,10 +156,12 @@ def no_credentials(value):
 
 
 def validate_spec(spec):
-    object_fields(spec, ("schema_version", "name", "mode", "inputs", "scope", "sampling",
-                         "extraction", "model", "prompts", "code", "taxonomy", "outputs"), "Run spec")
-    if type(spec["schema_version"]) is not int or spec["schema_version"] != SCHEMA_VERSION:
+    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3):
         raise RunError("Unsupported run spec schema_version.")
+    fields = ("schema_version", "name", "mode", "inputs", "scope", "sampling",
+              "extraction", "model", "prompts", "code", "taxonomy", "outputs")
+    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",)}[spec["schema_version"]]
+    object_fields(spec, fields + extra, "Run spec")
     text_value(spec["name"], "name", identifier=True)
     if spec["mode"] not in ("discovery", "application"):
         raise RunError("mode must be discovery or application.")
@@ -241,6 +244,14 @@ def validate_spec(spec):
         names.add(output["name"])
     if not any(output["required"] for output in spec["outputs"]):
         raise RunError("Declare at least one required output.")
+    if spec["schema_version"] == 2:
+        from taxonomy import validate_discovery_config
+        if spec["mode"] != "discovery" or spec["model"] is not None or spec["prompts"]:
+            raise RunError("Run spec v2 executes deterministic dataset discovery; use discovery mode with model: null and prompts: [].")
+        validate_discovery_config(spec["discovery"], inputs["source_ids"])
+    if spec["schema_version"] == 3:
+        from paper_records import validate_paper_config
+        validate_paper_config(spec)
     no_credentials(spec)
     return spec
 
@@ -263,6 +274,8 @@ def contained_file(base, reference):
 
 
 def readiness(spec):
+    if spec["schema_version"] == 2:
+        return []
     issues = []
     if spec["model"] is None:
         issues.append("Select a model provider, a versioned model_id, and parameters.")
@@ -306,12 +319,17 @@ def prepare(spec_path):
         if file_hash(path) != (checksum, size):
             raise RunError("Source {} does not match its manifest hash and size.".format(source_id))
         bucket, object_path = acquisition.get("bucket"), acquisition.get("object_path")
-        text_value(bucket, "source bucket", identifier=True)
-        text_value(object_path, "source object_path")
+        local_origin = spec["schema_version"] in (2, 3) and acquisition.get("origin") == "local"
+        if local_origin:
+            if bucket is not None or object_path is not None:
+                raise RunError("Local source metadata must not claim a Supabase bucket or object path.")
+        else:
+            text_value(bucket, "source bucket", identifier=True)
+            text_value(object_path, "source object_path")
         sources.append({"source_id": source_id, "title": source.get("title"),
                         "sha256": checksum, "bytes": size, "cache_path": reference,
                         "bucket": bucket, "object_path": object_path,
-                        "storage_uri": "supabase://{}/{}".format(bucket, object_path)})
+                        "storage_uri": None if local_origin else "supabase://{}/{}".format(bucket, object_path)})
     snapshots = {}
     assets = []
 
@@ -321,11 +339,16 @@ def prepare(spec_path):
         assets.append({"kind": kind, "name": name, "version": version, "path": destination,
                        "sha256": digest_bytes(content), "bytes": len(content)})
 
-    add_asset("spec", "run_spec", str(SCHEMA_VERSION), spec_bytes, ".json", "snapshots/spec.json")
+    add_asset("spec", "run_spec", str(spec["schema_version"]), spec_bytes, ".json", "snapshots/spec.json")
     add_asset("manifest", "source_manifest", str(manifest.get("schema_version", "unknown")), manifest_bytes, ".json",
               "snapshots/manifest.json")
     # Always archive the code implementing this contract, including dirty edits.
     code_paths = [Path(__file__).resolve(), ROOT / "storage.py"]
+    if spec["schema_version"] == 2:
+        code_paths.extend(ROOT / name for name in ("discover.py", "dataset_readers.py", "taxonomy.py", "evidence_confidence.py", "requirements-discovery.txt"))
+    if spec["schema_version"] == 3:
+        code_paths.extend(ROOT / name for name in ("papers.py", "paper_reader.py", "paper_records.py", "paper_api.py",
+                                                  "evidence_confidence.py", "taxonomy.py", "requirements-papers.txt"))
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
         if path not in code_paths:
@@ -347,9 +370,34 @@ def prepare(spec_path):
         if not isinstance(taxonomy, dict) or taxonomy.get("status") != "finalized" or taxonomy.get("version") != reference["version"]:
             raise RunError("Application requires a finalized taxonomy with the pinned version.")
         add_asset("taxonomy", "taxonomy", reference["version"], content, ".json")
+    dependencies = "Python standard library only"
+    if spec["schema_version"] in (2, 3):
+        from taxonomy import validate_taxonomy
+        reference = spec["discovery" if spec["schema_version"] == 2 else "paper_discovery"]["base_taxonomy"]
+        content = local_file(base, reference["path"]).read_bytes()
+        base_taxonomy = validate_taxonomy(parse_json(content))
+        if digest_bytes(content) != reference["sha256"] or base_taxonomy["version"] != reference["version"]:
+            raise RunError("Base taxonomy does not match its pinned hash and version.")
+        add_asset("base_taxonomy", "base_taxonomy", reference["version"], content, ".json")
+        dependencies = {}
+        if spec["schema_version"] == 2 and any(reader["format"] == "florida_xls" for reader in spec["discovery"]["readers"].values()):
+            try:
+                dependencies["xlrd"] = importlib.metadata.version("xlrd")
+            except importlib.metadata.PackageNotFoundError:
+                raise RunError("Install requirements-discovery.txt in your Python environment to read legacy Excel.") from None
+            if dependencies["xlrd"] != "2.0.2":
+                raise RunError("Use the pinned xlrd==2.0.2 from requirements-discovery.txt.")
+        if spec["schema_version"] == 3:
+            for package in ("pdfplumber", "pdfminer.six", "Pillow", "pypdfium2", "charset-normalizer", "cryptography", "cffi", "pycparser"):
+                try:
+                    dependencies[package] = importlib.metadata.version(package)
+                except importlib.metadata.PackageNotFoundError:
+                    raise RunError("Install requirements-papers.txt in your Python environment.") from None
+            if dependencies["pdfplumber"] != "0.11.9":
+                raise RunError("Use the pinned pdfplumber==0.11.9 from requirements-papers.txt.")
     definition = {"spec": spec, "sources": sources, "assets": assets,
                   "runtime": {"python": platform.python_version(), "implementation": platform.python_implementation(),
-                              "platform": sys.platform, "dependencies": "Python standard library only"}}
+                              "platform": sys.platform, "dependencies": dependencies}}
     fingerprint = digest_bytes(canonical(definition))
     lock = {"schema_version": SCHEMA_VERSION, "run_id": spec["mode"] + "-" + fingerprint[:24],
             "fingerprint": fingerprint, "definition": definition}

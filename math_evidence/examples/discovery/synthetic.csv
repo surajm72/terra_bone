@@ -1,0 +1,6 @@
+student_id,Delivery mode,Score
+001,Online,72
+002,online,84
+003,Face-to-face,*
+004,In person,68
+005,Hybrid,91

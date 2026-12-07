@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "run_id": "discovery-85e828905db143bff307a291",
+  "taxonomy_sha256": "2e9081b4db34cb9a5cd73402e10f65a3e7d0c49237fe0c7325772143e403b281",
+  "review_method": "Source page images and native text reviewed; representative reference cases matched to accepted model findings and checked with explicit value/group/test assertions.",
+  "scope": "Representative checks, not an exhaustive scientific or formal risk-of-bias review.",
+  "reference_cases": [
+    {
+      "reference_id": "credit_recovery_randomization",
+      "status": "passed",
+      "finding_ids": [
+        "P005:P005-post",
+        "P005:P005-recovery"
+      ],
+      "review_notes": "1224 assigned overall; 613 online and 611 face-to-face are preserved in the source and coverage. The assigned contrast is a package."
+    },
+    {
+      "reference_id": "credit_recovery_engagement_null",
+      "status": "passed",
+      "finding_ids": [
+        "P005:P005-engagement"
+      ],
+      "review_notes": "Figure 1 group labels and nonsignificance were checked visually."
+    },
+    {
+      "reference_id": "credit_recovery_posttest",
+      "status": "passed",
+      "finding_ids": [
+        "P005:P005-post"
+      ],
+      "review_notes": "Precise Figure 2 values remain distinct from rounded narrative values; these are repeated descriptions of one result."
+    },
+    {
+      "reference_id": "credit_recovery_credit",
+      "status": "passed",
+      "finding_ids": [
+        "P005:P005-recovery"
+      ],
+      "review_notes": "Credit recovery is a course-grade/administrative outcome, separate from the common posttest."
+    },
+    {
+      "reference_id": "worked_examples_distinct_experiments",
+      "status": "passed",
+      "finding_ids": [],
+      "review_notes": "E1 stores analyzed N=116, while retaining 134 participants before exclusions in coverage. E2 reports 64 assigned; inconsistent analysis counts/df remain unresolved."
+    },
+    {
+      "reference_id": "worked_examples_exp1_conceptual",
+      "status": "passed",
+      "finding_ids": [
+        "P007:E1-F2"
+      ],
+      "review_notes": "Narrative means are marked adjustment not reported; Table 2 descriptive values stay separate."
+    },
+    {
+      "reference_id": "worked_examples_exp1_isomorphic_null",
+      "status": "passed",
+      "finding_ids": [
+        "P007:E1-F3"
+      ],
+      "review_notes": "No equivalence or verified directional benefit is inferred."
+    },
+    {
+      "reference_id": "worked_examples_exp1_transfer_trend",
+      "status": "passed",
+      "finding_ids": [
+        "P007:E1-F4"
+      ],
+      "review_notes": "Reported trend is retained; it is not promoted to an effect established at .05."
+    },
+    {
+      "reference_id": "worked_examples_exp2_overall_pairwise",
+      "status": "passed",
+      "finding_ids": [
+        "P007:E2-F1",
+        "P007:E2-F2"
+      ],
+      "review_notes": "Boundary p=.05 Bonferroni pairwise comparison remains distinct from the omnibus trend."
+    },
+    {
+      "reference_id": "worked_examples_exp2_conceptual",
+      "status": "passed",
+      "finding_ids": [
+        "P007:E2-F5"
+      ],
+      "review_notes": "Narrative values and Table 3 descriptive values remain separate."
+    },
+    {
+      "reference_id": "worked_examples_exp2_procedural_null",
+      "status": "passed",
+      "finding_ids": [
+        "P007:E2-F11"
+      ],
+      "review_notes": "This is one multivariate procedural test, not three independently reported null tests."
+    }
+  ],
+  "all_reference_cases_passed": true,
+  "described_component_support_records_checked": 17,
+  "unresolved_joint_test_groupings": 3,
+  "completed_replay": "Same run verified; reused=True with API request function replaced by a failing stub, so no API call occurred.",
+  "remaining_review_items": [
+    "Keep the three unresolved multivariate outcome groupings distinct from scalar measures before finalization.",
+    "Resolve the ordinal grade category No Grade (Dropped), which has no ordinal position.",
+    "Review cross-study aliases, canonical units, measurement compatibility, and the heuristic confidence assessments."
+  ]
+}

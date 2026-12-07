@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "name": "dataset-discovery-pilot",
+  "mode": "discovery",
+  "inputs": {
+    "manifest": "../batches/001/manifest.json",
+    "data_root": "..",
+    "source_ids": [
+      "D002",
+      "D003"
+    ]
+  },
+  "scope": {
+    "description": "Discover a provisional taxonomy from Florida school aggregates and a reproducible KDD student sample.",
+    "inclusion_criteria": [
+      "Profile all columns in the selected raw dataset partitions.",
+      "Keep field definitions, observation levels, units, and missing-value conventions attached to source profiles."
+    ],
+    "exclusion_criteria": [
+      "Exclude Florida state totals and non-school rows from school-level profiles.",
+      "Use only the KDD training partition; do not concatenate overlapping competition views.",
+      "Keep identifiers and free text out of category enumerations."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "D003": {
+      "method": "hash_sample",
+      "partition": "algebra_2005_2006_train.txt",
+      "unit": "student",
+      "id_field": "Anon Student Id",
+      "max_units": 100,
+      "seed": 42
+    }
+  },
+  "extraction": {
+    "version": "pilot-v1",
+    "settings": {
+      "preserve_raw_values": true,
+      "preserve_missing_and_suppression_codes": true,
+      "require_source_locators": true,
+      "preserve_observation_level_and_record_kind": true,
+      "keep_outcome_measures_distinct": true,
+      "unresolved_mappings": "flag_for_review"
+    }
+  },
+  "model": null,
+  "prompts": [],
+  "code": {
+    "version": "dataset-discovery-v1",
+    "files": []
+  },
+  "taxonomy": null,
+  "outputs": [
+    {
+      "name": "field_profiles",
+      "description": "Source field labels, types, units, bounded observed values and locators.",
+      "required": true
+    },
+    {
+      "name": "taxonomy_candidate",
+      "description": "Provisional taxonomy with evidence-linked definitions and scoped aliases.",
+      "required": true
+    },
+    {
+      "name": "source_mappings",
+      "description": "Source fields and categorical values mapped to canonical identifiers.",
+      "required": true
+    },
+    {
+      "name": "change_proposals",
+      "description": "Recorded additions, matches, aliases, and their source evidence.",
+      "required": true
+    },
+    {
+      "name": "review_report",
+      "description": "Coverage, sampling, unresolved cases, and candidate definitions requiring review.",
+      "required": true
+    }
+  ],
+  "discovery": {
+    "base_taxonomy": {
+      "path": "../taxonomies/empty.json",
+      "version": "seed-v1",
+      "sha256": "d8b4a65fde62dcf5ff4e4ca31b3231c98b225ac59d7c35774f485a54a1babcf2"
+    },
+    "readers": {
+      "D002": {
+        "format": "florida_xls",
+        "observation_level": "school",
+        "fields": {},
+        "record_kind": "aggregate_statistic"
+      },
+      "D003": {
+        "format": "zip_tsv",
+        "observation_level": "student",
+        "fields": {
+          "Row": {
+            "role": "identifier",
+            "data_type": "text",
+            "definition": "Row identifier as reported in the tutor log."
+          },
+          "Anon Student Id": {
+            "role": "identifier",
+            "data_type": "text",
+            "definition": "Anon Student Id identifier as reported in the tutor log."
+          },
+          "Problem Name": {
+            "role": "identifier",
+            "data_type": "text",
+            "definition": "Problem Name identifier as reported in the tutor log."
+          },
+          "Step Name": {
+            "role": "identifier",
+            "data_type": "text",
+            "definition": "Step Name identifier as reported in the tutor log."
+          },
+          "Problem Hierarchy": {
+            "role": "context",
+            "data_type": "text",
+            "definition": "Problem Hierarchy source context retained verbatim; composite values are not split."
+          },
+          "KC(Default)": {
+            "role": "context",
+            "data_type": "text",
+            "definition": "KC(Default) source context retained verbatim; composite values are not split."
+          },
+          "Opportunity(Default)": {
+            "role": "context",
+            "data_type": "text",
+            "definition": "Opportunity(Default) source context retained verbatim; composite values are not split."
+          },
+          "Problem View": {
+            "role": "context",
+            "data_type": "integer",
+            "unit": "count",
+            "definition": "Problem view number as reported in the tutor log."
+          },
+          "Step Start Time": {
+            "role": "context",
+            "data_type": "datetime",
+            "definition": "Step Start Time timestamp as reported; source timezone is unspecified."
+          },
+          "First Transaction Time": {
+            "role": "context",
+            "data_type": "datetime",
+            "definition": "First Transaction Time timestamp as reported; source timezone is unspecified."
+          },
+          "Correct Transaction Time": {
+            "role": "context",
+            "data_type": "datetime",
+            "definition": "Correct Transaction Time timestamp as reported; source timezone is unspecified."
+          },
+          "Step End Time": {
+            "role": "context",
+            "data_type": "datetime",
+            "definition": "Step End Time timestamp as reported; source timezone is unspecified."
+          },
+          "Step Duration (sec)": {
+            "role": "measure",
+            "data_type": "continuous",
+            "unit": "seconds",
+            "definition": "Step Duration (sec) as reported by the tutor; a behavioral proxy, not a direct motivation measure.",
+            "outcome_family": "engagement",
+            "measurement_context": {
+              "instrument": "KDD Algebra I tutor log",
+              "aggregation": "student problem-step",
+              "behavioral_proxy": true,
+              "statistic": "Step Duration (sec)"
+            }
+          },
+          "Correct Step Duration (sec)": {
+            "role": "measure",
+            "data_type": "continuous",
+            "unit": "seconds",
+            "definition": "Correct Step Duration (sec) as reported by the tutor; a behavioral proxy, not a direct motivation measure.",
+            "outcome_family": "engagement",
+            "measurement_context": {
+              "instrument": "KDD Algebra I tutor log",
+              "aggregation": "student problem-step",
+              "behavioral_proxy": true,
+              "statistic": "Correct Step Duration (sec)"
+            }
+          },
+          "Error Step Duration (sec)": {
+            "role": "measure",
+            "data_type": "continuous",
+            "unit": "seconds",
+            "definition": "Error Step Duration (sec) as reported by the tutor; a behavioral proxy, not a direct motivation measure.",
+            "outcome_family": "engagement",
+            "measurement_context": {
+              "instrument": "KDD Algebra I tutor log",
+              "aggregation": "student problem-step",
+              "behavioral_proxy": true,
+              "statistic": "Error Step Duration (sec)"
+            }
+          },
+          "Incorrects": {
+            "role": "measure",
+            "data_type": "integer",
+            "unit": "count",
+            "definition": "Incorrects count for the recorded student problem-step."
+          },
+          "Hints": {
+            "role": "measure",
+            "data_type": "integer",
+            "unit": "count",
+            "definition": "Hints count for the recorded student problem-step.",
+            "outcome_family": "engagement",
+            "measurement_context": {
+              "instrument": "KDD Algebra I tutor log",
+              "aggregation": "student problem-step",
+              "behavioral_proxy": true,
+              "statistic": "hint count"
+            }
+          },
+          "Corrects": {
+            "role": "measure",
+            "data_type": "integer",
+            "unit": "count",
+            "definition": "Corrects count for the recorded student problem-step."
+          },
+          "Correct First Attempt": {
+            "role": "measure",
+            "data_type": "boolean",
+            "definition": "Whether the first attempt at the student problem-step was correct, as reported by the tutor.",
+            "outcome_family": "performance"
+          }
+        },
+        "record_kind": "event"
+      }
+    },
+    "category_limit": 32
+  }
+}

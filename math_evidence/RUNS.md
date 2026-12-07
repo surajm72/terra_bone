@@ -5,19 +5,52 @@ bytes, freeze a reproducible input contract, and record a run's lifecycle and
 outputs. It uses Python 3.9+ and the standard library on macOS/Linux. Commands
 return JSON; errors return JSON on stderr and a nonzero exit code.
 
-This layer works locally and makes no network requests or model calls. It does
-not yet extract evidence, execute sampling rules, discover a taxonomy, or build
-a dataset. Supabase bucket/object references are retained from the manifest;
-database persistence is a later layer.
+This tracking module works locally and makes no network requests or model calls.
+The [dataset discovery executor](DISCOVERY.md) now uses it to profile raw datasets,
+execute sampling, and produce a candidate taxonomy and review artifacts. The
+tracking commands themselves do not execute that work. Supabase bucket/object
+references are retained from the manifest; database persistence is a later layer.
 
 The [pipeline roadmap](plans/PIPELINE.md) records the overall goal, design
 decisions, and implementation status. The
 [evidence extraction plan](plans/EVIDENCE_EXTRACTION.md) records the proposed
 next stage. The [taxonomy discovery design](plans/TAXONOMY_DISCOVERY.md) describes
-the draft base structure and update loop; discovery execution and base-taxonomy
-input support are not implemented yet.
+the overall structure and update loop. Deterministic dataset discovery and
+base-taxonomy inputs are implemented. The [paper executor](PAPER_DISCOVERY.md)
+adds PDF evidence, bounded OpenAI extraction and result-level confidence.
+Merge/split review tools remain future work.
 
-## Prepare the pilot
+## Execute dataset discovery
+
+Run-specification version 2 supports the working dataset executor:
+
+```sh
+.venv/bin/python math_evidence/discover.py math_evidence/run_specs/dataset_discovery.json
+```
+
+See [dataset discovery](DISCOVERY.md) for environment setup, output artifacts,
+the synthetic alias example, and configuration. Version 1 specifications and
+records remain supported. The following original pilot is version 1 and includes
+paper inputs; it remains a prepared specification for the broader workflow.
+
+## Execute paper discovery
+
+Run-specification version 3 adds `paper_discovery`: the pinned base taxonomy,
+per-paper results/review pages, source and model-call limits, repair limits and
+confidence rubric. It requires an OpenAI model and one versioned
+`paper_evidence` prompt. The existing v1 and v2 contracts remain supported.
+
+```sh
+.venv/bin/python math_evidence/papers.py math_evidence/run_specs/paper_discovery.json --preflight
+.venv/bin/python math_evidence/papers.py math_evidence/run_specs/paper_discovery.json
+```
+
+The first command verifies and renders both PDFs without loading a key or
+making API calls. The second generates evidence and a candidate taxonomy when
+API access and credits are available. See [paper discovery](PAPER_DISCOVERY.md)
+for setup, confidence semantics, outputs, and the current live-run status.
+
+## Prepare the original pilot
 
 From the repository root:
 
@@ -38,8 +71,9 @@ resolve relative to `inputs.data_root`, matching the manifest's
 `local_path_relative_to_math_evidence` convention. The CLI itself can be invoked
 from any working directory by supplying its absolute path and the spec path.
 
-Model and prompt configuration is intentionally unset in the pilot because
-extraction and discovery have not been implemented. A spec can be valid and
+Model and prompt configuration remains intentionally unset in this original
+tracking-only pilot. The new paper executor uses a separate v3 specification.
+A v1 spec can be valid and
 its inputs `prepared` while `execution_configured` is false. Starting that run
 is blocked. Later, edit the original spec to select a model and real prompt
 files, then create a new frozen run. Never edit a frozen snapshot.

@@ -1,12 +1,21 @@
 # Algebra I evidence extraction plan
 
-Planning checkpoint: December 2, 2026, America/Los_Angeles.
+Planning checkpoint: December 3, 2026, America/Los_Angeles.
 
-Status: proposed strategy for step 2 of the [pipeline roadmap](PIPELINE.md).
-The readers, extraction schemas, sampler, model integration, and extraction
-execution entry point have not been implemented. The existing
+Status: dataset field profiling and deterministic sampling are implemented in
+the [dataset discovery pipeline](../DISCOVERY.md). The
+[paper executor](../PAPER_DISCOVERY.md) now implements PDF reading, structured
+evidence, OpenAI integration, source checks and finding-level confidence. Both
+real pilot PDFs completed model extraction and source validation, producing 3
+study records and 32 findings with candidate taxonomy definitions. Eleven
+representative source checks and completed replay passed. Typed row-observation
+exports remain planned. The broader
 [pilot spec](../run_specs/pilot_discovery.json) supplies the selected inputs and
 intended rules.
+
+The [paper pilot plan](PAPER_DISCOVERY.md) narrows the next implementation to
+source-traceable P005 and P007 paper-to-taxonomy runs, with separate experiments
+and performance/engagement findings.
 
 The aim is a faithful evidence layer: capture what each source reports, for
 whom, when, and where it appears. Source-specific readers will produce shared
@@ -140,6 +149,12 @@ reports only one outcome family must not acquire invented values for the other.
 ## Proposed extraction artifacts
 
 These artifact names and schemas are proposals to finalize during implementation.
+The implemented first pass uses `field_profiles`, `source_mappings`,
+`change_proposals`, `taxonomy_candidate`, and `review_report`. It retains
+source-backed profiles rather than exporting all original observation rows.
+The paper executor additionally produces `paper_packets`, `paper_evidence`
+and `model_responses`, with source-checked study records and reported results.
+The artifacts below describe the broader extraction workflow still to complete.
 
 | Artifact | Contents |
 | --- | --- |
@@ -168,6 +183,12 @@ actual extraction work. Artifacts can remain local until the database
 persistence workstream is implemented.
 
 ## Implementation order and completion criteria
+
+The sequence below is the original broader four-source target. The separate
+dataset and two-paper executors now implement the readers, sampling, bounded
+model interpretation, validation and run artifacts for their respective pilots.
+Supporting-document interpretation, row exports and a combined four-source
+workflow remain planned.
 
 1. Define the shared context, record payloads, source locators, and reference
    examples.

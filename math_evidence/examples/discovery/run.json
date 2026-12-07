@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "name": "synthetic-alias-example",
+  "mode": "discovery",
+  "inputs": {
+    "manifest": "manifest.json",
+    "data_root": ".",
+    "source_ids": [
+      "EXAMPLE"
+    ]
+  },
+  "scope": {
+    "description": "Synthetic demonstration of known aliases and a new category; not a study dataset.",
+    "inclusion_criteria": [
+      "Profile all rows of the supplied synthetic CSV."
+    ],
+    "exclusion_criteria": [
+      "Do not treat this fixture as research evidence."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "sampling": {
+    "EXAMPLE": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "extraction": {
+    "version": "pilot-v1",
+    "settings": {
+      "preserve_raw_values": true,
+      "preserve_missing_and_suppression_codes": true,
+      "require_source_locators": true,
+      "preserve_observation_level_and_record_kind": true,
+      "keep_outcome_measures_distinct": true,
+      "unresolved_mappings": "flag_for_review"
+    }
+  },
+  "model": null,
+  "prompts": [],
+  "code": {
+    "version": "dataset-discovery-v1",
+    "files": []
+  },
+  "taxonomy": null,
+  "outputs": [
+    {
+      "name": "field_profiles",
+      "description": "Source field labels, types, units, bounded observed values and locators.",
+      "required": true
+    },
+    {
+      "name": "taxonomy_candidate",
+      "description": "Provisional taxonomy with evidence-linked definitions and scoped aliases.",
+      "required": true
+    },
+    {
+      "name": "source_mappings",
+      "description": "Source fields and categorical values mapped to canonical identifiers.",
+      "required": true
+    },
+    {
+      "name": "change_proposals",
+      "description": "Recorded additions, matches, aliases, and their source evidence.",
+      "required": true
+    },
+    {
+      "name": "review_report",
+      "description": "Coverage, sampling, unresolved cases, and candidate definitions requiring review.",
+      "required": true
+    }
+  ],
+  "discovery": {
+    "base_taxonomy": {
+      "path": "base_taxonomy.json",
+      "version": "example-v1",
+      "sha256": "1ca79cbfcaeab40b3b4c7bb81f970f6bb556190504e8a97dc67512fe33ad4b1a"
+    },
+    "category_limit": 32,
+    "readers": {
+      "EXAMPLE": {
+        "format": "csv",
+        "observation_level": "student",
+        "fields": {
+          "student_id": {
+            "role": "identifier",
+            "data_type": "text"
+          },
+          "Delivery mode": {
+            "role": "context",
+            "data_type": "categorical",
+            "measurement_context": {
+              "concept": "synthetic instructional format"
+            }
+          },
+          "Score": {
+            "role": "measure",
+            "data_type": "integer",
+            "unit": "points",
+            "missing_values": {
+              "*": "suppressed"
+            },
+            "outcome_family": "performance"
+          }
+        },
+        "record_kind": "source_row"
+      }
+    }
+  }
+}

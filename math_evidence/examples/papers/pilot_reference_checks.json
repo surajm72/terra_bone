@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "purpose": "Source-reviewed reference cases for evaluating the first API extraction; these are not model output or a taxonomy seed.",
+  "review_method": "Physical PDF page images and native text reviewed together.",
+  "source_hashes": {
+    "P005": "5992b2c29c2aa05245b53a2a31aa328d92d4a2b29dbac7c9a00184e18c661c8a",
+    "P007": "92640e3acd42ea9ddce6ee014fd487fe9f393794d3aadfa6422a50a33ec0420b"
+  },
+  "checks": [
+    {
+      "id": "credit_recovery_randomization",
+      "source_id": "P005",
+      "pdf_pages": [
+        4,
+        5,
+        6
+      ],
+      "expected": {
+        "randomized_sample": 1224,
+        "online_n": 613,
+        "face_to_face_n": 611,
+        "attribution_scope": "randomized_package",
+        "independent_mentor_or_content_effect": false
+      }
+    },
+    {
+      "id": "credit_recovery_engagement_null",
+      "source_id": "P005",
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "expected": {
+        "outcome": "student engagement",
+        "online_mean": 1.64,
+        "face_to_face_mean": 1.66,
+        "statistical_conclusion": "not_significant",
+        "direction": "no_clear_difference"
+      }
+    },
+    {
+      "id": "credit_recovery_posttest",
+      "source_id": "P005",
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "expected": {
+        "outcome": "end-of-course algebra posttest",
+        "figure_online_percent": 37.5,
+        "figure_face_to_face_percent": 40.2,
+        "narrative_rounded_online_percent": 38,
+        "narrative_rounded_face_to_face_percent": 40,
+        "statistical_conclusion": "significant",
+        "favored_group": "face-to-face"
+      }
+    },
+    {
+      "id": "credit_recovery_credit",
+      "source_id": "P005",
+      "pdf_pages": [
+        9
+      ],
+      "expected": {
+        "outcome": "credit recovery",
+        "online_percent": 66,
+        "face_to_face_percent": 76,
+        "statistical_conclusion": "significant",
+        "favored_group": "face-to-face"
+      }
+    },
+    {
+      "id": "worked_examples_distinct_experiments",
+      "source_id": "P007",
+      "pdf_pages": [
+        10,
+        19,
+        22,
+        23
+      ],
+      "expected": {
+        "experiment_count": 2,
+        "experiment_1_randomized_n": 134,
+        "experiment_1_analyzed_n": 116,
+        "experiment_2_methods_reported_n": 64,
+        "experiment_2_sample_or_df_inconsistency_must_be_flagged": true
+      }
+    },
+    {
+      "id": "worked_examples_exp1_conceptual",
+      "source_id": "P007",
+      "pdf_pages": [
+        15
+      ],
+      "expected": {
+        "experiment": 1,
+        "outcome": "conceptual knowledge",
+        "pooled_examples_percent": 63,
+        "control_percent": 58,
+        "p_value_operator": "<",
+        "p_value": 0.05,
+        "statistical_conclusion": "significant"
+      }
+    },
+    {
+      "id": "worked_examples_exp1_isomorphic_null",
+      "source_id": "P007",
+      "pdf_pages": [
+        15
+      ],
+      "expected": {
+        "experiment": 1,
+        "outcome": "isomorphic procedural knowledge",
+        "pooled_examples_percent": 42,
+        "control_percent": 41,
+        "p_value_operator": "=",
+        "p_value": 0.86,
+        "direction": "no_clear_difference"
+      }
+    },
+    {
+      "id": "worked_examples_exp1_transfer_trend",
+      "source_id": "P007",
+      "pdf_pages": [
+        15
+      ],
+      "expected": {
+        "experiment": 1,
+        "outcome": "procedural transfer",
+        "pooled_examples_percent": 24,
+        "control_percent": 16,
+        "p_value_operator": "=",
+        "p_value": 0.07,
+        "established_at_005": false
+      }
+    },
+    {
+      "id": "worked_examples_exp2_overall_pairwise",
+      "source_id": "P007",
+      "pdf_pages": [
+        23
+      ],
+      "expected": {
+        "experiment": 2,
+        "outcome": "overall performance",
+        "combined_percent": 63,
+        "correct_only_percent": 51,
+        "pairwise_p_value": 0.05,
+        "multiplicity_adjustment": "Bonferroni",
+        "omnibus_p_value_operator": "<",
+        "omnibus_p_value": 0.1,
+        "omnibus_established_at_005": false
+      }
+    },
+    {
+      "id": "worked_examples_exp2_conceptual",
+      "source_id": "P007",
+      "pdf_pages": [
+        23
+      ],
+      "expected": {
+        "experiment": 2,
+        "outcome": "conceptual features",
+        "combined_percent": 72,
+        "correct_only_percent": 53,
+        "pairwise_p_value_operator": "<",
+        "pairwise_p_value": 0.01
+      }
+    },
+    {
+      "id": "worked_examples_exp2_procedural_null",
+      "source_id": "P007",
+      "pdf_pages": [
+        24
+      ],
+      "expected": {
+        "experiment": 2,
+        "outcome": "procedural fluency",
+        "multivariate_p_value": 0.23,
+        "direction": "no_clear_difference"
+      }
+    }
+  ]
+}

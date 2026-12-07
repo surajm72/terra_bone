@@ -1,11 +1,17 @@
 # Algebra I taxonomy structure and discovery method
 
-Planning checkpoint: December 2, 2026, America/Los_Angeles.
+Planning checkpoint: December 3, 2026, America/Los_Angeles.
 
-Status: draft design. The structure below and the
-[empty seed](../taxonomies/empty.json) are starting artifacts for review.
-Taxonomy validation, change application, model prompts, and discovery execution
-have not been implemented.
+Status: the [dataset discovery pipeline](../DISCOVERY.md) implements taxonomy
+validation, an [empty seed](../taxonomies/empty.json), field profiling, matching
+of labels and known aliases, provisional additions, evidence links, and review
+reports. The [paper path](../PAPER_DISCOVERY.md) adds model interpretation,
+study-definition records and schema-2 per-finding support/confidence. Its local
+execution tests and the real two-paper OpenAI pilot pass. The paper candidate
+has 38 variables and 17 enumerated values; three joint outcome groupings remain
+unresolved for review. Explicit
+merge/split review operations remain planned. The full loop below describes both that implementation and the broader
+review workflow.
 
 Discovery will accept a base taxonomy, which can be empty, and produce a new
 candidate version. It will read evidence, compare meanings, and record proposed
@@ -51,8 +57,7 @@ established outcome families without predeclaring discovered variables.
 ## Variable definitions
 
 Each variable should have a stable ID that survives a rename. The following
-fields describe the intended contract; their exact JSON shapes and validation
-rules remain to be implemented.
+fields describe the contract implemented in [taxonomy.py](../taxonomy.py).
 
 | Field | Meaning |
 | --- | --- |
@@ -61,9 +66,12 @@ rules remain to be implemented.
 | `definition` | Meaning and inclusion or exclusion boundaries. |
 | `data_type` | Proposed choices: continuous numeric, integer, boolean, categorical, ordinal, text, datetime, or unresolved while discovery is in progress. |
 | `unit` | Measurement unit where relevant; distinguish unknown from not applicable. |
+| `unit_status` | Whether the unit is known, unknown, or not applicable. |
 | `measurement_context` | Instrument, aggregation, denominator, scale, or other conditions needed to interpret and compare the measurement. |
 | `outcome_family` | Performance or engagement where supported; otherwise unset. This does not permanently assign the variable to X or Y. |
 | `observation_levels` | Levels supported by its evidence, retaining measurement differences between levels. |
+| `record_kinds` | Whether supporting records are source rows, events, or aggregate statistics. |
+| `role` | Identifier, context, measure, or unknown; identifiers remain text. |
 | `categories` | Stable category IDs, canonical labels, definitions, and explicit ordering for ordinal variables. Numeric variables do not enumerate every possible number. |
 | `aliases` | Alternate variable labels with scope and supporting evidence. Category aliases belong to the relevant category. |
 | `evidence_refs` | References to extracted definitions, fields, passages, and measurements supporting this variable. |
@@ -133,21 +141,20 @@ early and late in discovery use the same approved definitions and mappings.
 
 ## Run integration
 
-Add an optional `base_taxonomy` reference to discovery's run specification,
-pinning its path, version, and hash. Use the empty seed for the first run and a
-previous finalized version for subsequent discovery runs. Preserve existing
-run-specification compatibility and frozen records when adding this capability.
+Run-specification version 2 pins its base taxonomy under
+`discovery.base_taxonomy`, including path, version, and hash. Use the empty seed
+for a first run and a reviewed or finalized version for subsequent discovery.
+The implementation also accepts a candidate being refined. Existing version 1
+specifications and frozen records remain supported.
 
 The existing `taxonomy` reference remains the finalized taxonomy required for
-application. Current code requires `taxonomy: null` during discovery and has no
-`base_taxonomy` input yet; the new seed cannot currently be used as a discovery
-input through the CLI.
+application. Both discovery versions retain `taxonomy: null`; version 2 supplies
+the base through its separate discovery configuration. See
+[dataset discovery usage](../DISCOVERY.md) for executable examples.
 
 ## Next implementation milestone
 
-Implement the taxonomy contract and its validators, then exercise the proposal
-and mapping rules on a small set of hand-checked examples: a new categorical
-variable, a new category, a supported alias, and an ambiguous match. Use those
-examples alongside the extraction record examples to establish the boundary
-between source evidence and canonical meanings before implementing the full
-readers and discovery loop.
+The contract, validator, basic resolver, sample selection, and dataset readers
+now have executable examples and tests, including the paper path. Next,
+review and finalize the real two-paper candidate, expand document coverage,
+and implement explicit review operations for merges, splits, and mapping migrations.

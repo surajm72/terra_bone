@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "EXAMPLE",
+      "title": "Synthetic delivery-format example; not research evidence",
+      "acquisition": {
+        "origin": "local",
+        "sha256": "563006674190af709b5c13b17b899700f79cb8be3531c36aa168e93b3ab382a3",
+        "bytes": 109,
+        "local_path_relative_to_math_evidence": "synthetic.csv"
+      }
+    }
+  ]
+}
