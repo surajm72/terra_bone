@@ -1,0 +1,108 @@
+{
+  "schema_version": 5,
+  "name": "taxonomy-merge-pilot",
+  "mode": "reconciliation",
+  "inputs": {
+    "manifest": "../batches/001/manifest.json",
+    "data_root": "..",
+    "source_ids": [
+      "D002",
+      "D003",
+      "P005",
+      "P007"
+    ]
+  },
+  "scope": {
+    "description": "Reconcile per-source taxonomy candidates from the existing paper and tabular discoveries before building the combined dataset.",
+    "inclusion_criteria": [
+      "Preserve every selected source definition, measurement boundary, categorical value and evidence link.",
+      "Merge only equivalent definitions with supported compatible context; record all decisions and mappings."
+    ],
+    "exclusion_criteria": [
+      "No model interpretation, numeric conversion, observation pooling, statistical estimation or causal inference.",
+      "Unknown context remains explicit; similar labels are review proposals."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "D003": {
+      "method": "all",
+      "partition": null
+    },
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "extraction": {
+    "version": "taxonomy-reconciliation-v1",
+    "settings": {
+      "policy": "exact-context-v1",
+      "upstream_sampling": "retained",
+      "unknown_context": "blocks_equivalence"
+    }
+  },
+  "model": null,
+  "prompts": [],
+  "code": {
+    "version": "taxonomy-merge-v1",
+    "files": []
+  },
+  "taxonomy": null,
+  "outputs": [
+    {
+      "name": "source_taxonomies",
+      "description": "Per-source candidate definitions, evidence references and structured comparison contexts.",
+      "required": true
+    },
+    {
+      "name": "taxonomy_candidate",
+      "description": "Shared schema-3 candidate with original source members and complete merge lineage.",
+      "required": true
+    },
+    {
+      "name": "source_mappings",
+      "description": "Source-field and categorical-value mappings to canonical identifiers.",
+      "required": true
+    },
+    {
+      "name": "merge_proposals",
+      "description": "Similar or explicitly reviewed pairs, context comparisons and blocking issues.",
+      "required": true
+    },
+    {
+      "name": "merge_decisions",
+      "description": "Automatic and reviewed decisions, reasons, evidence and context annotations.",
+      "required": true
+    },
+    {
+      "name": "review_report",
+      "description": "Source counts, proven merges, context gaps and a readable review inventory.",
+      "required": true
+    }
+  ],
+  "reconciliation": {
+    "discovery_runs": [
+      {
+        "path": "../runs/discovery-732442e3c5b0197703c0949e",
+        "fingerprint": "732442e3c5b0197703c0949e58440a9e356a2dc436bf3ef65bf66e3a3386a755"
+      },
+      {
+        "path": "../runs/discovery-85e828905db143bff307a291",
+        "fingerprint": "85e828905db143bff307a29118dad2881fb4df4b1260e59816eca886d89dd43b"
+      }
+    ],
+    "review": null
+  }
+}

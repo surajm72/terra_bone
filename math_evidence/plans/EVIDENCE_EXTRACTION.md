@@ -9,7 +9,9 @@ evidence, OpenAI integration, source checks and finding-level confidence. Both
 real pilot PDFs completed model extraction and source validation, producing 3
 study records and 32 findings with candidate taxonomy definitions. Eleven
 representative source checks and completed replay passed. Typed row-observation
-exports remain planned. The broader
+exports from raw tabular sources remain planned. The
+[application layer](../APPLICATION.md) now generates and stores a versioned
+paper-evidence dataset with X/Y role links and unchanged reported statistics. The broader
 [pilot spec](../run_specs/pilot_discovery.json) supplies the selected inputs and
 intended rules.
 
@@ -116,9 +118,10 @@ the model and prompt versions and retain the evidence supporting each
 interpretation. Missing information stays missing, and ambiguous interpretations
 become review items.
 
-Choose the provider, versioned model ID, parameters, prompts, and execution
-limits when implementing this step. The current null model and empty prompt
-list remain planning placeholders. No model choice has been finalized.
+The v3 paper pilot uses OpenAI `gpt-6.2-sol` with a versioned extraction prompt
+and bounded correction calls. The original v1 planning pilot retains its null
+model and empty prompt list as an historical snapshot. Version 4 application
+consumes accepted paper evidence deterministically without model calls.
 
 ## Validation and review
 

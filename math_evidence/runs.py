@@ -156,15 +156,15 @@ def no_credentials(value):
 
 
 def validate_spec(spec):
-    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3):
+    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3, 4, 5):
         raise RunError("Unsupported run spec schema_version.")
     fields = ("schema_version", "name", "mode", "inputs", "scope", "sampling",
               "extraction", "model", "prompts", "code", "taxonomy", "outputs")
-    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",)}[spec["schema_version"]]
+    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",)}[spec["schema_version"]]
     object_fields(spec, fields + extra, "Run spec")
     text_value(spec["name"], "name", identifier=True)
-    if spec["mode"] not in ("discovery", "application"):
-        raise RunError("mode must be discovery or application.")
+    if spec["mode"] not in (("reconciliation",) if spec["schema_version"] == 5 else ("discovery", "application")):
+        raise RunError("Use reconciliation mode for v5; discovery or application for earlier contracts.")
     inputs = spec["inputs"]
     object_fields(inputs, ("manifest", "data_root", "source_ids"), "inputs")
     text_value(inputs["manifest"], "inputs.manifest")
@@ -223,7 +223,7 @@ def validate_spec(spec):
     object_fields(spec["code"], ("version", "files"), "code")
     text_value(spec["code"]["version"], "code.version")
     strings(spec["code"]["files"], "code.files", nonempty=False)
-    if spec["mode"] == "discovery":
+    if spec["mode"] in ("discovery", "reconciliation"):
         if spec["taxonomy"] is not None:
             raise RunError("A discovery run must have taxonomy: null.")
     else:
@@ -252,6 +252,12 @@ def validate_spec(spec):
     if spec["schema_version"] == 3:
         from paper_records import validate_paper_config
         validate_paper_config(spec)
+    if spec["schema_version"] == 4:
+        from dataset_model import validate_application_config
+        validate_application_config(spec)
+    if spec["schema_version"] == 5:
+        from taxonomy_merge import validate_merge_config
+        validate_merge_config(spec)
     no_credentials(spec)
     return spec
 
@@ -274,7 +280,7 @@ def contained_file(base, reference):
 
 
 def readiness(spec):
-    if spec["schema_version"] == 2:
+    if spec["schema_version"] in (2, 4, 5):
         return []
     issues = []
     if spec["model"] is None:
@@ -319,7 +325,7 @@ def prepare(spec_path):
         if file_hash(path) != (checksum, size):
             raise RunError("Source {} does not match its manifest hash and size.".format(source_id))
         bucket, object_path = acquisition.get("bucket"), acquisition.get("object_path")
-        local_origin = spec["schema_version"] in (2, 3) and acquisition.get("origin") == "local"
+        local_origin = spec["schema_version"] in (2, 3, 4, 5) and acquisition.get("origin") == "local"
         if local_origin:
             if bucket is not None or object_path is not None:
                 raise RunError("Local source metadata must not claim a Supabase bucket or object path.")
@@ -338,6 +344,7 @@ def prepare(spec_path):
         snapshots[destination] = content
         assets.append({"kind": kind, "name": name, "version": version, "path": destination,
                        "sha256": digest_bytes(content), "bytes": len(content)})
+        return assets[-1]
 
     add_asset("spec", "run_spec", str(spec["schema_version"]), spec_bytes, ".json", "snapshots/spec.json")
     add_asset("manifest", "source_manifest", str(manifest.get("schema_version", "unknown")), manifest_bytes, ".json",
@@ -349,6 +356,13 @@ def prepare(spec_path):
     if spec["schema_version"] == 3:
         code_paths.extend(ROOT / name for name in ("papers.py", "paper_reader.py", "paper_records.py", "paper_api.py",
                                                   "evidence_confidence.py", "taxonomy.py", "requirements-papers.txt"))
+    if spec["schema_version"] == 4:
+        code_paths.extend(ROOT / name for name in ("apply_taxonomy.py", "dataset_model.py", "dataset_store.py", "dataset_store.sql", "taxonomy.py", "evidence_confidence.py"))
+        code_paths.append(ROOT / "taxonomy_merge.py")
+    if spec["schema_version"] == 5:
+        code_paths.extend(ROOT / name for name in ("merge_taxonomies.py", "taxonomy_merge.py", "taxonomy.py", "evidence_confidence.py"))
+    if spec["schema_version"] in (2, 3, 4):
+        code_paths.append(ROOT / "outcome_comparability.py")
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
         if path not in code_paths:
@@ -367,8 +381,14 @@ def prepare(spec_path):
         taxonomy = parse_json(content)
         if digest_bytes(content) != reference["sha256"]:
             raise RunError("Taxonomy does not match the pinned SHA-256 hash.")
-        if not isinstance(taxonomy, dict) or taxonomy.get("status") != "finalized" or taxonomy.get("version") != reference["version"]:
-            raise RunError("Application requires a finalized taxonomy with the pinned version.")
+        allowed = {"finalized"}
+        if spec["schema_version"] == 4:
+            from taxonomy import validate_taxonomy
+            validate_taxonomy(taxonomy)
+            if spec["application"]["taxonomy_policy"] == "allow_provisional":
+                allowed.add("candidate")
+        if not isinstance(taxonomy, dict) or taxonomy.get("status") not in allowed or taxonomy.get("version") != reference["version"]:
+            raise RunError("Application requires a finalized taxonomy with the pinned version unless v4 explicitly allows a provisional candidate.")
         add_asset("taxonomy", "taxonomy", reference["version"], content, ".json")
     dependencies = "Python standard library only"
     if spec["schema_version"] in (2, 3):
@@ -398,6 +418,53 @@ def prepare(spec_path):
     definition = {"spec": spec, "sources": sources, "assets": assets,
                   "runtime": {"python": platform.python_version(), "implementation": platform.python_implementation(),
                               "platform": sys.platform, "dependencies": dependencies}}
+    if spec["schema_version"] == 4:
+        application_inputs, covered = [], set()
+        selected = {s["source_id"]: s for s in sources}
+        for reference in spec["application"]["evidence_runs"]:
+            directory = (base / reference["path"]).resolve()
+            if not directory.is_dir():
+                raise RunError("A pinned discovery run directory is missing.")
+            with locked(directory / ".lock"):
+                upstream, state = load_run(directory)
+                verify_files(directory, upstream, state)
+                upstream_spec = upstream["definition"]["spec"]
+                if upstream["fingerprint"] != reference["fingerprint"] or state["status"] != "completed" or upstream_spec["schema_version"] != 3 or upstream_spec["mode"] != "discovery":
+                    raise RunError("Paper application requires completed v3 discovery runs with matching fingerprints.")
+                chosen = {}
+                for output in state["outputs"]:
+                    if output["name"] in {"paper_evidence", "source_mappings"}:
+                        chosen[(output["name"], Path(output["path"]).name)] = output
+                output_assets = []
+                for (role, filename), output in sorted(chosen.items()):
+                    content = contained_file(directory, output["path"]).read_bytes()
+                    data = parse_json(content)
+                    if role == "paper_evidence":
+                        source_id = data.get("source_id")
+                        if source_id not in selected:
+                            continue
+                        if source_id in covered or data.get("source_sha256") != selected[source_id]["sha256"]:
+                            raise RunError("A source has duplicate accepted extractions or mismatched evidence hashes.")
+                        covered.add(source_id)
+                    add_asset("evidence", filename, upstream["run_id"], content, ".json")
+                    output_assets.append({"role": role, "path": assets[-1]["path"], "sha256": assets[-1]["sha256"]})
+                if sum(a["role"] == "source_mappings" for a in output_assets) != 1:
+                    raise RunError("A paper discovery run must supply one current source-mapping artifact.")
+                add_asset("upstream_lock", upstream["run_id"], "1", (directory / "run.lock.json").read_bytes(), ".json")
+                application_inputs.append({"run_id": upstream["run_id"], "fingerprint": upstream["fingerprint"], "outputs": output_assets})
+        if covered != set(selected):
+            raise RunError("Pinned discovery evidence does not cover the selected application sources.")
+        definition["application_inputs"] = application_inputs
+    if spec["schema_version"] == 5:
+        from taxonomy_merge import freeze_inputs, validate_review
+        reference = spec["reconciliation"]["review"]
+        if reference is not None:
+            content = local_file(base, reference["path"]).read_bytes()
+            if digest_bytes(content) != reference["sha256"]:
+                raise RunError("Merge review does not match its pinned SHA-256.")
+            validate_review(parse_json(content))
+            add_asset("merge_review", "review", "1", content, ".json")
+        definition["reconciliation_inputs"] = freeze_inputs(spec, base, sources, add_asset)
     fingerprint = digest_bytes(canonical(definition))
     lock = {"schema_version": SCHEMA_VERSION, "run_id": spec["mode"] + "-" + fingerprint[:24],
             "fingerprint": fingerprint, "definition": definition}

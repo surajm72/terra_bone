@@ -183,8 +183,9 @@ Every new definition and proposed alias remains provisional. Measurement
 contexts are source-scoped by default; cross-study equivalence requires review.
 The input taxonomy and existing dataset candidate are preserved. The first
 pass produces published-result records, not invented participant-level X/Y
-rows. Finalization tools, broader PDF/OCR coverage, normalized datasets and
-database persistence remain later workstreams.
+rows. The [application layer](APPLICATION.md) now builds and stores a versioned
+study-evidence dataset from these outputs. Finalization tools, broader PDF/OCR
+coverage, raw tabular row exports and statistical analysis remain later workstreams.
 
 ```sh
 .venv/bin/python -m unittest discover -s math_evidence -p 'test_*.py'

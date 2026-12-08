@@ -10,7 +10,11 @@ study-definition records and schema-2 per-finding support/confidence. Its local
 execution tests and the real two-paper OpenAI pilot pass. The paper candidate
 has 38 variables and 17 enumerated values; three joint outcome groupings remain
 unresolved for review. Explicit
-merge/split review operations remain planned. The full loop below describes both that implementation and the broader
+merge reconciliation is implemented in
+[the first-version contract and usage](../MERGING.md). Its four-source candidate
+retains 69 definitions, with 24 comparisons and no unsupported merges. Split
+operations remain planned.
+The full loop below describes both that implementation and the broader
 review workflow.
 
 Discovery will accept a base taxonomy, which can be empty, and produce a new
@@ -50,8 +54,10 @@ particular artifact; `base_version` records its predecessor where applicable.
 The run contract will additionally pin the input artifact's file hash.
 
 The proposed taxonomy lifecycle is `seed`, `candidate`, and `finalized`.
-These are distinct from the processing run's lifecycle. Only finalized versions
-can be used for application. An empty seed supplies the structure and the
+These are distinct from the processing run's lifecycle. Finalized versions can
+be used for application. Version 4 also supports an explicit provisional policy
+for a candidate, preserving its review status and flagging unresolved mappings.
+An empty seed supplies the structure and the
 established outcome families without predeclaring discovered variables.
 
 ## Variable definitions
@@ -138,6 +144,9 @@ does not estimate its effect on performance or engagement.
 After review, application uses the finalized taxonomy across the selected
 evidence to build a consistent dataset. This ensures that records processed
 early and late in discovery use the same approved definitions and mappings.
+The [implemented paper application path](../APPLICATION.md) can also pin a
+candidate for a clearly marked provisional dataset. It makes no new semantic
+discoveries, and keeps ambiguous mappings visible.
 
 ## Run integration
 
@@ -156,5 +165,7 @@ the base through its separate discovery configuration. See
 
 The contract, validator, basic resolver, sample selection, and dataset readers
 now have executable examples and tests, including the paper path. Next,
-review and finalize the real two-paper candidate, expand document coverage,
-and implement explicit review operations for merges, splits, and mapping migrations.
+review the per-source context inventories and shared candidate before expanding
+dataset construction. Explicit reconciliation, review decisions and application
+of merge lineage are implemented. Split
+operations and broader document coverage follow this first pass.

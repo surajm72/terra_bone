@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "backup_and_atomic_removal_verified": true,
+    "exact_dataset_and_taxonomy_restore_verified": true,
+    "existing_research_datasets_and_taxonomies_unchanged": true,
+    "fixture_removed_and_backup_purge_verified": true,
+    "immutable_restore_conflict_rejected": true,
+    "remote_idempotent_receipt_verified": true,
+    "retained_dataset_reference_blocked_by_server": true,
+    "stale_preview_rejected_by_server": true
+  },
+  "management_unit_tests": 17,
+  "schema_version": 1,
+  "stored_datasets_preserved": 3,
+  "stored_taxonomies_preserved": 2,
+  "unit_tests_passed": 134,
+  "verified_at": "2026-12-08T01:18:09.968071+00:00"
+}

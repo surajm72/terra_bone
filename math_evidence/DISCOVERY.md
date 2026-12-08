@@ -11,8 +11,9 @@ new variables and categorical values as provisional candidates. Similar labels
 with uncertain meanings become review items. It makes no model calls and does
 not infer previously unknown semantic synonyms. A separate
 [paper discovery executor](PAPER_DISCOVERY.md) now implements PDF evidence and
-model-assisted taxonomy proposals. Merge/split review tools and normalized X/Y
-dataset generation remain future work.
+model-assisted taxonomy proposals. The [reconciliation executor](MERGING.md)
+combines source candidates and records merge/related/separation decisions.
+Variable splitting and raw tabular X/Y exports remain future work.
 
 ## Run the real dataset pilot
 

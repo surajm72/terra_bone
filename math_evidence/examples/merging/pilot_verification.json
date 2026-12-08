@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "completed_replay_verified": true,
+  "counts": {
+    "canonical_variable_count": 69,
+    "incomplete_context_members": 69,
+    "merged_definition_count": 0,
+    "pending_proposals": 24,
+    "proposal_count": 24,
+    "source_count": 4,
+    "source_variable_count": 69
+  },
+  "paper_application_validation": {
+    "all_reported_statistics_unchanged": true,
+    "in_memory_only": true,
+    "new_unmapped_or_incompatible_outcomes": false,
+    "record_counts": {
+      "finding": 32,
+      "source": 2,
+      "statistic": 157,
+      "study": 3,
+      "variable_role": 97
+    }
+  },
+  "reconciliation_tests": 23,
+  "review_template_pending_pairs": 24,
+  "run_id": "reconciliation-0fa30eedc6cd793c8d91c45c",
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "D002",
+      "variable_count": 12
+    },
+    {
+      "source_id": "D003",
+      "variable_count": 19
+    },
+    {
+      "source_id": "P005",
+      "variable_count": 19
+    },
+    {
+      "source_id": "P007",
+      "variable_count": 19
+    }
+  ],
+  "taxonomy_sha256": "bdf1186ce9223c10ee94fe25c63085ce7b643bcb154b92e998baa51db8726f5a",
+  "taxonomy_version": "reconciled-0fa30eedc6cd793c",
+  "test_suite_passed": 105
+}

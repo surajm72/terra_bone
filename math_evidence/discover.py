@@ -10,6 +10,7 @@ import runs
 from dataset_readers import profile_source
 from storage import EvidenceError
 from taxonomy import reconcile
+from outcome_comparability import describe_outcome
 
 
 OUTPUTS = {"field_profiles", "taxonomy_candidate", "source_mappings", "change_proposals", "review_report"}
@@ -73,6 +74,10 @@ def execute(spec_path, runs_dir=None):
                 path = runs.contained_file(root, source["cache_path"])
                 profiles, coverage = profile_source(path, source, config["readers"][source["source_id"]],
                                                     spec["sampling"][source["source_id"]], config["category_limit"])
+                for profile in profiles:
+                    descriptor = describe_outcome(profile)
+                    if descriptor is not None:
+                        profile["outcome_measurement"] = descriptor
                 fields.extend(profiles)
                 sources.append(coverage)
                 candidate, mappings, proposals, issues = reconcile(base, fields, version)

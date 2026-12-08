@@ -1,0 +1,36 @@
+{
+  "all_157_original_statistic_payloads_unchanged_except_added_metadata": true,
+  "all_97_variable_role_records_unchanged": true,
+  "bucket_count": 38,
+  "buckets_crossing_source_or_study": 0,
+  "completed_replay_verified": true,
+  "control_set_compatibility": "not_assessed",
+  "cross_source_pooling": "not_assessed",
+  "database_bucket_scopes_verified": true,
+  "dataset_id": "dataset-dd1657996e11e2641333818e",
+  "environment_compatibility": "not_assessed",
+  "outcome_comparability_tests": 12,
+  "record_counts": {
+    "finding": 32,
+    "source": 2,
+    "statistic": 157,
+    "study": 3,
+    "variable_role": 97
+  },
+  "record_unit_counts": {
+    "reported_effect": 10,
+    "study_arm_set_summary": 6,
+    "study_arm_summary": 81,
+    "supporting_statistic": 60
+  },
+  "run_id": "application-a09c7457a652afe4be961166",
+  "schema_version": 1,
+  "statistic_status_counts": {
+    "not_applicable": 60,
+    "provisional": 78,
+    "unresolved": 19
+  },
+  "storage_round_trip_verified": true,
+  "taxonomy_version": "reconciled-0fa30eedc6cd793c",
+  "test_suite_passed": 117
+}

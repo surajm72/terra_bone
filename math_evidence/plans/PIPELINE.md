@@ -79,6 +79,31 @@ locations. Uncertain equivalences require review. Combining labels does not
 automatically combine observations or establish that samples are independent.
 Missing and suppressed values remain distinguishable from zero.
 
+### Outcome comparison groups and cross-source pooling
+
+December 7 decision: add [outcome comparability metadata](../OUTCOME_COMPARABILITY.md)
+to discovery/application before analysis. Outcome definition, observation grain,
+aggregation level, value form, unit and measurement occasion describe provisional
+comparison groups. Sample size is separate; a study with 1,000 participants is
+not a school record solely because of its N.
+
+Equivalent X/Y taxonomy definitions do not establish environmental comparability.
+Keep source/study partitions and reported covariate links. Dataset/metrics work
+must explicitly decide whether to retain separate metrics, stratify, aggregate,
+partially pool or synthesize results, based on population/setting, control sets,
+estimands, clustering, overlap and uncertainty. These are deferred analysis
+decisions, not additional taxonomy merges. Default cross-source pooling remains
+not assessed. Record each later decision and its assumptions with that
+dataset/analysis version.
+
+The first implementation is complete: new discovery profiles describe outcome
+levels/grain, and application adds provisional measurement buckets, separate
+sample-size meanings and a comparison inventory. The comparison-aware paper
+dataset has 38 source/study buckets, 19 unresolved outcome estimates and 60
+supporting statistics; all original values and control-variable links remain.
+Cross-source environmental and adjustment-set decisions are still deferred as
+specified above.
+
 ### Keep the storage model stable as the taxonomy grows
 
 Raw files remain in Supabase Storage. The planned relational layer will store
@@ -116,9 +141,14 @@ synonyms are not inferred automatically. Source profiles, mappings, proposals,
 and a candidate taxonomy are generated. The separate paper executor can produce
 study/result evidence and schema-2 taxonomy support. Its real pilot passed
 source checks, representative reference checks and completed replay.
-Row-level normalized datasets
-are not generated. Run records currently live locally; database persistence is a
-later workstream. See [run specification usage](../RUNS.md) for tracking commands.
+The [application executor](../APPLICATION.md) now consumes a pinned taxonomy and
+completed paper discoveries, produces canonical study-evidence records and an
+analysis-input inventory, and stores the dataset in Supabase with exact readback
+verification. The pilot has 291 records: 2 sources, 3 studies, 32 findings,
+97 variable-role links and 157 reported statistics. The taxonomy and dataset
+remain explicitly provisional. Raw tabular observation exports remain planned.
+Full run directories stay local; generated paper datasets and taxonomy versions
+are persisted in Postgres. See [run specification usage](../RUNS.md).
 
 ## Build sequence
 
@@ -126,10 +156,10 @@ later workstream. See [run specification usage](../RUNS.md) for tracking command
 | --- | --- | --- | --- |
 | 1 | Run specification and tracking | Reproducible input contract, snapshots, lifecycle, and artifact records. | Implemented locally. |
 | 2 | Evidence extraction | Field catalog, dataset observations, study evidence, and extraction report. | Dataset profiles and sampling implemented. Two-paper OpenAI pilot completed with source-checked study/results evidence. Row exports remain planned. |
-| 3 | Taxonomy discovery and reconciliation | Candidate variables, definitions, categories, aliases, and review items. | Deterministic construction, known aliases and paper model proposals implemented. Merge/split tools remain planned. |
-| 4 | Review and finalization | Recorded accept, rename, merge, split, or reject decisions and a finalized taxonomy version. | Planned. |
-| 5 | Application and dataset generation | Values mapped to the fixed taxonomy and analysis datasets with compatible X and Y definitions. | Planned. |
-| 6 | Database persistence and validation reporting | Relational evidence and taxonomy storage, dataset/run relationships, and coverage and quality reports. | Planned. |
+| 3 | Taxonomy discovery and reconciliation | Candidate variables, definitions, categories, aliases, and review items. | Per-source inventories and v5 context-based reconciliation implemented. Four-source pilot retains 69 definitions and nominates 24 pairs; no unsupported merges applied. |
+| 4 | Review and finalization | Recorded accept, rename, merge, split, or reject decisions and a finalized taxonomy version. | Context annotations and merge/related/different/defer review files implemented. Splitting and full finalization tooling remain planned. Explicit provisional application preserves review states. |
+| 5 | Application and dataset generation | Values mapped to the fixed taxonomy and analysis datasets with compatible X and Y definitions. | Paper adapter and provisional outcome buckets implemented and stored against the shared taxonomy. Source/study partitions and separate N meanings retained. Raw tabular observation adapters remain planned. |
+| 6 | Database persistence and validation reporting | Relational evidence and taxonomy storage, dataset/run relationships, and coverage and quality reports. | Paper datasets, taxonomy versions and typed records stored in Supabase with duplicate-safe imports and verified readback. |
 | 7 | Statistical analysis and graph generation | Analysis eligibility checks, justified estimates and uncertainty, and graph links backed by specific study results. | Planned. |
 | 8 | Scale and presentation | Expanded source coverage, manual taxonomy refinement, sensitivity checks, and a graph exported for presentation. | Planned after the complete pilot. |
 
@@ -160,23 +190,65 @@ joinable. Supporting documentation is not an independent study.
 
 ## Next milestone and open choices
 
+Experiment iteration tooling: implement the [management CLI](../MANAGEMENT.md)
+to list local/stored versions, inspect dependencies, preview cleanup, quarantine
+local runs, back up/remove selected stored versions, restore and purge trash.
+Preserve source files and immutable retained experiments. Actual cleanup uses
+explicit target plans; building the tooling does not select existing research
+results for deletion.
+
+The management CLI is implemented and verified. It lists 20 local runs, 4 local
+datasets and 9 local taxonomies, plus 3 stored datasets and 2 stored taxonomy
+versions. Saved plans support dependency-aware cleanup, verified remote backups,
+local quarantine, restore and permanent recovery-data purge. The hosted synthetic
+delete/restore test preserved all existing research versions. A preview for the
+five failed local runs is prepared but unapplied.
+
+December 7 sequencing update: implement [source-taxonomy reconciliation](../MERGING.md)
+before expanding dataset construction or implementing analysis. Discover a local
+candidate for each source, retain structured identity context separately from
+provenance, reconcile the paper and tabular candidates with evidence-backed merge
+decisions, review the shared candidate, then build datasets against its pinned
+version. Related measurements can share a relationship while keeping their IDs.
+Unknown context and similar names alone cannot authorize equivalence.
+
+That first reconciliation pass is implemented: the shared candidate includes all
+69 definitions from D002/D003/P005/P007, with 24 candidate comparisons and no
+proven equivalences yet. The existing extraction formats leave required identity
+dimensions unknown, so the merger preserves the definitions for source-backed
+review. Schema-3 lineage is accepted by the paper builder; an in-memory check
+retained all 291 records and all 157 statistics. Next, review context and mapping
+decisions, then implement tabular observation exports and build datasets against
+the pinned shared vocabulary before statistical/graph work.
+
 The agreed target sequence is discovery, a taxonomy sanity check, dataset
 generation, database storage, statistical analysis, and graph generation. Once
 a basic version works end to end, expand the source collection, refine the
 taxonomy through manual vetting, and produce the presentation graph.
 
-The next implementation should build dataset application and persistence using
-the existing P005/P007 evidence. Broader taxonomy review can proceed
-incrementally. For the pilot, prepare a small reviewable set of variable,
+Dataset application and persistence for the existing P005/P007 evidence are
+implemented in [the v4 application path](../APPLICATION.md). The current
+original dataset is `dataset-7c6e5179f0715cf2da8f03f6`; it uses the explicit
+`allow_provisional` taxonomy policy. Reconciliation across the paper and raw-data
+discoveries is implemented in [version 5](../MERGING.md). Statistical input
+completion/eligibility and the first evidence-linked graph follow dataset
+construction against that shared vocabulary. Broader
+taxonomy review can proceed incrementally. For the pilot, prepare a small reviewable set of variable,
 category and alias decisions, pin the accepted scope to an immutable version,
 and keep excluded or unresolved definitions in the discovery candidate. A
 pilot approval is scoped to those definitions and sources. It does not certify
 the entire growing taxonomy or the scientific conclusions.
 
-The current application contract requires a finalized taxonomy. The pilot must
-either use an explicitly reviewed, finalized subset or introduce an explicitly
-provisional application mode with corresponding dataset status. A candidate
-must not be silently relabeled finalized. The three unresolved multivariate
+The latest comparison-aware paper dataset is
+dataset-dd1657996e11e2641333818e, built by application-a09c7457a652afe4be961166
+against the shared 69-variable candidate. Its 291 records were stored and read
+back exactly. The [outcome comparability guide](../OUTCOME_COMPARABILITY.md)
+records the bucket policy and the deferred source-environment/control-set work.
+
+Older application contracts require a finalized taxonomy. Version 4 can use an
+explicitly provisional candidate with corresponding dataset review status;
+`require_finalized` remains available. A candidate is not silently relabeled
+finalized. The three unresolved multivariate
 outcome groupings and the unranked dropped-grade category require explicit
 handling before affected records enter a scalar analysis dataset.
 
@@ -205,10 +277,10 @@ handling before affected records enter a scalar analysis dataset.
 7. Verify the complete path, then expand coverage and generate presentation
    exports with the same underlying graph data and provenance.
 
-The immediate deliverable is a dataset builder that consumes a discovery run
-and pinned taxonomy version, stores a queryable dataset, and verifies a round
-trip from the database. The following deliverable is the first analysis and
-graph run. Raw-dataset observation exports can then feed their own compatible
+The dataset-builder deliverable now consumes a discovery run and pinned
+taxonomy version, stores a queryable dataset, and verifies a round trip from
+the database. Reconciliation and raw-dataset observation exports precede the
+first analysis and graph run. Tabular sources will feed their own compatible
 analysis views using the same versioning and provenance rules.
 
 ### Statistical and causal scope

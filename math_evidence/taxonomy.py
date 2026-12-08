@@ -53,10 +53,11 @@ def validate_alias(alias):
 
 
 def validate_taxonomy(taxonomy):
+    extra = {"reconciliation"} if isinstance(taxonomy, dict) and taxonomy.get("schema_version") == 3 else set()
     require(isinstance(taxonomy, dict) and set(taxonomy) == {"schema_version", "taxonomy_id", "version", "status",
-                                                         "base_version", "outcome_families", "variables"},
+                                                         "base_version", "outcome_families", "variables"} | extra,
             "Invalid taxonomy document fields.")
-    require(type(taxonomy["schema_version"]) is int and taxonomy["schema_version"] in (1, 2), "Unsupported taxonomy schema version.")
+    require(type(taxonomy["schema_version"]) is int and taxonomy["schema_version"] in (1, 2, 3), "Unsupported taxonomy schema version.")
     require(nonempty(taxonomy["taxonomy_id"]) and nonempty(taxonomy["version"]), "Taxonomy IDs and versions must be nonempty.")
     require(taxonomy["status"] in {"seed", "candidate", "finalized"}, "Invalid taxonomy status.")
     require(taxonomy["base_version"] is None or nonempty(taxonomy["base_version"]), "Invalid base taxonomy version.")
@@ -65,7 +66,7 @@ def validate_taxonomy(taxonomy):
     require(isinstance(taxonomy["variables"], list), "Taxonomy variables must be a list.")
     ids = set()
     for variable in taxonomy["variables"]:
-        expected = VARIABLE_FIELDS | ({"evidence_support"} if taxonomy["schema_version"] == 2 else set())
+        expected = VARIABLE_FIELDS | ({"evidence_support"} if taxonomy["schema_version"] >= 2 else set())
         require(isinstance(variable, dict) and set(variable) == expected, "Invalid variable fields.")
         for name in ("id", "name", "definition"):
             require(nonempty(variable[name]), "Variable identifiers, names, and definitions must be nonempty.")
@@ -81,7 +82,7 @@ def validate_taxonomy(taxonomy):
         require(refs(variable["observation_levels"]) and variable["observation_levels"], "Observation levels are required.")
         require(refs(variable["record_kinds"]) and variable["record_kinds"] and
                 set(variable["record_kinds"]) <= {"source_row", "event", "aggregate_statistic", "study_definition"}, "Invalid variable record kinds.")
-        if taxonomy["schema_version"] == 2:
+        if taxonomy["schema_version"] >= 2:
             from evidence_confidence import validate_support
             require(isinstance(variable["evidence_support"], list), "Paper evidence support must be a list.")
             for support in variable["evidence_support"]:
@@ -110,6 +111,9 @@ def validate_taxonomy(taxonomy):
             if variable["data_type"] == "ordinal":
                 orders = [c["order"] for c in variable["categories"]]
                 require(None not in orders and len(orders) == len(set(orders)), "Finalized ordinal categories need unique ordering.")
+    if taxonomy["schema_version"] == 3:
+        from taxonomy_merge import validate_reconciliation
+        validate_reconciliation(taxonomy)
     return taxonomy
 
 
@@ -187,6 +191,8 @@ def compatible(variable, profile):
 def reconcile(base, profiles, version):
     """Match known labels/aliases within context; all new semantics stay provisional."""
     validate_taxonomy(base)
+    require(base["schema_version"] in (1, 2),
+            "Discover against a source taxonomy; use merge_taxonomies.py to reconcile source discoveries.")
     candidate = copy.deepcopy(base)
     candidate.update(version=version, status="candidate", base_version=base["version"])
     paper_support = base["schema_version"] == 2 or any("evidence_support" in p for p in profiles)

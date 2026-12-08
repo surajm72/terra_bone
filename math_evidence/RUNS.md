@@ -1,5 +1,9 @@
 # Evidence pipeline run specifications
 
+Use the [experiment management CLI](MANAGEMENT.md) to list local/stored versions,
+inspect dependencies, preview cleanup, restore and purge selected experiments.
+The commands below handle run execution and integrity tracking.
+
 `runs.py` implements the first pipeline layer: select source files, verify their
 bytes, freeze a reproducible input contract, and record a run's lifecycle and
 outputs. It uses Python 3.9+ and the standard library on macOS/Linux. Commands
@@ -9,7 +13,8 @@ This tracking module works locally and makes no network requests or model calls.
 The [dataset discovery executor](DISCOVERY.md) now uses it to profile raw datasets,
 execute sampling, and produce a candidate taxonomy and review artifacts. The
 tracking commands themselves do not execute that work. Supabase bucket/object
-references are retained from the manifest; database persistence is a later layer.
+references are retained from the manifest. Generated paper datasets can now be
+stored in Supabase through the separate application/storage layer.
 
 The [pipeline roadmap](plans/PIPELINE.md) records the overall goal, design
 decisions, and implementation status. The
@@ -18,7 +23,44 @@ next stage. The [taxonomy discovery design](plans/TAXONOMY_DISCOVERY.md) describ
 the overall structure and update loop. Deterministic dataset discovery and
 base-taxonomy inputs are implemented. The [paper executor](PAPER_DISCOVERY.md)
 adds PDF evidence, bounded OpenAI extraction and result-level confidence.
-Merge/split review tools remain future work.
+The [reconciliation executor](MERGING.md) now combines per-source candidates and
+records merge, related, different and defer decisions. Split operations remain
+future work.
+
+## Reconcile source taxonomies
+
+Run-specification version 5 freezes completed v2/v3 discoveries and explicit
+review decisions. It separates provenance from identity context and produces a
+shared schema-3 candidate with variable/category lineage.
+
+```sh
+.venv/bin/python math_evidence/merge_taxonomies.py math_evidence/run_specs/taxonomy_merge.json
+```
+
+Unknown context blocks equivalence. See [taxonomy reconciliation](MERGING.md)
+for the review-file contract, four-source pilot and downstream application.
+
+## Apply a discovered taxonomy
+
+Run-specification version 4 adds deterministic dataset application. It pins a
+taxonomy and completed paper-discovery runs, freezes accepted evidence and
+source mappings, and produces a versioned study-evidence dataset plus a review
+report. Candidate taxonomies require the explicit `allow_provisional` policy;
+older application contracts continue to require finalized taxonomies.
+
+```sh
+.venv/bin/python math_evidence/apply_taxonomy.py math_evidence/run_specs/paper_application.json
+.venv/bin/python math_evidence/apply_taxonomy.py math_evidence/run_specs/paper_application.json --store
+```
+
+The optional store step imports into Supabase and verifies a complete readback.
+See [taxonomy application](APPLICATION.md) for the contract, data model, grouping
+decisions, storage access and current pilot results. No model calls are made.
+
+The [comparison-aware application recipe](run_specs/paper_application_comparability.json)
+pins the shared schema-3 taxonomy and adds [outcome comparison metadata](OUTCOME_COMPARABILITY.md).
+Discovery and application snapshot the comparison policy code. Sample size is
+separate from observation level; source/study buckets do not authorize pooling.
 
 ## Execute dataset discovery
 
@@ -90,7 +132,7 @@ files, then create a new frozen run. Never edit a frozen snapshot.
 | `model` | `null` while planning, or `{ "provider": "...", "model_id": "...", "parameters": {} }`. Use a versioned model ID when the provider offers one. Credentials belong in the environment, outside run files. |
 | `prompts` | A list of `{ "name": "...", "version": "...", "path": "..." }`. Exact prompt bytes are archived and hashed. |
 | `code` | A declared code version and additional source-file paths. The run CLI and its local storage module are always archived; include all future pipeline modules and dependency lockfiles in `code.files`. |
-| `taxonomy` | `null` for discovery; a finalized version and exact file hash for application. |
+| `taxonomy` | `null` for discovery; a pinned version and exact hash for application. V1 requires finalized; v4 can explicitly permit a provisional candidate. |
 | `outputs` | Named expected artifacts, descriptions, and whether each is required before completion. Multiple files may be registered under a name. |
 
 Unknown fields, duplicate JSON keys/IDs, nonfinite numbers, invalid sample
@@ -119,7 +161,7 @@ This defines the intended sample without treating individual rows as independent
 students. Sampling execution and ID/partition checks belong to the extraction
 layer and are not claimed by `validate`.
 
-For application, `taxonomy` must contain `path`, `version`, and the file's
+For original v1 application, `taxonomy` must contain `path`, `version`, and the file's
 64-character lowercase `sha256`. Its JSON must include matching `version` and
 `"status": "finalized"`. This checks the version/finalization envelope;
 validation of the taxonomy's scientific contents belongs to its future layer.

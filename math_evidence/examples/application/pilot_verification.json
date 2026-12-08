@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "commit_before_application": "fbfa91d",
+  "application_run_id": "application-66650580112b75148827e90e",
+  "dataset_id": "dataset-7c6e5179f0715cf2da8f03f6",
+  "dataset_fingerprint": "7c6e5179f0715cf2da8f03f6a97646c841579f31fcbd655169df1a3667feda75",
+  "record_counts": {
+    "finding": 32,
+    "source": 2,
+    "statistic": 157,
+    "study": 3,
+    "variable_role": 97
+  },
+  "total_records": 291,
+  "review_status": "provisional",
+  "test_count": 82,
+  "real_supabase_round_trip_verified": true,
+  "completed_build_reused": true,
+  "database_import_reused": true,
+  "server_conflicting_import_rejected": true,
+  "server_invalid_reference_rejected": true,
+  "database_record_count_after_negative_tests": 291,
+  "access_checks": {
+    "rls_enabled_all_tables": true,
+    "anon_table_access": false,
+    "authenticated_table_access": false,
+    "client_rpc_execution": false,
+    "service_table_update": false,
+    "rpc_security_definer": false
+  },
+  "limitations": [
+    "Paper-evidence application only; raw tabular row exports are not implemented.",
+    "Dataset and taxonomy remain provisional with explicit mapping and statistical-input review items.",
+    "Statistical eligibility and causal identification are not assessed by the builder."
+  ]
+}

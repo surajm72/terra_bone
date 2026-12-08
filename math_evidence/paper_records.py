@@ -7,6 +7,7 @@ from evidence_confidence import ATTRIBUTION_POINTS, DESIGN_POINTS, QUALITY_DOMAI
 from paper_reader import check_citation, check_number
 from storage import EvidenceError
 from taxonomy import DATA_TYPES, stable_id
+from outcome_comparability import describe_outcome
 
 
 def obj(properties):
@@ -234,4 +235,8 @@ def evidence_profiles(extracted, packet):
                          "citations": variable["citations"], "observed_values_complete": True,
                          "observed_values": [{"value": c["label"], "order": c["order"], "proposed_aliases": c["aliases"], "citations": c["citations"]} for c in variable["categories"]],
                          "proposed_aliases": variable["aliases"], "evidence_support": support[variable["id"]], "warnings": []})
+    for profile in profiles:
+        descriptor = describe_outcome(profile)
+        if descriptor is not None:
+            profile["outcome_measurement"] = descriptor
     return profiles, findings
