@@ -27,6 +27,11 @@ The [reconciliation executor](MERGING.md) now combines per-source candidates and
 records merge, related, different and defer decisions. Split operations remain
 future work.
 
+Version 6 adds mixed paper/tabular application with frozen reader settings,
+exact discovery sampling and canonical source rows. See the
+[current three-source rebuild](MIXED_DATASETS.md) for recipes and verification.
+Earlier pilot identities below are historical and were archived during reset.
+
 ## Reconcile source taxonomies
 
 Run-specification version 5 freezes completed v2/v3 discoveries and explicit

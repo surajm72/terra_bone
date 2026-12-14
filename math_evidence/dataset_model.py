@@ -12,14 +12,18 @@ from outcome_comparability import (POLICY as COMPARISON_POLICY, describe_outcome
                                    paper_record_unit, profile_snapshot, source_definition, validate_comparisons)
 
 
-RECORD_KINDS = {"source", "study", "finding", "variable_role", "statistic"}
+RECORD_KINDS = {"source", "study", "finding", "variable_role", "statistic", "observation"}
 
 
 def validate_application_config(spec):
     config = spec["application"]
-    runs.object_fields(config, ("evidence_runs", "taxonomy_policy", "value_bindings"), "application")
+    fields = ("evidence_runs", "taxonomy_policy", "value_bindings")
+    runs.object_fields(config, fields + (("tabular_sources",) if spec["schema_version"] == 6 else ()), "application")
     if spec["mode"] != "application" or spec["model"] is not None or spec["prompts"]:
-        raise EvidenceError("Run spec v4 is deterministic taxonomy application; use application mode, model: null and prompts: [].")
+        raise EvidenceError("Taxonomy application is deterministic; use application mode, model: null and prompts: [].")
+    if spec["schema_version"] == 6:
+        from tabular_application import validate_tabular_config
+        validate_tabular_config(config["tabular_sources"], spec["inputs"]["source_ids"])
     if config["taxonomy_policy"] not in {"require_finalized", "allow_provisional"}:
         raise EvidenceError("Choose require_finalized or explicitly allow_provisional taxonomy policy.")
     if not isinstance(config["evidence_runs"], list) or not config["evidence_runs"]:
@@ -43,7 +47,8 @@ def validate_application_config(spec):
         if key in seen or binding["source_id"] not in spec["inputs"]["source_ids"] or binding["review_status"] not in {"reviewed", "provisional"}:
             raise EvidenceError("Value bindings require unique scoped labels and explicit review status.")
         seen.add(key)
-    if any(policy != {"method": "all", "partition": None} for policy in spec["sampling"].values()):
+    if any(policy != {"method": "all", "partition": None} for sid, policy in spec["sampling"].items()
+           if sid not in config.get("tabular_sources", {})):
         raise EvidenceError("Paper application consumes all selected accepted evidence; it does not resample published findings.")
 
 
@@ -263,7 +268,7 @@ def validate_dataset(dataset):
     if "outcome_comparability" in dataset:
         fields.add("outcome_comparability")
     runs.object_fields(dataset, fields, "dataset")
-    if dataset["schema_version"] != 1 or dataset["kind"] != "paper_evidence" or dataset["review_status"] != "provisional" or dataset["review_required"] is not True:
+    if (dataset["schema_version"], dataset["kind"]) not in {(1, "paper_evidence"), (2, "mixed_evidence")} or dataset["review_status"] != "provisional" or dataset["review_required"] is not True:
         raise EvidenceError("Unsupported dataset contract or review status.")
     taxonomy = validate_taxonomy(dataset["taxonomy"]["document"])
     if (taxonomy["taxonomy_id"], taxonomy["version"], taxonomy["status"]) != (dataset["taxonomy"]["taxonomy_id"], dataset["taxonomy"]["version"], dataset["taxonomy"]["status"]):
@@ -277,12 +282,14 @@ def validate_dataset(dataset):
     by_id = {}
     for record in records:
         runs.object_fields(record, ("id", "kind", "source_id", "study_id", "finding_id", "variable_id", "payload"), "dataset record")
-        if record["id"] in by_id or record["kind"] not in RECORD_KINDS or not isinstance(record["payload"], dict):
+        if record["id"] in by_id or record["kind"] not in RECORD_KINDS or (record["kind"] == "observation" and dataset["schema_version"] != 2) or not isinstance(record["payload"], dict):
             raise EvidenceError("Duplicate or invalid dataset record.")
         by_id[record["id"]] = record
         if record["variable_id"] is not None and record["variable_id"] not in variables:
             raise EvidenceError("A dataset value refers to a variable outside the pinned taxonomy.")
     sources = {r["source_id"] for r in records if r["kind"] == "source"}
+    if len(sources) != sum(r["kind"] == "source" for r in records):
+        raise EvidenceError("Each dataset source requires exactly one source record.")
 
     def check_binding(binding):
         variable = variables.get(binding["variable_id"])
@@ -299,7 +306,7 @@ def validate_dataset(dataset):
         if record["source_id"] not in sources:
             raise EvidenceError("A dataset record refers to an unknown source.")
         kind = record["kind"]
-        if ((kind == "source" and any(record[k] is not None for k in ("study_id", "finding_id", "variable_id"))) or
+        if ((kind in {"source", "observation"} and any(record[k] is not None for k in ("study_id", "finding_id", "variable_id"))) or
             (kind == "study" and (record["study_id"] != record["id"] or record["finding_id"] is not None or record["variable_id"] is not None)) or
             (kind == "finding" and (record["study_id"] is None or record["finding_id"] != record["id"])) or
             (kind in {"variable_role", "statistic"} and (record["study_id"] is None or record["finding_id"] is None))):
@@ -322,6 +329,11 @@ def validate_dataset(dataset):
     if dict(Counter(r["kind"] for r in records)) != dataset["record_counts"]:
         raise EvidenceError("Dataset counts do not match its records.")
     validate_comparisons(dataset, by_id)
+    if dataset["schema_version"] == 2:
+        from tabular_application import validate_observations
+        if "outcome_comparability" not in dataset or not any(r["kind"] == "finding" for r in records):
+            raise EvidenceError("Mixed evidence requires paper findings and an explicit outcome comparison policy.")
+        validate_observations(dataset, by_id, variables)
     body = {k: v for k, v in dataset.items() if k not in {"dataset_id", "fingerprint"}}
     checksum = runs.digest_bytes(runs.canonical(body))
     if dataset["fingerprint"] != checksum or dataset["dataset_id"] != "dataset-" + checksum[:24]:

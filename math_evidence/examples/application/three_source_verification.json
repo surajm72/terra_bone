@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "application_report": "runs/application-311344be8a4c7f08530b8e17/outputs/application_report/33aadb80c6666480ac78065a92a06b5a44e09af1e0eb1e0e1a5f3755beb4cda1/application_report.md",
+    "dataset": "runs/application-311344be8a4c7f08530b8e17/outputs/dataset/4962ad5195a1a8becd9662a300628e4df44a01463e7cbd23354d85961c0f2b5a/dataset.json",
+    "merge_review": "runs/three_source_merge_review.json"
+  },
+  "checks": {
+    "active_stored_dataset_count": 1,
+    "active_stored_taxonomy_count": 1,
+    "all_sources_hash_verified": true,
+    "full_paginated_storage_readback_exact": true,
+    "idempotent_rpc_repeat_reused": true,
+    "initial_timed_out_import_rolled_back_completely": true,
+    "invalid_large_rest_payload_timed_out": true,
+    "invalid_tabular_reference_sqlstate": "22023",
+    "paper_statistics_exactly_matched": 157,
+    "raw_source_cells_exactly_matched": 23004,
+    "unit_tests_passed": 143
+  },
+  "dataset": {
+    "application_run_id": "application-311344be8a4c7f08530b8e17",
+    "canonical_json_bytes": 6779459,
+    "fingerprint": "ebcb49c9d153df81fa63ace3b75c9b436f97be5eaf10bb9449c325b154cee32b",
+    "id": "dataset-ebcb49c9d153df81fa63ace3",
+    "kind": "mixed_evidence",
+    "outcome_bucket_count": 45,
+    "paper_bucket_count": 38,
+    "record_count": 2209,
+    "record_counts": {
+      "finding": 32,
+      "observation": 1917,
+      "source": 3,
+      "statistic": 157,
+      "study": 3,
+      "variable_role": 97
+    },
+    "review_status": "provisional",
+    "schema_version": 2,
+    "school_bucket_count": 7,
+    "source_record_counts": {
+      "D002": 1918,
+      "P005": 104,
+      "P007": 187
+    },
+    "tabular_value_count": 23004,
+    "tabular_value_status_counts": {
+      "reported": 21646,
+      "suppressed": 1358
+    }
+  },
+  "discovery_runs": [
+    {
+      "fingerprint": "2524dda58e22def8a7ad676263fab689ce06935bc98da2ce21dd8a8c54c2d49b",
+      "run_id": "discovery-2524dda58e22def8a7ad6762"
+    },
+    {
+      "fingerprint": "ab5dfb79ff144750d947141128f09b85715df5466e77537c4c72b2031476564d",
+      "run_id": "discovery-ab5dfb79ff144750d9471411"
+    }
+  ],
+  "limitations": [
+    "Taxonomy and evidence remain provisional; merge proposals require human review.",
+    "No cross-source pooling, statistical eligibility or causal identification has been established.",
+    "The initial import was optimized after hitting the unchanged eight-second API timeout. Invalid large REST payloads can also hit that timeout; SQL-level invalid-reference rejection was verified."
+  ],
+  "model_responses": {
+    "cache_reused": 6,
+    "new_api_calls": 0,
+    "source_validation_repeated": true
+  },
+  "reconciliation": {
+    "canonical_variable_count": 50,
+    "incomplete_context_members": 50,
+    "merged_definition_count": 0,
+    "pending_proposals": 19,
+    "proposal_count": 19,
+    "run_id": "reconciliation-6f54fbb9c0b94975de1d01fe",
+    "source_count": 3,
+    "source_variable_count": 50,
+    "taxonomy_sha256": "35b7a47c2d0abac6ae12c2879c8d7b4f10eb4b7b1c0fa35fe153af7e28ae0184",
+    "taxonomy_version": "reconciled-6f54fbb9c0b94975"
+  },
+  "reset": {
+    "empty_active_catalog_verified": true,
+    "local_runs_archived": 20,
+    "operation_id": "cleanup-6de2d554245e8d3ae4806e2b4ab59df398af21ec3ae76bb79c317a68c5c21a3a",
+    "raw_sources_and_recovery_backups_preserved": true,
+    "stored_datasets_removed": 3,
+    "stored_taxonomies_removed": 2
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "bytes": 1551360,
+      "sha256": "1409750cb1972c42fb536f35699256e498df564cb4b656bfe29eb9176a922fa4",
+      "source_id": "D002",
+      "title": "Florida Spring 2025 B.E.S.T. Algebra 1 EOC: State Report of Schools"
+    },
+    {
+      "bytes": 312434,
+      "sha256": "5992b2c29c2aa05245b53a2a31aa328d92d4a2b29dbac7c9a00184e18c661c8a",
+      "source_id": "P005",
+      "title": "Getting Back on Track: Comparing the Effects of Online and Face-to-Face Credit Recovery in Algebra I"
+    },
+    {
+      "bytes": 437843,
+      "sha256": "92640e3acd42ea9ddce6ee014fd487fe9f393794d3aadfa6422a50a33ec0420b",
+      "source_id": "P007",
+      "title": "Example Problems that Improve Student Learning in Algebra: Differentiating between Correct and Incorrect Examples"
+    }
+  ],
+  "storage_receipt": {
+    "dataset_id": "dataset-ebcb49c9d153df81fa63ace3",
+    "fingerprint": "ebcb49c9d153df81fa63ace3b75c9b436f97be5eaf10bb9449c325b154cee32b",
+    "project_url": "https://gghrevywewsmgeqymjae.supabase.co",
+    "record_count": 2209,
+    "reused": false,
+    "round_trip_verified": true,
+    "taxonomy_version": "reconciled-6f54fbb9c0b94975"
+  },
+  "verified_at_utc": "2026-12-08T02:19:51.976629+00:00"
+}

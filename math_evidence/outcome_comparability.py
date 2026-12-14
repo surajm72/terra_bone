@@ -167,6 +167,16 @@ def make_comparison(profile, variable_id, statistic, time_point, source_id, stud
             "statistical_eligibility": "not_assessed", "cross_source_pooling": "not_assessed"}
 
 
+def bucket_ids(records):
+    result = set()
+    for row in records:
+        if row["kind"] == "statistic":
+            result.add(row["payload"].get("outcome_comparison", {}).get("bucket_id"))
+        elif row["kind"] == "observation":
+            result.update(v["outcome_bucket_id"] for v in row["payload"]["values"])
+    return result - {None}
+
+
 def inventory(records):
     comparisons = [(r, r["payload"]["outcome_comparison"]) for r in records if r["kind"] == "statistic"]
     groups = defaultdict(list)

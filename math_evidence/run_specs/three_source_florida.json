@@ -1,0 +1,94 @@
+{
+  "code": {
+    "files": [],
+    "version": "dataset-discovery-v1"
+  },
+  "discovery": {
+    "base_taxonomy": {
+      "path": "../taxonomies/empty.json",
+      "sha256": "d8b4a65fde62dcf5ff4e4ca31b3231c98b225ac59d7c35774f485a54a1babcf2",
+      "version": "seed-v1"
+    },
+    "category_limit": 32,
+    "readers": {
+      "D002": {
+        "fields": {},
+        "format": "florida_xls",
+        "observation_level": "school",
+        "record_kind": "aggregate_statistic"
+      }
+    }
+  },
+  "extraction": {
+    "settings": {
+      "keep_outcome_measures_distinct": true,
+      "preserve_missing_and_suppression_codes": true,
+      "preserve_observation_level_and_record_kind": true,
+      "preserve_raw_values": true,
+      "require_source_locators": true,
+      "unresolved_mappings": "flag_for_review"
+    },
+    "version": "pilot-v1"
+  },
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "D002"
+    ]
+  },
+  "mode": "discovery",
+  "model": null,
+  "name": "three-source-florida-discovery",
+  "outputs": [
+    {
+      "description": "Source field labels, types, units, bounded observed values and locators.",
+      "name": "field_profiles",
+      "required": true
+    },
+    {
+      "description": "Provisional taxonomy with evidence-linked definitions and scoped aliases.",
+      "name": "taxonomy_candidate",
+      "required": true
+    },
+    {
+      "description": "Source fields and categorical values mapped to canonical identifiers.",
+      "name": "source_mappings",
+      "required": true
+    },
+    {
+      "description": "Recorded additions, matches, aliases, and their source evidence.",
+      "name": "change_proposals",
+      "required": true
+    },
+    {
+      "description": "Coverage, sampling, unresolved cases, and candidate definitions requiring review.",
+      "name": "review_report",
+      "required": true
+    }
+  ],
+  "prompts": [],
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "schema_version": 2,
+  "scope": {
+    "description": "Discover the Florida school-results candidate for the two-paper and one-dataset rebuild.",
+    "exclusion_criteria": [
+      "Exclude Florida state totals and non-school rows from school-level profiles.",
+      "Keep identifiers and free text out of category enumerations."
+    ],
+    "inclusion_criteria": [
+      "Profile all columns in the selected raw dataset partitions.",
+      "Keep field definitions, observation levels, units, and missing-value conventions attached to source profiles."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "taxonomy": null
+}

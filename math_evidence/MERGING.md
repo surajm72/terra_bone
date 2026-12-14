@@ -3,6 +3,12 @@
 Implementation checkpoint: December 7, 2026. This stage comes before expanding
 dataset construction or building statistical and graph tools.
 
+The [current three-source rebuild](MIXED_DATASETS.md) uses P005/P007 and D002:
+50 source definitions, 50 canonical variables, 19 proposed pairs and zero proven
+merges. The default recipe pins these fresh discoveries. The earlier four-source
+pilot below is historical and recoverably archived. Raw tabular application is
+now implemented through run specification v6.
+
 ## First-version contract
 
 Each selected source retains a local candidate taxonomy, its original field

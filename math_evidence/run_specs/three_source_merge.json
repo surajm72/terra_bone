@@ -1,0 +1,103 @@
+{
+  "code": {
+    "files": [],
+    "version": "taxonomy-merge-v1"
+  },
+  "extraction": {
+    "settings": {
+      "policy": "exact-context-v1",
+      "unknown_context": "blocks_equivalence",
+      "upstream_sampling": "retained"
+    },
+    "version": "taxonomy-reconciliation-v1"
+  },
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "D002",
+      "P005",
+      "P007"
+    ]
+  },
+  "mode": "reconciliation",
+  "model": null,
+  "name": "three-source-taxonomy-merge",
+  "outputs": [
+    {
+      "description": "Per-source candidate definitions, evidence references and structured comparison contexts.",
+      "name": "source_taxonomies",
+      "required": true
+    },
+    {
+      "description": "Shared schema-3 candidate with original source members and complete merge lineage.",
+      "name": "taxonomy_candidate",
+      "required": true
+    },
+    {
+      "description": "Source-field and categorical-value mappings to canonical identifiers.",
+      "name": "source_mappings",
+      "required": true
+    },
+    {
+      "description": "Similar or explicitly reviewed pairs, context comparisons and blocking issues.",
+      "name": "merge_proposals",
+      "required": true
+    },
+    {
+      "description": "Automatic and reviewed decisions, reasons, evidence and context annotations.",
+      "name": "merge_decisions",
+      "required": true
+    },
+    {
+      "description": "Source counts, proven merges, context gaps and a readable review inventory.",
+      "name": "review_report",
+      "required": true
+    }
+  ],
+  "prompts": [],
+  "reconciliation": {
+    "discovery_runs": [
+      {
+        "fingerprint": "ab5dfb79ff144750d947141128f09b85715df5466e77537c4c72b2031476564d",
+        "path": "../runs/discovery-ab5dfb79ff144750d9471411"
+      },
+      {
+        "fingerprint": "2524dda58e22def8a7ad676263fab689ce06935bc98da2ce21dd8a8c54c2d49b",
+        "path": "../runs/discovery-2524dda58e22def8a7ad6762"
+      }
+    ],
+    "review": null
+  },
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "schema_version": 5,
+  "scope": {
+    "description": "Reconcile per-source taxonomy candidates from the existing paper and tabular discoveries before building the combined dataset.",
+    "exclusion_criteria": [
+      "No model interpretation, numeric conversion, observation pooling, statistical estimation or causal inference.",
+      "Unknown context remains explicit; similar labels are review proposals."
+    ],
+    "inclusion_criteria": [
+      "Preserve every selected source definition, measurement boundary, categorical value and evidence link.",
+      "Merge only equivalent definitions with supported compatible context; record all decisions and mappings."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "taxonomy": null
+}

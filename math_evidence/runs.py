@@ -156,11 +156,11 @@ def no_credentials(value):
 
 
 def validate_spec(spec):
-    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3, 4, 5):
+    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3, 4, 5, 6):
         raise RunError("Unsupported run spec schema_version.")
     fields = ("schema_version", "name", "mode", "inputs", "scope", "sampling",
               "extraction", "model", "prompts", "code", "taxonomy", "outputs")
-    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",)}[spec["schema_version"]]
+    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",)}[spec["schema_version"]]
     object_fields(spec, fields + extra, "Run spec")
     text_value(spec["name"], "name", identifier=True)
     if spec["mode"] not in (("reconciliation",) if spec["schema_version"] == 5 else ("discovery", "application")):
@@ -252,7 +252,7 @@ def validate_spec(spec):
     if spec["schema_version"] == 3:
         from paper_records import validate_paper_config
         validate_paper_config(spec)
-    if spec["schema_version"] == 4:
+    if spec["schema_version"] in (4, 6):
         from dataset_model import validate_application_config
         validate_application_config(spec)
     if spec["schema_version"] == 5:
@@ -280,7 +280,7 @@ def contained_file(base, reference):
 
 
 def readiness(spec):
-    if spec["schema_version"] in (2, 4, 5):
+    if spec["schema_version"] in (2, 4, 5, 6):
         return []
     issues = []
     if spec["model"] is None:
@@ -325,7 +325,7 @@ def prepare(spec_path):
         if file_hash(path) != (checksum, size):
             raise RunError("Source {} does not match its manifest hash and size.".format(source_id))
         bucket, object_path = acquisition.get("bucket"), acquisition.get("object_path")
-        local_origin = spec["schema_version"] in (2, 3, 4, 5) and acquisition.get("origin") == "local"
+        local_origin = spec["schema_version"] in (2, 3, 4, 5, 6) and acquisition.get("origin") == "local"
         if local_origin:
             if bucket is not None or object_path is not None:
                 raise RunError("Local source metadata must not claim a Supabase bucket or object path.")
@@ -356,12 +356,15 @@ def prepare(spec_path):
     if spec["schema_version"] == 3:
         code_paths.extend(ROOT / name for name in ("papers.py", "paper_reader.py", "paper_records.py", "paper_api.py",
                                                   "evidence_confidence.py", "taxonomy.py", "requirements-papers.txt"))
-    if spec["schema_version"] == 4:
+    if spec["schema_version"] in (4, 6):
         code_paths.extend(ROOT / name for name in ("apply_taxonomy.py", "dataset_model.py", "dataset_store.py", "dataset_store.sql", "taxonomy.py", "evidence_confidence.py"))
         code_paths.append(ROOT / "taxonomy_merge.py")
+    if spec["schema_version"] == 6:
+        code_paths.extend(ROOT / name for name in ("mixed_application.py", "tabular_application.py", "dataset_readers.py",
+                                                  "requirements-discovery.txt", "mixed_dataset_store.sql"))
     if spec["schema_version"] == 5:
         code_paths.extend(ROOT / name for name in ("merge_taxonomies.py", "taxonomy_merge.py", "taxonomy.py", "evidence_confidence.py"))
-    if spec["schema_version"] in (2, 3, 4):
+    if spec["schema_version"] in (2, 3, 4, 6):
         code_paths.append(ROOT / "outcome_comparability.py")
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
@@ -382,13 +385,13 @@ def prepare(spec_path):
         if digest_bytes(content) != reference["sha256"]:
             raise RunError("Taxonomy does not match the pinned SHA-256 hash.")
         allowed = {"finalized"}
-        if spec["schema_version"] == 4:
+        if spec["schema_version"] in (4, 6):
             from taxonomy import validate_taxonomy
             validate_taxonomy(taxonomy)
             if spec["application"]["taxonomy_policy"] == "allow_provisional":
                 allowed.add("candidate")
         if not isinstance(taxonomy, dict) or taxonomy.get("status") not in allowed or taxonomy.get("version") != reference["version"]:
-            raise RunError("Application requires a finalized taxonomy with the pinned version unless v4 explicitly allows a provisional candidate.")
+            raise RunError("Application requires a finalized taxonomy with the pinned version unless explicitly allowing a provisional candidate.")
         add_asset("taxonomy", "taxonomy", reference["version"], content, ".json")
     dependencies = "Python standard library only"
     if spec["schema_version"] in (2, 3):
@@ -465,6 +468,11 @@ def prepare(spec_path):
             validate_review(parse_json(content))
             add_asset("merge_review", "review", "1", content, ".json")
         definition["reconciliation_inputs"] = freeze_inputs(spec, base, sources, add_asset)
+    if spec["schema_version"] == 6:
+        from mixed_application import freeze_inputs
+        definition["application_inputs"] = freeze_inputs(spec, base, sources, add_asset)
+        definition["runtime"]["dependencies"] = {"xlrd": importlib.metadata.version("xlrd")} if any(
+            r["format"] == "florida_xls" for b in definition["application_inputs"] for r in b.get("readers", {}).values()) else {}
     fingerprint = digest_bytes(canonical(definition))
     lock = {"schema_version": SCHEMA_VERSION, "run_id": spec["mode"] + "-" + fingerprint[:24],
             "fingerprint": fingerprint, "definition": definition}

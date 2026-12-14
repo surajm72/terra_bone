@@ -3,10 +3,13 @@
 Use [experiment management](MANAGEMENT.md) to inspect which versions are local or
 stored and to preview, back up, remove or restore selected generated versions.
 
-`apply_taxonomy.py` consumes a pinned taxonomy and completed paper-discovery
-runs, builds a versioned study-evidence dataset, and optionally stores it in
-Supabase. This is the first application adapter. Raw tabular observation
-exports, statistical estimators and graph generation remain separate work.
+`apply_taxonomy.py` consumes a pinned taxonomy and completed discoveries,
+builds a versioned evidence dataset, and optionally stores it in Supabase.
+Version 4 retains paper evidence; version 6 adds canonical tabular observations.
+The [current three-source run](MIXED_DATASETS.md) is stored as
+`dataset-ebcb49c9d153df81fa63ace3`, with 50 taxonomy variables, 32 paper
+findings and 1,917 school observations. Statistical estimators and graph generation
+remain separate work. Earlier pilot IDs below describe archived versions.
 
 The application makes no model calls. It retains reported values, source
 wording and citations while mapping variables and categorical values to the
@@ -85,7 +88,7 @@ Selecting a taxonomy subset leaves omitted mappings explicit in the output.
 
 The existing v1 tracking, v2 dataset-discovery and v3 paper-discovery contracts
 remain supported. Older application specifications still require finalized
-taxonomies. The new candidate policy is restricted to explicit v4 application.
+taxonomies. The candidate policy requires explicit v4/v6 application configuration.
 
 ## X and Y representation
 
@@ -198,7 +201,7 @@ requires no paper re-extraction or model credential.
 .venv/bin/python -m unittest discover -s math_evidence -p 'test_*.py'
 ```
 
-134 tests pass, including candidate-policy checks, input drift, frozen evidence,
+143 tests pass, including mixed application, candidate-policy checks, input drift, frozen evidence,
 canonical aliases and category sets, unresolved mappings, X/Y record links,
 original numeric values, group versus contrast precision, completed replay,
 storage pagination, corruption detection, idempotent imports and credential-safe

@@ -2,6 +2,11 @@
 
 Planning checkpoint: December 7, 2026.
 
+The [current three-source dataset](MIXED_DATASETS.md),
+`dataset-ebcb49c9d153df81fa63ace3`, has 45 provisional buckets: 38 paper
+result buckets and seven Florida school fields. Their source and record grains
+remain separate. The earlier pilot described below was archived during reset.
+
 Discovery should describe outcome measurements explicitly. Dataset construction
 should retain those descriptions and assign provisional comparison buckets.
 The bucket describes a candidate grouping, not a statistical eligibility decision.

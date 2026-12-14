@@ -1,4 +1,5 @@
--- Version 1 of the private, service-only dataset store. Apply once as a Supabase migration.
+-- Fresh-install schema, including mixed evidence support. Existing v1 installs
+-- use mixed_dataset_store.sql after experiment_management.sql.
 create table public.math_taxonomy_versions (
   sha256 text primary key check (sha256 ~ '^[a-f0-9]{64}$'),
   taxonomy_id text not null,
@@ -24,7 +25,7 @@ create table public.math_dataset_records (
   dataset_id text not null references public.math_datasets(id),
   id text not null,
   ordinal integer not null check (ordinal > 0),
-  kind text not null check (kind in ('source', 'study', 'finding', 'variable_role', 'statistic')),
+  kind text not null check (kind in ('source', 'study', 'finding', 'variable_role', 'statistic', 'observation')),
   source_id text not null,
   study_id text,
   finding_id text,
@@ -34,7 +35,7 @@ create table public.math_dataset_records (
   unique (dataset_id, ordinal),
   foreign key (dataset_id, study_id) references public.math_dataset_records(dataset_id, id) deferrable initially deferred,
   foreign key (dataset_id, finding_id) references public.math_dataset_records(dataset_id, id) deferrable initially deferred,
-  check ((kind = 'source' and study_id is null and finding_id is null and variable_id is null)
+  check ((kind in ('source', 'observation') and study_id is null and finding_id is null and variable_id is null)
       or (kind = 'study' and study_id is not null and study_id = id and finding_id is null and variable_id is null)
       or (kind = 'finding' and study_id is not null and finding_id is not null and finding_id = id)
       or (kind in ('variable_role', 'statistic') and study_id is not null and finding_id is not null))
@@ -63,8 +64,9 @@ declare
   v_invalid boolean;
 begin
   if jsonb_typeof(p_dataset) is distinct from 'object'
-     or p_dataset->>'schema_version' is distinct from '1'
-     or p_dataset->>'kind' is distinct from 'paper_evidence'
+     or coalesce(not ((p_dataset->>'schema_version' = '1' and p_dataset->>'kind' = 'paper_evidence')
+             or (p_dataset->>'schema_version' = '2' and p_dataset->>'kind' = 'mixed_evidence')), true)
+     or p_dataset->>'review_required' is distinct from 'true'
      or p_dataset->>'review_status' is distinct from 'provisional'
      or coalesce(v_id !~ '^dataset-[a-f0-9]{24}$', true)
      or coalesce((p_dataset->>'fingerprint') !~ '^[a-f0-9]{64}$', true)
@@ -85,16 +87,64 @@ begin
   if v_counts is distinct from p_dataset->'record_counts' then
     raise exception using errcode = '22023', message = 'Dataset record counts mismatch';
   end if;
+  if p_dataset->>'schema_version' = '1' and exists (
+    select 1 from jsonb_array_elements(p_dataset->'records') r where r->>'kind' = 'observation'
+  ) then
+    raise exception using errcode = '22023', message = 'Paper-only datasets cannot contain tabular observations';
+  end if;
+  if p_dataset->>'schema_version' = '2' then
+    if not exists (select 1 from jsonb_array_elements(p_dataset->'records') r where r->>'kind' = 'observation')
+       or not exists (select 1 from jsonb_array_elements(p_dataset->'records') r where r->>'kind' = 'finding')
+       or exists (
+         select 1 from jsonb_array_elements(p_dataset->'records') r
+         where (r->>'kind' = 'observation' and jsonb_typeof(r->'payload'->'values') is distinct from 'array')
+            or (r->>'kind' = 'source' and r->'payload'->>'source_kind' = 'tabular_dataset'
+                and jsonb_typeof(r->'payload'->'tabular_application'->'fields') is distinct from 'array')
+       ) then
+      raise exception using errcode = '22023', message = 'Mixed datasets need paper findings and tabular field catalogs and rows';
+    end if;
+    with source_records as materialized (
+      select r from jsonb_array_elements(p_dataset->'records') r
+    ), sources as materialized (
+      select r->>'source_id' as source_id, r->'payload'->'tabular_application'->'fields' as fields
+      from source_records
+      where r->>'kind' = 'source' and r->'payload'->>'source_kind' = 'tabular_dataset'
+    ), fields as materialized (
+      select s.source_id, f->'profile'->>'id' as field_id, f->>'variable_id' as variable_id
+      from sources s cross join lateral jsonb_array_elements(s.fields) f
+    ), variables as materialized (
+      select v->>'id' as id from jsonb_array_elements(v_tax->'document'->'variables') v
+    ), observations as materialized (
+      select r from source_records where r->>'kind' = 'observation'
+    ), cells as materialized (
+      select o.r->>'source_id' as source_id, c->>'field_id' as field_id, c->>'variable_id' as variable_id
+      from observations o cross join lateral jsonb_array_elements(o.r->'payload'->'values') c
+    )
+    select exists (
+      select 1 from observations o left join sources s on s.source_id = o.r->>'source_id'
+      where s.source_id is null or jsonb_array_length(o.r->'payload'->'values') <> jsonb_array_length(s.fields)
+      union all
+      select 1 from cells c left join fields f on f.source_id = c.source_id and f.field_id = c.field_id
+                           left join variables v on v.id = c.variable_id
+      where f.field_id is null or f.variable_id is distinct from c.variable_id
+         or (c.variable_id is not null and v.id is null)
+    ) into v_invalid;
+    if v_invalid then
+      raise exception using errcode = '22023', message = 'Tabular field, canonical variable or source reference mismatch';
+    end if;
+  end if;
   with records as materialized (
     select r->>'id' as id, r->>'kind' as kind, r->>'source_id' as source_id,
            r->>'study_id' as study_id, r->>'finding_id' as finding_id, r->>'variable_id' as variable_id
     from jsonb_array_elements(p_dataset->'records') r
+  ), variables as materialized (
+    select v->>'id' as id from jsonb_array_elements(v_tax->'document'->'variables') v
   )
   select exists (
     select 1 from records r left join records s on s.id = r.study_id left join records f on f.id = r.finding_id
     where (r.study_id is not null and (s.id is null or s.kind <> 'study' or s.source_id <> r.source_id))
        or (r.finding_id is not null and (f.id is null or f.kind <> 'finding' or f.source_id <> r.source_id or f.study_id is distinct from r.study_id))
-       or (r.variable_id is not null and not exists (select 1 from jsonb_array_elements(v_tax->'document'->'variables') v where v->>'id' = r.variable_id))
+       or (r.variable_id is not null and not exists (select 1 from variables v where v.id = r.variable_id))
        or not exists (select 1 from records p where p.kind = 'source' and p.source_id = r.source_id)
   ) into v_invalid;
   if v_invalid then

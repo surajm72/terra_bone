@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 import runs
+from outcome_comparability import bucket_ids
 from storage import EvidenceError
 
 
@@ -83,8 +84,7 @@ def scan_local(root):
                             "status": data["review_status"], "created_at": state["created_at"], "application_run_id": path.name,
                             "taxonomy_sha256": data["taxonomy"]["sha256"], "record_counts": data["record_counts"],
                             "source_ids": sorted({r["source_id"] for r in data["records"] if r["kind"] == "source"}),
-                            "bucket_count": len({r["payload"].get("outcome_comparison", {}).get("bucket_id") for r in data["records"]
-                                                if r["kind"] == "statistic" and r["payload"].get("outcome_comparison", {}).get("bucket_id")}),
+                            "bucket_count": len(bucket_ids(data["records"])),
                             "comparison_policy": data.get("outcome_comparability", {}).get("policy_version"), "copy": copy})
                         tax, sha = data["taxonomy"]["document"], data["taxonomy"]["sha256"]
                         tax_copy = {**copy, "embedded": True, "dataset_id": data["dataset_id"]}

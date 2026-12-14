@@ -280,12 +280,9 @@ def profile_florida(path, source, config, sampling, limit):
     excluded = []
     for row_number, row in iterator:
         seen += 1
-        district, school = display(row[0]), display(row[2])
-        if district == "00":
-            excluded.append({"row": row_number, "reason": "state_total", "observation_level": "state"})
-            continue
-        if not re.fullmatch(r"\d{2}", district) or not re.fullmatch(r"\d{4}", school):
-            excluded.append({"row": row_number, "reason": "non_school_row"})
+        reason = florida_exclusion(row)
+        if reason:
+            excluded.append({"row": row_number, "reason": reason, **({"observation_level": "state"} if reason == "state_total" else {})})
             continue
         selected += 1
         for field, raw in zip(fields, row):
@@ -300,3 +297,35 @@ def profile_source(path, source, config, sampling, limit):
     if config["format"] == "florida_xls":
         return profile_florida(path, source, config, sampling, limit)
     return profile_delimited(path, source, config, sampling, limit)
+
+
+def florida_exclusion(row):
+    district, school = display(row[0]), display(row[2])
+    if district == "00":
+        return "state_total"
+    if not re.fullmatch(r"\d{2}", district) or not re.fullmatch(r"\d{4}", school):
+        return "non_school_row"
+    return None
+
+
+def observation_rows(path, config, sampling, coverage):
+    """Replay exactly the profiled row partition, preserving physical locators."""
+    if config["format"] == "florida_xls":
+        iterator = florida_rows(path)
+        header, labels, table = next(iterator)
+        yield header, labels, table
+        for row_number, row in iterator:
+            if florida_exclusion(row) is None:
+                yield row_number, row
+        return
+    iterator = delimited_rows(path, config, sampling)
+    header, table = next(iterator)
+    chosen = coverage.get("selected_unit_ids") if sampling["method"] == "hash_sample" else None
+    if sampling["method"] == "hash_sample" and not isinstance(chosen, list):
+        raise TaxonomyError("Frozen sampled observations require the original selected unit IDs.")
+    chosen = set(chosen) if chosen is not None else None
+    index = header.index(sampling["id_field"]) if chosen is not None else None
+    yield header, header, table
+    for row_number, row in iterator:
+        if chosen is None or row[index] in chosen:
+            yield row_number, row

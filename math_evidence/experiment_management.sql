@@ -27,8 +27,14 @@ returns jsonb language sql stable security invoker set search_path = '' as $$
         'comparison_policy', d.metadata->'outcome_comparability'->>'policy_version',
         'source_ids', (select coalesce(jsonb_agg(r.source_id order by r.source_id), '[]'::jsonb)
                        from public.math_dataset_records r where r.dataset_id = d.id and r.kind = 'source'),
-        'bucket_count', (select count(distinct r.payload->'outcome_comparison'->>'bucket_id')
-                         from public.math_dataset_records r where r.dataset_id = d.id and r.kind = 'statistic')
+        'bucket_count', (select count(distinct b.bucket_id) from (
+          select r.payload->'outcome_comparison'->>'bucket_id' as bucket_id
+          from public.math_dataset_records r where r.dataset_id = d.id and r.kind = 'statistic'
+          union all
+          select c->>'outcome_bucket_id' from public.math_dataset_records r
+          cross join lateral jsonb_array_elements(r.payload->'values') c
+          where r.dataset_id = d.id and r.kind = 'observation'
+        ) b)
       ) order by d.created_at desc, d.id) from public.math_datasets d), '[]'::jsonb),
     'taxonomies', coalesce((
       select jsonb_agg(jsonb_build_object(

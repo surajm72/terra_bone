@@ -1,29 +1,167 @@
 {
-  "schema_version": 4,
-  "name": "paper-dataset-pilot",
-  "mode": "application",
+  "application": {
+    "evidence_runs": [
+      {
+        "fingerprint": "2524dda58e22def8a7ad676263fab689ce06935bc98da2ce21dd8a8c54c2d49b",
+        "path": "../runs/discovery-2524dda58e22def8a7ad6762"
+      }
+    ],
+    "taxonomy_policy": "allow_provisional",
+    "value_bindings": [
+      {
+        "category_labels": [
+          "Online",
+          "Face-to-Face"
+        ],
+        "paper_variable_id": "course",
+        "rationale": "The source reports a pooled summary across the two assigned course arms; preserve this as a category set, not a new category.",
+        "raw_label": "Both arms pooled",
+        "review_status": "provisional",
+        "source_id": "P005"
+      },
+      {
+        "category_labels": [
+          "Correct Only",
+          "Incorrect Only",
+          "Combined"
+        ],
+        "paper_variable_id": "E1-condition",
+        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review.",
+        "raw_label": "Pooled Correct Only, Incorrect Only, and Combined example-based Tutor conditions",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Correct Only",
+          "Incorrect Only",
+          "Combined"
+        ],
+        "paper_variable_id": "E1-condition",
+        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review.",
+        "raw_label": "Pooled example-based Tutor conditions",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Correct Only",
+          "Incorrect Only",
+          "Combined"
+        ],
+        "paper_variable_id": "E1-condition",
+        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review.",
+        "raw_label": "Pooled example-based conditions",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Correct Only",
+          "Incorrect Only",
+          "Combined"
+        ],
+        "paper_variable_id": "E1-condition",
+        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review.",
+        "raw_label": "Correct Only, Incorrect Only, and Combined",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Control"
+        ],
+        "paper_variable_id": "E1-condition",
+        "rationale": "The source comparator names the Control arm and describes its original Tutor practice package.",
+        "raw_label": "Control: original Cognitive Tutor guided practice only",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Correct Only",
+          "Incorrect Only",
+          "Combined"
+        ],
+        "paper_variable_id": "E2-condition",
+        "rationale": "The Experiment 2 omnibus names three assigned arms. This set is not a pairwise comparator or an isolated component.",
+        "raw_label": "Correct Only, Incorrect Only, and Combined",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Combined"
+        ],
+        "paper_variable_id": "E2-condition",
+        "rationale": "The label starts with the assigned Combined arm; retain the rest as source wording for the package.",
+        "raw_label": "Combined: conventional correct and incorrect examples plus guided practice",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Correct Only"
+        ],
+        "paper_variable_id": "E2-condition",
+        "rationale": "The label names the Correct Only arm and its bundled strategy content.",
+        "raw_label": "Correct Only: traditional and unconventional correct examples plus guided practice",
+        "review_status": "provisional",
+        "source_id": "P007"
+      },
+      {
+        "category_labels": [
+          "Incorrect Only"
+        ],
+        "paper_variable_id": "E2-condition",
+        "rationale": "The label names the assigned Incorrect Only arm and its supplemental examples.",
+        "raw_label": "Incorrect Only: incorrect examples plus guided practice",
+        "review_status": "provisional",
+        "source_id": "P007"
+      }
+    ]
+  },
+  "code": {
+    "files": [],
+    "version": "dataset-application-v1"
+  },
+  "extraction": {
+    "settings": {
+      "missing_values": "explicit",
+      "preserve_reported_values": true,
+      "statistical_analysis": "not_assessed"
+    },
+    "version": "paper-application-v1"
+  },
   "inputs": {
-    "manifest": "../batches/001/manifest.json",
     "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
     "source_ids": [
       "P005",
       "P007"
     ]
   },
-  "scope": {
-    "description": "Apply a pinned provisional taxonomy to the accepted two-paper study evidence without new model calls.",
-    "inclusion_criteria": [
-      "Retain all selected source findings, variable roles and reported statistics with canonical mappings and source provenance."
-    ],
-    "exclusion_criteria": [
-      "Do not fabricate participant rows, absent covariate values, missing precision or causal identification.",
-      "Keep unmapped and unresolved evidence visible for review."
-    ],
-    "outcome_families": [
-      "performance",
-      "engagement"
-    ]
-  },
+  "mode": "application",
+  "model": null,
+  "name": "paper-dataset-pilot",
+  "outputs": [
+    {
+      "description": "Versioned study evidence, canonical X/Y roles, condition bindings and unchanged reported statistics.",
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "description": "Query-friendly typed records as JSON Lines.",
+      "name": "dataset_records",
+      "required": true
+    },
+    {
+      "description": "Mapping coverage, explicit review items and availability of statistical inputs.",
+      "name": "application_report",
+      "required": true
+    }
+  ],
+  "prompts": [],
   "sampling": {
     "P005": {
       "method": "all",
@@ -34,162 +172,24 @@
       "partition": null
     }
   },
-  "extraction": {
-    "version": "paper-application-v1",
-    "settings": {
-      "preserve_reported_values": true,
-      "missing_values": "explicit",
-      "statistical_analysis": "not_assessed"
-    }
-  },
-  "model": null,
-  "prompts": [],
-  "code": {
-    "version": "dataset-application-v1",
-    "files": []
+  "schema_version": 4,
+  "scope": {
+    "description": "Apply a pinned provisional taxonomy to the accepted two-paper study evidence without new model calls.",
+    "exclusion_criteria": [
+      "Do not fabricate participant rows, absent covariate values, missing precision or causal identification.",
+      "Keep unmapped and unresolved evidence visible for review."
+    ],
+    "inclusion_criteria": [
+      "Retain all selected source findings, variable roles and reported statistics with canonical mappings and source provenance."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
   },
   "taxonomy": {
-    "path": "../runs/discovery-85e828905db143bff307a291/outputs/taxonomy_candidate/2e9081b4db34cb9a5cd73402e10f65a3e7d0c49237fe0c7325772143e403b281/taxonomy_candidate.json",
-    "version": "candidate-85e828905db143bf",
-    "sha256": "2e9081b4db34cb9a5cd73402e10f65a3e7d0c49237fe0c7325772143e403b281"
-  },
-  "outputs": [
-    {
-      "name": "dataset",
-      "description": "Versioned study evidence, canonical X/Y roles, condition bindings and unchanged reported statistics.",
-      "required": true
-    },
-    {
-      "name": "dataset_records",
-      "description": "Query-friendly typed records as JSON Lines.",
-      "required": true
-    },
-    {
-      "name": "application_report",
-      "description": "Mapping coverage, explicit review items and availability of statistical inputs.",
-      "required": true
-    }
-  ],
-  "application": {
-    "taxonomy_policy": "allow_provisional",
-    "evidence_runs": [
-      {
-        "path": "../runs/discovery-85e828905db143bff307a291",
-        "fingerprint": "85e828905db143bff307a29118dad2881fb4df4b1260e59816eca886d89dd43b"
-      }
-    ],
-    "value_bindings": [
-      {
-        "source_id": "P005",
-        "paper_variable_id": "course",
-        "raw_label": "Both arms pooled",
-        "category_labels": [
-          "Online",
-          "Face-to-Face"
-        ],
-        "review_status": "provisional",
-        "rationale": "The source reports a pooled summary across the two assigned course arms; preserve this as a category set, not a new category."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E1-condition",
-        "raw_label": "Pooled Correct Only, Incorrect Only, and Combined example-based Tutor conditions",
-        "category_labels": [
-          "Correct Only",
-          "Incorrect Only",
-          "Combined"
-        ],
-        "review_status": "provisional",
-        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E1-condition",
-        "raw_label": "Pooled example-based Tutor conditions",
-        "category_labels": [
-          "Correct Only",
-          "Incorrect Only",
-          "Combined"
-        ],
-        "review_status": "provisional",
-        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E1-condition",
-        "raw_label": "Pooled example-based conditions",
-        "category_labels": [
-          "Correct Only",
-          "Incorrect Only",
-          "Combined"
-        ],
-        "review_status": "provisional",
-        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E1-condition",
-        "raw_label": "Correct Only, Incorrect Only, and Combined",
-        "category_labels": [
-          "Correct Only",
-          "Incorrect Only",
-          "Combined"
-        ],
-        "review_status": "provisional",
-        "rationale": "The reported Experiment 1 example-group comparison refers to these three assigned example arms. Membership is explicit and remains provisional for review."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E1-condition",
-        "raw_label": "Control: original Cognitive Tutor guided practice only",
-        "category_labels": [
-          "Control"
-        ],
-        "review_status": "provisional",
-        "rationale": "The source comparator names the Control arm and describes its original Tutor practice package."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E2-condition",
-        "raw_label": "Correct Only, Incorrect Only, and Combined",
-        "category_labels": [
-          "Correct Only",
-          "Incorrect Only",
-          "Combined"
-        ],
-        "review_status": "provisional",
-        "rationale": "The Experiment 2 omnibus names three assigned arms. This set is not a pairwise comparator or an isolated component."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E2-condition",
-        "raw_label": "Combined: conventional correct and incorrect examples plus guided practice",
-        "category_labels": [
-          "Combined"
-        ],
-        "review_status": "provisional",
-        "rationale": "The label starts with the assigned Combined arm; retain the rest as source wording for the package."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E2-condition",
-        "raw_label": "Correct Only: traditional and unconventional correct examples plus guided practice",
-        "category_labels": [
-          "Correct Only"
-        ],
-        "review_status": "provisional",
-        "rationale": "The label names the Correct Only arm and its bundled strategy content."
-      },
-      {
-        "source_id": "P007",
-        "paper_variable_id": "E2-condition",
-        "raw_label": "Incorrect Only: incorrect examples plus guided practice",
-        "category_labels": [
-          "Incorrect Only"
-        ],
-        "review_status": "provisional",
-        "rationale": "The label names the assigned Incorrect Only arm and its supplemental examples."
-      }
-    ]
+    "path": "../runs/discovery-2524dda58e22def8a7ad6762/outputs/taxonomy_candidate/23083da53c103ed96c8b9508ea9425e890f5852c0a04f2698452ca173dfee07e/taxonomy_candidate.json",
+    "sha256": "23083da53c103ed96c8b9508ea9425e890f5852c0a04f2698452ca173dfee07e",
+    "version": "candidate-2524dda58e22def8"
   }
 }
