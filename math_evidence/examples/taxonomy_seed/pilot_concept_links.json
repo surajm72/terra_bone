@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "kind": "concept_link_review",
+  "status": "draft",
+  "catalog_version": "draft-v1",
+  "source_dataset_id": "dataset-ebcb49c9d153df81fa63ace3",
+  "source_taxonomy_version": "reconciled-6f54fbb9c0b94975",
+  "source_taxonomy_sha256": "35b7a47c2d0abac6ae12c2879c8d7b4f10eb4b7b1c0fa35fe153af7e28ae0184",
+  "links": [
+    {
+      "variable_id": "var_0c4336660afb5a3778858674",
+      "variable_name": "class_difficulty",
+      "target_ids": [
+        "concept.perceived_course_difficulty"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_0d9faa2f7375f0930023b77f",
+      "variable_name": "experiment_1_conceptual_and_procedural_posttest_battery",
+      "target_ids": [
+        "concept.conceptual_understanding",
+        "concept.procedural_fluency",
+        "concept.transfer_problem_solving"
+      ],
+      "status": "composite_or_package_review",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_0e4c2e8f59529a4d1d76b3e3",
+      "variable_name": "experiment_2_pretest_procedural_fluency_composite",
+      "target_ids": [
+        "concept.procedural_fluency"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_12f537cab44caf175f5f9072",
+      "variable_name": "percentage_in_each_achievement_level_2",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_18f736858265469e04ddefae",
+      "variable_name": "total_mathematics_credits",
+      "target_ids": [
+        "concept.cumulative_math_credits"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_19e4920b989dfe78bb3986c0",
+      "variable_name": "experiment_1_tutor_condition",
+      "target_ids": [
+        "concept.instructional_treatment_package"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_1abcf7d679d74c1d60d4050e",
+      "variable_name": "non_conceptual_encoding_error_count",
+      "target_ids": [
+        "concept.nonconceptual_encoding_errors"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_25fa491c32bd7c5fac6bbd03",
+      "variable_name": "percentage_in_each_achievement_level_1",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_32200f6ca972d754d23b3877",
+      "variable_name": "experiment_2_tutor_condition",
+      "target_ids": [
+        "concept.instructional_treatment_package"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_37878f65202d2799eda05008",
+      "variable_name": "percentage_in_each_achievement_level_3",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_3ca89aef4aa2e9404f5d9844",
+      "variable_name": "mean_scale_score",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_40cb3915a9c29f950a58162b",
+      "variable_name": "school_number",
+      "target_ids": [
+        "metadata.student_class_teacher_school_ids"
+      ],
+      "status": "metadata_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_41d2fdb027bd458f4d21ad6e",
+      "variable_name": "experiment_2_pretest_conceptual_understanding_composite",
+      "target_ids": [
+        "concept.conceptual_understanding"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_432292543c451006a41eb4ba",
+      "variable_name": "plan_algebra_subtest",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_4bb227267f4ac05c58ea145e",
+      "variable_name": "end_of_course_algebra_posttest_score",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_519060fcb47cf14ca4eb4c42",
+      "variable_name": "experiment_2_overall_pretest_score",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_5b9f2394b99af944c8a6ee04",
+      "variable_name": "conceptual_encoding_error_count",
+      "target_ids": [
+        "concept.conceptual_encoding_errors"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_5d718ded951cb258abe80acd",
+      "variable_name": "earned_credit_in_geometry_or_higher_mathematics",
+      "target_ids": [
+        "concept.subsequent_math_credit_attainment"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_64f8307395513ab11b1d6a67",
+      "variable_name": "experiment_2_overall_posttest_score",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_655354410c033c40545e4180",
+      "variable_name": "number_of_students",
+      "target_ids": [
+        "metadata.tested_student_count"
+      ],
+      "status": "metadata_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_67d5240212d65ab369b8c15a",
+      "variable_name": "experiment_1_transfer_procedural_knowledge",
+      "target_ids": [
+        "concept.transfer_problem_solving"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_68bf14598e5f4563677e8ce5",
+      "variable_name": "math_liking_confidence",
+      "target_ids": [
+        "concept.math_interest",
+        "concept.math_self_efficacy"
+      ],
+      "status": "composite_or_package_review",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_6ce692e4f567436eb178e255",
+      "variable_name": "district_number",
+      "target_ids": [
+        "metadata.student_class_teacher_school_ids"
+      ],
+      "status": "metadata_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_71a9528ed815bdf9f7aab4f1",
+      "variable_name": "enrollment_in_geometry_or_higher_mathematics",
+      "target_ids": [
+        "concept.subsequent_math_enrollment"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_7d88edb1be48a3ef8456c126",
+      "variable_name": "menu_based_what_why_self_explanation",
+      "target_ids": [
+        "concept.self_explanation_support"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_7fad040e67aa6508febefe8a",
+      "variable_name": "scheduled_guided_practice_replacement",
+      "target_ids": [
+        "concept.practice_replacement_policy"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_8dc4af36b90a4f4a7744c519",
+      "variable_name": "targeted_conceptual_feature_knowledge",
+      "target_ids": [
+        "concept.conceptual_understanding"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_921e71a675bedc447f1bd122",
+      "variable_name": "summer_algebra_ib_credit_recovery",
+      "target_ids": [
+        "concept.algebra_credit_attainment"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_9585d759328d1d8d58dc61a6",
+      "variable_name": "experiment_1_isomorphic_procedural_knowledge",
+      "target_ids": [
+        "concept.procedural_fluency"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_a11cb474be917371aa78acc1",
+      "variable_name": "online_course_software",
+      "target_ids": [
+        "concept.instructional_technology_platform"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_a5a327c1e01d53efa43c583b",
+      "variable_name": "correct_example_solution_strategy",
+      "target_ids": [
+        "concept.solution_strategy_instruction"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_a74499c2a3d0747c024f418b",
+      "variable_name": "broad_conceptual_knowledge",
+      "target_ids": [
+        "concept.conceptual_understanding"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_ae62741f4a09157ba85923ee",
+      "variable_name": "class_clarity",
+      "target_ids": [
+        "concept.grading_expectation_clarity"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_b34788e0383bd22ef72d7ad6",
+      "variable_name": "instructional_staffing_and_in_person_support",
+      "target_ids": [
+        "concept.instructional_support_staffing"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_b4c6efa27db31d4c06ff6586",
+      "variable_name": "on_track_for_graduation",
+      "target_ids": [
+        "concept.graduation_on_track"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_bee4ec7e467a1d2ea11ecff9",
+      "variable_name": "curriculum_sequencing_and_earlier_content_remediation",
+      "target_ids": [
+        "concept.curriculum_topic_sequence",
+        "concept.prior_content_remediation"
+      ],
+      "status": "composite_or_package_review",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_c0450b2e73d0c5cf24211c74",
+      "variable_name": "percentage_in_level_3_or_above",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_c1710e1b02150f3983426b5a",
+      "variable_name": "experiment_2_procedural_posttest_battery",
+      "target_ids": [
+        "concept.procedural_fluency",
+        "concept.transfer_problem_solving",
+        "concept.procedural_flexibility"
+      ],
+      "status": "composite_or_package_review",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_c407aaa6b4f8db66ef1fe50c",
+      "variable_name": "district_name",
+      "target_ids": [
+        "metadata.student_class_teacher_school_ids"
+      ],
+      "status": "metadata_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_c7c39e979f96f4d29d9a5f17",
+      "variable_name": "comfort_with_computers",
+      "target_ids": [
+        "concept.computer_use_comfort"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_cbcd2197628b2a6f7e275b7d",
+      "variable_name": "assigned_summer_credit_recovery_course",
+      "target_ids": [
+        "concept.instructional_treatment_package",
+        "concept.instructional_delivery_mode"
+      ],
+      "status": "composite_or_package_review",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_d048ee4ff91177f8830eb44f",
+      "variable_name": "summer_algebra_ib_course_grade",
+      "target_ids": [
+        "concept.course_grade"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_d49548f8160bb85b652ed072",
+      "variable_name": "school_name",
+      "target_ids": [
+        "metadata.student_class_teacher_school_ids"
+      ],
+      "status": "metadata_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_d674a4e1102c3ff3f6a24b3a",
+      "variable_name": "percentage_in_each_achievement_level_4",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_d93939e3d0dbc644e594e19d",
+      "variable_name": "student_engagement",
+      "target_ids": [
+        "concept.student_engagement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_dc446f2c795a11cea25cfe84",
+      "variable_name": "plan_composite_mathematics",
+      "target_ids": [
+        "concept.mathematics_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_dd770bb23fc077d7a153e0fe",
+      "variable_name": "classroom_personalism",
+      "target_ids": [
+        "concept.perceived_teacher_support"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_ee467df3f81a44f02119f8a2",
+      "variable_name": "experiment_2_conceptual_posttest_battery",
+      "target_ids": [
+        "concept.conceptual_understanding",
+        "concept.conceptual_encoding_errors",
+        "concept.nonconceptual_encoding_errors"
+      ],
+      "status": "composite_or_package_review",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_f6f4c8628c68cfe438e603b6",
+      "variable_name": "percentage_in_each_achievement_level_5",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    },
+    {
+      "variable_id": "var_fc993ce308425d9f6af7c2cf",
+      "variable_name": "experiment_1_composite_pretest_score",
+      "target_ids": [
+        "concept.algebra_assessment_achievement"
+      ],
+      "status": "concept_link_proposed",
+      "effect_on_existing_measurement": "none; no value split, alias, equivalence, causal attribution or pooling decision"
+    }
+  ]
+}

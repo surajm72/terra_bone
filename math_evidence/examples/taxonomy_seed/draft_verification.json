@@ -1,0 +1,48 @@
+{
+  "concept_count": 80,
+  "concepts_with_any_proposed_pilot_link": 30,
+  "concepts_without_a_proposed_pilot_link": 50,
+  "existing_dataset_fingerprint": "ebcb49c9d153df81fa63ace3b75c9b436f97be5eaf10bb9449c325b154cee32b",
+  "existing_dataset_id": "dataset-ebcb49c9d153df81fa63ace3",
+  "existing_operational_variable_count": 50,
+  "existing_record_count": 2209,
+  "files": {
+    "catalog": {
+      "path": "taxonomies/algebra_seed_concepts_v1.json",
+      "sha256": "a45de9e9c19e4c6087f1e28cb71cedf6559162b0a3f3822601045829a9f64003"
+    },
+    "links": {
+      "path": "examples/taxonomy_seed/pilot_concept_links.json",
+      "sha256": "3ec6fd128d714f3543db0efe518a8db381f1c0600ea5ea30792ad0ddf4683b5a"
+    },
+    "mermaid": {
+      "path": "taxonomies/algebra_causal_prior_v1.mmd",
+      "sha256": "9a6f6dec5657f72fb45873a757cb3bc73c1bec1299a14336df254bd6d72efc1a"
+    },
+    "prior": {
+      "path": "taxonomies/algebra_causal_prior_v1.json",
+      "sha256": "1612e435f266e276ec51fa0c8439f9249615b1b3dcf535512f65201d7c444d36"
+    }
+  },
+  "link_proposal_counts": {
+    "composite_or_package_review": 6,
+    "concept_link_proposed": 39,
+    "metadata_link_proposed": 5
+  },
+  "mermaid_matches_prior": true,
+  "metadata_field_count": 16,
+  "pilot_links_are_not_approved_equivalences": true,
+  "prior_acyclic": true,
+  "prior_edges": 25,
+  "prior_nodes": 15,
+  "priority_counts": {
+    "core": 45,
+    "extension": 35
+  },
+  "proposed_previous_grades_edge": "previous_grades -> posttest",
+  "schema_version": 1,
+  "scope": "Draft catalog/prior and diagram only; no extraction, discovery, dataset build, SQL migration or stored-data mutation performed.",
+  "status": "artifact_consistency_only",
+  "temporal_order_checked": true,
+  "verified_at_utc": "2026-12-14T22:57:52.777220+00:00"
+}

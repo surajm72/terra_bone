@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "kind": "causal_hypothesis_graph",
+  "version": "draft-v1",
+  "date": "2026-12-14",
+  "status": "unfitted_unreviewed_prior",
+  "target_scope": "A new Algebra I instructional exposure and student achievement/engagement over one unit/course.",
+  "interpretation": "Illustrative time-indexed concept graph, not an identified adjustment DAG or fitted result.",
+  "time_order": [
+    "history",
+    "baseline",
+    "instruction",
+    "posttest",
+    "followup"
+  ],
+  "nodes": [
+    {
+      "id": "income_history",
+      "concept_id": "concept.household_income",
+      "label": "Household income before the course",
+      "time": "history",
+      "observation_level": "household"
+    },
+    {
+      "id": "support_history",
+      "concept_id": "concept.guardian_academic_support",
+      "label": "Earlier guardian support",
+      "time": "history",
+      "observation_level": "student"
+    },
+    {
+      "id": "previous_grades",
+      "concept_id": "concept.course_grade",
+      "label": "Previous mathematics grades",
+      "time": "history",
+      "observation_level": "student_course",
+      "measurement_note": "Grades recorded before the target instructional interval. These are distinct from the pilot's end-of-summer course-grade outcome; prior-grade measurements are not yet extracted as a separate field in the current pilot."
+    },
+    {
+      "id": "baseline_achievement",
+      "concept_id": "concept.algebra_assessment_achievement",
+      "label": "Baseline achievement",
+      "time": "baseline",
+      "observation_level": "student"
+    },
+    {
+      "id": "baseline_engagement",
+      "concept_id": "concept.student_engagement",
+      "label": "Baseline engagement",
+      "time": "baseline",
+      "observation_level": "student"
+    },
+    {
+      "id": "teacher_experience",
+      "concept_id": "concept.teacher_total_experience_years",
+      "label": "Assigned teacher experience",
+      "time": "baseline",
+      "observation_level": "teacher"
+    },
+    {
+      "id": "curriculum",
+      "concept_id": "concept.curriculum_program_version",
+      "label": "Curriculum/program",
+      "time": "baseline",
+      "observation_level": "classroom"
+    },
+    {
+      "id": "assignment",
+      "concept_id": "concept.instructional_treatment_package",
+      "label": "Package/course assignment",
+      "time": "baseline",
+      "observation_level": "student"
+    },
+    {
+      "id": "class_size",
+      "concept_id": "concept.class_size",
+      "label": "Assigned class size",
+      "time": "baseline",
+      "observation_level": "classroom"
+    },
+    {
+      "id": "start_time",
+      "concept_id": "concept.school_start_time",
+      "label": "School start time",
+      "time": "baseline",
+      "observation_level": "school"
+    },
+    {
+      "id": "examples",
+      "concept_id": "concept.correct_worked_example_exposure",
+      "label": "Examples actually received",
+      "time": "instruction",
+      "observation_level": "student"
+    },
+    {
+      "id": "sleep",
+      "concept_id": "concept.school_night_sleep_duration",
+      "label": "Sleep during the course",
+      "time": "instruction",
+      "observation_level": "student"
+    },
+    {
+      "id": "attendance",
+      "concept_id": "concept.attendance_rate",
+      "label": "Attendance during the course",
+      "time": "instruction",
+      "observation_level": "student"
+    },
+    {
+      "id": "engagement",
+      "concept_id": "concept.student_engagement",
+      "label": "During-course engagement",
+      "time": "instruction",
+      "observation_level": "student"
+    },
+    {
+      "id": "posttest",
+      "concept_id": "concept.algebra_assessment_achievement",
+      "label": "Posttest achievement",
+      "time": "posttest",
+      "observation_level": "student"
+    }
+  ],
+  "edges": [
+    {
+      "id": "hypothesis.income_history__baseline_achievement",
+      "source": "income_history",
+      "target": "baseline_achievement",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Resources may shape prior opportunity; HSLS is a measurement reference, not a causal estimate."
+    },
+    {
+      "id": "hypothesis.support_history__baseline_achievement",
+      "source": "support_history",
+      "target": "baseline_achievement",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Earlier support may affect learning but can also respond to prior difficulty."
+    },
+    {
+      "id": "hypothesis.support_history__engagement",
+      "source": "support_history",
+      "target": "engagement",
+      "reference_ids": [
+        "HSLS09",
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Specify supportive behavior, reporter, timing and responses to difficulty."
+    },
+    {
+      "id": "hypothesis.baseline_achievement__assignment",
+      "source": "baseline_achievement",
+      "target": "assignment",
+      "reference_ids": [
+        "HSLS09",
+        "HERNAN_ROBINS"
+      ],
+      "basis": "assignment_assumption",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Prior achievement may influence observational placement; revise/remove for genuine randomization within design strata."
+    },
+    {
+      "id": "hypothesis.baseline_achievement__posttest",
+      "source": "baseline_achievement",
+      "target": "posttest",
+      "reference_ids": [
+        "HERNAN_ROBINS"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Distinguish prior knowledge, imperfect pretest scores and decisions based on observed scores."
+    },
+    {
+      "id": "hypothesis.baseline_achievement__engagement",
+      "source": "baseline_achievement",
+      "target": "engagement",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Preparation may affect engagement; direction may differ by construct/context."
+    },
+    {
+      "id": "hypothesis.baseline_engagement__engagement",
+      "source": "baseline_engagement",
+      "target": "engagement",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Engagement may persist; stable reporting tendencies can also generate association."
+    },
+    {
+      "id": "hypothesis.baseline_engagement__posttest",
+      "source": "baseline_engagement",
+      "target": "posttest",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Prior instruction/achievement can confound this relationship."
+    },
+    {
+      "id": "hypothesis.teacher_experience__examples",
+      "source": "teacher_experience",
+      "target": "examples",
+      "reference_ids": [
+        "PAPAY_KRAFT2015",
+        "IES_ALGEBRA"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Specific practice mediation is proposed, not established by experience/achievement research."
+    },
+    {
+      "id": "hypothesis.teacher_experience__posttest",
+      "source": "teacher_experience",
+      "target": "posttest",
+      "reference_ids": [
+        "PAPAY_KRAFT2015"
+      ],
+      "basis": "literature_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Summarizes other instructional paths; student/teacher sorting, retention and context matter."
+    },
+    {
+      "id": "hypothesis.curriculum__examples",
+      "source": "curriculum",
+      "target": "examples",
+      "reference_ids": [
+        "IES_ALGEBRA"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Prescription differs from implementation and received exposure."
+    },
+    {
+      "id": "hypothesis.assignment__examples",
+      "source": "assignment",
+      "target": "examples",
+      "reference_ids": [
+        "P007"
+      ],
+      "basis": "design_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Packages may change examples, prompts, practice and strategies together."
+    },
+    {
+      "id": "hypothesis.assignment__posttest",
+      "source": "assignment",
+      "target": "posttest",
+      "reference_ids": [
+        "P005",
+        "P007"
+      ],
+      "basis": "literature_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Package-level scope; keep experiments/contrasts separate and do not assign the whole effect to a component."
+    },
+    {
+      "id": "hypothesis.examples__engagement",
+      "source": "examples",
+      "target": "engagement",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Engaged students may complete more examples; refine timestamps or use assignment-based designs."
+    },
+    {
+      "id": "hypothesis.examples__posttest",
+      "source": "examples",
+      "target": "posttest",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "basis": "literature_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Received dose is not randomized just because assignment is; isolate the contrast."
+    },
+    {
+      "id": "hypothesis.class_size__posttest",
+      "source": "class_size",
+      "target": "posttest",
+      "reference_ids": [
+        "KRUEGER1997"
+      ],
+      "basis": "literature_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Elementary-school evidence motivates investigation; Algebra I transportability unassessed."
+    },
+    {
+      "id": "hypothesis.class_size__engagement",
+      "source": "class_size",
+      "target": "engagement",
+      "reference_ids": [],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Participation mechanism is proposed, not established by a class-size/test-score result."
+    },
+    {
+      "id": "hypothesis.start_time__sleep",
+      "source": "start_time",
+      "target": "sleep",
+      "reference_ids": [
+        "EDWARDS2012"
+      ],
+      "basis": "literature_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Specify age, schedule, commute and bedtime responses."
+    },
+    {
+      "id": "hypothesis.start_time__attendance",
+      "source": "start_time",
+      "target": "attendance",
+      "reference_ids": [
+        "EDWARDS2012"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Transport and other schedule changes may accompany start-time changes."
+    },
+    {
+      "id": "hypothesis.sleep__engagement",
+      "source": "sleep",
+      "target": "engagement",
+      "reference_ids": [
+        "EDWARDS2012",
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Readiness/engagement mediation remains a hypothesis."
+    },
+    {
+      "id": "hypothesis.sleep__posttest",
+      "source": "sleep",
+      "target": "posttest",
+      "reference_ids": [
+        "EDWARDS2012"
+      ],
+      "basis": "literature_motivated",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "A schedule study is not random assignment of individual sleep; no transferred effect estimate."
+    },
+    {
+      "id": "hypothesis.attendance__engagement",
+      "source": "attendance",
+      "target": "engagement",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Check whether attendance is already part of the engagement instrument."
+    },
+    {
+      "id": "hypothesis.attendance__posttest",
+      "source": "attendance",
+      "target": "posttest",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Motivation, health and prior performance may affect both."
+    },
+    {
+      "id": "hypothesis.engagement__posttest",
+      "source": "engagement",
+      "target": "posttest",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "note": "Learning during the unit may also change engagement; specify windows and compare longitudinal alternatives."
+    },
+    {
+      "id": "hypothesis.previous_grades__posttest",
+      "source": "previous_grades",
+      "target": "posttest",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "basis": "domain_hypothesis",
+      "status": "untested_prior",
+      "expected_sign": "unspecified",
+      "estimated_effect": null,
+      "causal_interpretation": "unresolved",
+      "note": "Placeholder for a possible contribution of previous mathematics grades beyond baseline achievement. A good pretest may capture much of their predictive information; any remaining association may reflect preparation, persistence, attendance, grading context or other pathways. Causal versus proxy interpretation and redundancy will be assessed later; this is not an estimated direct effect."
+    }
+  ],
+  "caveats": [
+    "Family resources, school/teacher selection, prior opportunities and unmeasured traits are incompletely modeled.",
+    "Randomized and observational settings require different assignment arrows and adjustment decisions.",
+    "For longstanding exposures, baseline achievement may be a mediator rather than a universal control.",
+    "Within-instruction arrows require finer time ordering when engagement and learning feed back.",
+    "Teacher ratings, pretest availability and attrition need measurement/selection models.",
+    "Demographic fields are retained in the catalog; no innate-ability or automatic direct demographic-to-score paths are proposed.",
+    "Peer interference, clustering, measurement error, missingness, sample overlap and transportability remain unassessed.",
+    "Fit alone cannot prove an entire graph, and nonsignificance cannot prove an edge absent."
+  ],
+  "automatic_actions": "none; no discovery specs, operational IDs, raw data or stored datasets change",
+  "baseline_sufficiency_hypothesis": {
+    "status": "untested_prior",
+    "statement": "A sufficiently informative baseline achievement measure may reduce the additional predictive information in previous grades and other historical variables. This is a hypothesis, not an assumption that their causal effects vanish.",
+    "deferred_analysis": "Assess incremental prediction, measurement error, timing and source-specific causal adjustment separately."
+  }
+}

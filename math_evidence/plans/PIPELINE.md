@@ -39,6 +39,28 @@ on study design, assumptions, populations, and uncertainty.
 
 ## Established design decisions
 
+### Research-informed concept seed and a separate causal prior
+
+December 14, 2026: drafted the [initial variable catalog](INITIAL_TAXONOMY.md)
+with 80 candidate concepts (45 core, 35 extensions), 16 measurement/provenance
+fields and two derived-analysis definitions. The separate prior contains 15
+time-indexed nodes and 25 hypothetical relationships, including a proposed
+previous grades → posttest relationship whose interpretation is deferred to
+analysis. The drafts distinguish proposed variables from observed measurements
+and established effects.
+
+Concept-link proposals cover the current 50 operational variables: 39 construct
+links, six package/composite review items and five metadata links. Sharing a
+concept does not merge instruments, scopes or values. Pretest availability is
+measurement metadata; baseline achievement is a measured construct. Teacher
+ratings require instrument, rater, date and separation from target outcomes.
+
+The current discovery recipes and stored dataset are unchanged. The new catalog
+is a planning artifact, not an executable taxonomy seed. Next, review definitions
+and links, specify operational measurements, then implement concept-to-measurement
+links and source/design-specific analysis. The causal prior guides questions and
+assumptions; fitting data cannot automatically prove the graph or an absent edge.
+
 ### Separate discovery from application
 
 Discovery can propose new variables, categories, and alias relationships.
@@ -190,7 +212,20 @@ joinable. Supporting documentation is not an independent study.
 
 ## Next milestone and open choices
 
-Experiment iteration tooling: implement the [management CLI](../MANAGEMENT.md)
+Completed the three-source reset with P005/P007 and Florida D002. Added the
+tabular observation adapter, archived old generated versions through the
+management CLI, and ran discovery, reconciliation and application. The
+[mixed evidence dataset](../MIXED_DATASETS.md) is stored and fully readback-verified:
+50 candidate variables, 19 pending merge proposals, zero proven merges,
+32 paper findings and 1,917 school observations across 45 provisional outcome
+buckets. Raw sources and recovery backups remain intact.
+
+Next: manually review the 19 proposed matches, add supported identity context,
+then define source-specific analysis views and metrics before building the
+causal/evidence graph. Environmental and control-set compatibility remain
+analysis decisions; the combined container does not pool observations.
+
+Experiment iteration tooling: implemented the [management CLI](../MANAGEMENT.md)
 to list local/stored versions, inspect dependencies, preview cleanup, quarantine
 local runs, back up/remove selected stored versions, restore and purge trash.
 Preserve source files and immutable retained experiments. Actual cleanup uses

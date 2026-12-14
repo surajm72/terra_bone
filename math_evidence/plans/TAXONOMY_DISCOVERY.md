@@ -17,6 +17,13 @@ operations remain planned.
 The full loop below describes both that implementation and the broader
 review workflow.
 
+December 14, 2026: a research-informed [concept seed draft](INITIAL_TAXONOMY.md)
+now defines 80 candidate concepts, measurement metadata and a separate unfitted
+causal prior. Proposed links cover all 50 variables in the current three-source
+pilot without changing their operational definitions. This concept catalog is
+not accepted by the current operational taxonomy validator; hierarchy and
+construct-to-measurement proposal integration remain future work.
+
 Discovery will accept a base taxonomy, which can be empty, and produce a new
 candidate version. It will read evidence, compare meanings, and record proposed
 changes while processing the selected sources. The input taxonomy remains

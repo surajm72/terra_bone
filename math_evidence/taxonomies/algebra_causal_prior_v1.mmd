@@ -1,0 +1,49 @@
+flowchart LR
+  subgraph phase_history["Earlier history"]
+    income_history["Household income before the course"]
+    support_history["Earlier guardian support"]
+    previous_grades["Previous mathematics grades"]
+  end
+  subgraph phase_baseline["Before instruction"]
+    baseline_achievement["Baseline achievement"]
+    baseline_engagement["Baseline engagement"]
+    teacher_experience["Assigned teacher experience"]
+    curriculum["Curriculum/program"]
+    assignment["Package/course assignment"]
+    class_size["Assigned class size"]
+    start_time["School start time"]
+  end
+  subgraph phase_instruction["During instruction"]
+    examples["Examples actually received"]
+    sleep["Sleep during the course"]
+    attendance["Attendance during the course"]
+    engagement["During-course engagement"]
+  end
+  subgraph phase_posttest["Posttest"]
+    posttest["Posttest achievement"]
+  end
+  income_history -.-> baseline_achievement
+  support_history -.-> baseline_achievement
+  support_history -.-> engagement
+  baseline_achievement -.-> assignment
+  baseline_achievement -.-> posttest
+  baseline_achievement -.-> engagement
+  baseline_engagement -.-> engagement
+  baseline_engagement -.-> posttest
+  teacher_experience -.-> examples
+  teacher_experience -.-> posttest
+  curriculum -.-> examples
+  assignment -.-> examples
+  assignment -.-> posttest
+  examples -.-> engagement
+  examples -.-> posttest
+  class_size -.-> posttest
+  class_size -.-> engagement
+  start_time -.-> sleep
+  start_time -.-> attendance
+  sleep -.-> engagement
+  sleep -.-> posttest
+  attendance -.-> engagement
+  attendance -.-> posttest
+  engagement -.-> posttest
+  previous_grades -.-> posttest

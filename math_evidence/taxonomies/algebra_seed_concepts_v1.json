@@ -1,0 +1,2439 @@
+{
+  "schema_version": 1,
+  "kind": "concept_seed_draft",
+  "catalog_id": "us-algebra-i-concepts",
+  "version": "draft-v1",
+  "created_date": "2026-12-14",
+  "review_status": "draft",
+  "integration_status": "Planning catalog; not accepted as the current operational taxonomy or a discovery base_taxonomy input.",
+  "policies": [
+    "This is a candidate vocabulary, not an inventory of observed predictors or an effect-evidence review.",
+    "Concepts, operational measurements and causal hypotheses remain separate.",
+    "X/Y/mediator roles and timing are study-specific; possible roles are suggestions, not adjustment instructions.",
+    "Operational measures retain instrument, scale/categories, population, level, aggregation, time and source.",
+    "Native observation levels describe the underlying construct. Class/school summaries require distinct, explicit aggregation metadata and retain their own operational definitions.",
+    "References motivate a construct or study design; item-level correspondence and instrument validation remain to be reviewed.",
+    "Categorical enumerations remain source-defined until reviewed; no guessed demographic categories or aliases.",
+    "Source gender, sex, race and ethnicity fields remain distinct. Hypotheses concern specified opportunities, resources and treatment, not presumed innate ability.",
+    "Parenting requires specific behaviors; teacher ratings require instrument, rater, timing and independence from the target outcome.",
+    "Availability flags describe measurement/selection, while diagnostic use is a separate instructional exposure.",
+    "Core/extension priority does not restrict extraction or make absent variables observed.",
+    "Sharing a concept does not authorize operational-variable merging, value conversion, composite splitting or statistical pooling."
+  ],
+  "domains": [
+    {
+      "id": "learner",
+      "label": "Learner background"
+    },
+    {
+      "id": "family",
+      "label": "Family and home"
+    },
+    {
+      "id": "teacher",
+      "label": "Teacher preparation and experience"
+    },
+    {
+      "id": "instruction",
+      "label": "Curriculum and instruction"
+    },
+    {
+      "id": "classroom",
+      "label": "Classroom and peer context"
+    },
+    {
+      "id": "school",
+      "label": "School resources and schedule"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement, motivation and participation"
+    },
+    {
+      "id": "performance",
+      "label": "Achievement and academic progression"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept.age_at_baseline",
+      "key": "age_at_baseline",
+      "label": "Age at baseline",
+      "domain": "learner",
+      "definition": "Years at a dated baseline; preserve precision.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.grade_level",
+      "key": "grade_level",
+      "label": "Grade level",
+      "domain": "learner",
+      "definition": "Enrollment grade during the target course; retain accelerated Algebra I placement.",
+      "preferred_value_type": "ordinal",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.gender_identity_as_recorded",
+      "key": "gender_identity_as_recorded",
+      "label": "Gender identity as recorded",
+      "domain": "learner",
+      "definition": "Preserve reporter, source categories and definition; distinguish from sex.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.sex_as_recorded",
+      "key": "sex_as_recorded",
+      "label": "Sex as recorded",
+      "domain": "learner",
+      "definition": "Retain source wording and categories; ambiguously labeled fields remain unresolved.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.race_as_recorded",
+      "key": "race_as_recorded",
+      "label": "Race as recorded",
+      "domain": "learner",
+      "definition": "Preserve source classifications, multiple selections, respondent and year.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.ethnicity_as_recorded",
+      "key": "ethnicity_as_recorded",
+      "label": "Ethnicity as recorded",
+      "domain": "learner",
+      "definition": "Keep combined versus separate race/ethnicity schemes; no guessed crosswalk.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.home_language",
+      "key": "home_language",
+      "label": "Home language",
+      "domain": "learner",
+      "definition": "Language or languages used at home; distinct from proficiency or program status.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "household"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.english_learner_status",
+      "key": "english_learner_status",
+      "label": "English-learner status",
+      "domain": "learner",
+      "definition": "Source-defined current/former support-program status and reference date.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.learning_support_status",
+      "key": "learning_support_status",
+      "label": "Learning supports/accommodations",
+      "domain": "learner",
+      "definition": "Documented support classifications and assessment accommodations; provision differs from underlying need.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.prior_algebra_exposure",
+      "key": "prior_algebra_exposure",
+      "label": "Prior Algebra I exposure",
+      "domain": "learner",
+      "definition": "Prior enrollment, completion, failure or partial course exposure; specify semester and timing.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.household_income",
+      "key": "household_income",
+      "label": "Household income",
+      "domain": "family",
+      "definition": "Income in a defined period; currency, year, household definition and band bounds required.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "household"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.household_size",
+      "key": "household_size",
+      "label": "Household size",
+      "domain": "family",
+      "definition": "People sharing the relevant income/resources under a dated household definition.",
+      "preferred_value_type": "integer",
+      "native_observation_levels": [
+        "household"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.guardian_education",
+      "key": "guardian_education",
+      "label": "Parent/guardian education",
+      "domain": "family",
+      "definition": "Educational attainment of an identified guardian; preserve whose education and category scheme.",
+      "preferred_value_type": "ordinal",
+      "native_observation_levels": [
+        "guardian",
+        "household"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.guardian_academic_support",
+      "key": "guardian_academic_support",
+      "label": "Parent/guardian academic support",
+      "domain": "family",
+      "definition": "Specific supportive behaviors, frequency, reporter and time window; separate homework help from autonomy support.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student",
+        "guardian"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.guardian_academic_expectations",
+      "key": "guardian_academic_expectations",
+      "label": "Parent/guardian academic expectations",
+      "domain": "family",
+      "definition": "Expected mathematics/educational attainment; distinguish expectations from aspirations.",
+      "preferred_value_type": "ordinal",
+      "native_observation_levels": [
+        "guardian",
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.guardian_school_communication",
+      "key": "guardian_school_communication",
+      "label": "Guardian-school communication",
+      "domain": "family",
+      "definition": "Contacts in a specified period; record initiator and routine versus problem-triggered purpose.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "guardian",
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.quiet_study_space_access",
+      "key": "quiet_study_space_access",
+      "label": "Quiet study-space access",
+      "domain": "family",
+      "definition": "Access to a usable quiet study space; preserve graded availability and reporter if supplied.",
+      "preferred_value_type": "boolean",
+      "native_observation_levels": [
+        "student",
+        "household"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.home_internet_access",
+      "key": "home_internet_access",
+      "label": "Home internet access",
+      "domain": "family",
+      "definition": "Availability and adequacy for coursework; preserve source-defined access/reliability categories.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "household"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "baseline_covariate"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.teacher_total_experience_years",
+      "key": "teacher_total_experience_years",
+      "label": "Total teaching experience",
+      "domain": "teacher",
+      "definition": "Accumulated teaching years before the interval; retain breaks and reference date.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "teacher"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "PAPAY_KRAFT2015",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.teacher_algebra_experience_years",
+      "key": "teacher_algebra_experience_years",
+      "label": "Algebra I teaching experience",
+      "domain": "teacher",
+      "definition": "Years teaching Algebra I before the interval; distinct from total experience.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "teacher"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "PAPAY_KRAFT2015",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.teacher_math_qualification",
+      "key": "teacher_math_qualification",
+      "label": "Mathematics preparation/qualification",
+      "domain": "teacher",
+      "definition": "Documented degrees, preparation or qualifications; keep different qualification measures separate.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "teacher"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.teacher_instruction_observation_rating",
+      "key": "teacher_instruction_observation_rating",
+      "label": "Observed instruction rating",
+      "domain": "teacher",
+      "definition": "Named observation rubric, rater, dates, domains and scale; not a universal quality score.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "teacher",
+        "classroom"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09",
+        "PAPAY_KRAFT2015"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.teacher_professional_learning_hours",
+      "key": "teacher_professional_learning_hours",
+      "label": "Relevant professional learning",
+      "domain": "teacher",
+      "definition": "Hours, content, format and dates of Algebra I-related learning; attendance does not establish implementation.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "teacher"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09",
+        "IES_ALGEBRA"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.teacher_continuity",
+      "key": "teacher_continuity",
+      "label": "Teacher continuity",
+      "domain": "teacher",
+      "definition": "Teacher changes, substitutions or co-teaching during the interval, with dates.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.curriculum_program_version",
+      "key": "curriculum_program_version",
+      "label": "Curriculum program/version",
+      "domain": "instruction",
+      "definition": "Named program, version, unit and intended population; distinguish prescribed from delivered practices.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "classroom",
+        "school"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.curriculum_content_coverage",
+      "key": "curriculum_content_coverage",
+      "label": "Curriculum content coverage",
+      "domain": "instruction",
+      "definition": "Content actually covered in a specified topic domain; denominator required for coverage proportions.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.curriculum_topic_sequence",
+      "key": "curriculum_topic_sequence",
+      "label": "Curriculum topic sequence",
+      "domain": "instruction",
+      "definition": "Order and timing of topics/prerequisites, with planned/delivered status; no invented sequence-quality score.",
+      "preferred_value_type": "text",
+      "native_observation_levels": [
+        "classroom",
+        "school"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.instructional_delivery_mode",
+      "key": "instructional_delivery_mode",
+      "label": "Instructional delivery mode",
+      "domain": "instruction",
+      "definition": "Source-defined in-person, online or blended arrangement; preserve support and synchrony details.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student_course",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.instructional_technology_platform",
+      "key": "instructional_technology_platform",
+      "label": "Instructional technology platform",
+      "domain": "instruction",
+      "definition": "Product/version and reported features or use; a platform is distinct from delivery mode.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student_course",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.correct_worked_example_exposure",
+      "key": "correct_worked_example_exposure",
+      "label": "Correct worked-example exposure",
+      "domain": "instruction",
+      "definition": "Assigned/received exposure to correct solved examples; preserve counts versus time and the task.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.incorrect_worked_example_exposure",
+      "key": "incorrect_worked_example_exposure",
+      "label": "Incorrect worked-example exposure",
+      "domain": "instruction",
+      "definition": "Assigned/received exposure to error-containing examples; preserve labeling, analysis task and dose.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.guided_practice_exposure",
+      "key": "guided_practice_exposure",
+      "label": "Guided practice exposure",
+      "domain": "instruction",
+      "definition": "Practice received with guidance/feedback; scheduled counts, completed counts and time remain separate measures.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.self_explanation_support",
+      "key": "self_explanation_support",
+      "label": "Self-explanation support",
+      "domain": "instruction",
+      "definition": "Prompts/activities eliciting explanations; preserve type, response format and dose.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.solution_strategy_instruction",
+      "key": "solution_strategy_instruction",
+      "label": "Solution-strategy instruction",
+      "domain": "instruction",
+      "definition": "Selecting, comparing or generating solution methods; preserve source strategy definitions.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.formative_assessment_use",
+      "key": "formative_assessment_use",
+      "label": "Diagnostic/formative assessment use",
+      "domain": "instruction",
+      "definition": "Separate administering an assessment, receiving results and adapting instruction; distinct from data availability.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "teacher",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.feedback_timeliness",
+      "key": "feedback_timeliness",
+      "label": "Feedback timeliness",
+      "domain": "instruction",
+      "definition": "Delay between work and feedback in hours or source categories; quality is not implied by speed.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "IES_ALGEBRA"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.tutoring_exposure",
+      "key": "tutoring_exposure",
+      "label": "Tutoring exposure",
+      "domain": "instruction",
+      "definition": "Mathematics support actually received; minutes/hours, provider and period; assignment is a different measure.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.allocated_algebra_instruction_time",
+      "key": "allocated_algebra_instruction_time",
+      "label": "Allocated Algebra I instruction time",
+      "domain": "instruction",
+      "definition": "Scheduled minutes per week/unit; distinguish allocation from attendance and active task time.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student_course",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.prior_content_remediation",
+      "key": "prior_content_remediation",
+      "label": "Prior-content remediation",
+      "domain": "instruction",
+      "definition": "Revisiting prerequisites; record targeted content, diagnostic basis, timing and dose.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005",
+        "IES_ALGEBRA"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.instructional_treatment_package",
+      "key": "instructional_treatment_package",
+      "label": "Assigned instructional package",
+      "domain": "instruction",
+      "definition": "Study-specific assigned condition with all bundled differences and assignment unit/method.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "student",
+        "classroom",
+        "school"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.practice_replacement_policy",
+      "key": "practice_replacement_policy",
+      "label": "Scheduled practice replacement",
+      "domain": "instruction",
+      "definition": "Planned practice problems replaced by other activities, relative to a specified schedule; not received practice dose.",
+      "preferred_value_type": "integer",
+      "native_observation_levels": [
+        "student_course",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.instructional_support_staffing",
+      "key": "instructional_support_staffing",
+      "label": "Instructional support staffing",
+      "domain": "instruction",
+      "definition": "Roles/availability of teachers, mentors or support staff; retain qualifications and actual contact separately.",
+      "preferred_value_type": "text",
+      "native_observation_levels": [
+        "student_course",
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "exposure",
+        "mediator"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.class_size",
+      "key": "class_size",
+      "label": "Class size",
+      "domain": "classroom",
+      "definition": "Students in the actual instructional class at a date; school test-cohort counts are not class size.",
+      "preferred_value_type": "integer",
+      "native_observation_levels": [
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "KRUEGER1997",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.peer_baseline_achievement",
+      "key": "peer_baseline_achievement",
+      "label": "Peer baseline achievement",
+      "domain": "classroom",
+      "definition": "Classmates' prior scores; instrument/cohort/aggregation required; exclude focal student for individual peer exposure.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "classroom"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.perceived_teacher_support",
+      "key": "perceived_teacher_support",
+      "label": "Perceived teacher support",
+      "domain": "classroom",
+      "definition": "Student-reported personalized support under a named instrument; distinct from staff counts or observed instruction.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "FREDRICKS2004",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.grading_expectation_clarity",
+      "key": "grading_expectation_clarity",
+      "label": "Perceived grading-expectation clarity",
+      "domain": "classroom",
+      "definition": "Perceived clarity of grading expectations; retain item/scale and distinguish mathematical explanation clarity.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.perceived_course_difficulty",
+      "key": "perceived_course_difficulty",
+      "label": "Perceived course difficulty",
+      "domain": "classroom",
+      "definition": "Source-defined difficulty perception; higher difficulty is not automatically worse teaching or lower engagement.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.school_start_time",
+      "key": "school_start_time",
+      "label": "School start time",
+      "domain": "school",
+      "definition": "Local school-day start time with term, date and time zone; distinct from Algebra I lesson time.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "school"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "EDWARDS2012"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.algebra_class_start_time",
+      "key": "algebra_class_start_time",
+      "label": "Algebra I class time of day",
+      "domain": "school",
+      "definition": "Local lesson start time, rotation/day, term and schedule changes.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student_course",
+        "classroom"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "EDWARDS2012"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.per_pupil_instructional_spending",
+      "key": "per_pupil_instructional_spending",
+      "label": "Per-pupil instructional spending",
+      "domain": "school",
+      "definition": "Currency, price year, expenditure scope and enrollment denominator required.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "school",
+        "district"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.school_math_support_staffing",
+      "key": "school_math_support_staffing",
+      "label": "School mathematics-support staffing",
+      "domain": "school",
+      "definition": "Support-personnel FTE/headcount, roles, denominator and year; distinct from staff assigned to one class.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "school"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.school_economic_composition",
+      "key": "school_economic_composition",
+      "label": "School economic composition",
+      "domain": "school",
+      "definition": "Economic composition under a source criterion; preserve denominator/year and distinguish eligibility proxies from income.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "school"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.school_location_context",
+      "key": "school_location_context",
+      "label": "School location context",
+      "domain": "school",
+      "definition": "Source-defined setting/urbanicity/geography and year; school identifiers alone are not this exposure.",
+      "preferred_value_type": "categorical",
+      "native_observation_levels": [
+        "school"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.school_safety_climate",
+      "key": "school_safety_climate",
+      "label": "School safety climate",
+      "domain": "school",
+      "definition": "Reported/observed safety-related conditions; retain instrument, reporter, aggregation and window.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student",
+        "school"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09",
+        "FREDRICKS2004"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.school_night_sleep_duration",
+      "key": "school_night_sleep_duration",
+      "label": "School-night sleep duration",
+      "domain": "school",
+      "definition": "Hours/night and averaging window; distinguish baseline sleep from sleep during a schedule intervention.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "instruction"
+      ],
+      "possible_analysis_roles": [
+        "context",
+        "exposure"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "EDWARDS2012"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.student_engagement",
+      "key": "student_engagement",
+      "label": "Engagement, dimension unspecified",
+      "domain": "engagement",
+      "definition": "Source engagement instrument pending item/dimension review; no inferred behavioral/emotional/cognitive subtype.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "FREDRICKS2004",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.behavioral_engagement",
+      "key": "behavioral_engagement",
+      "label": "Behavioral engagement",
+      "domain": "engagement",
+      "definition": "Participation, effort or task involvement under a named log, observation or survey measure.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.emotional_engagement",
+      "key": "emotional_engagement",
+      "label": "Emotional engagement",
+      "domain": "engagement",
+      "definition": "Affective involvement/reactions under a named measure; related attitudes remain separately defined.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.cognitive_engagement",
+      "key": "cognitive_engagement",
+      "label": "Cognitive engagement",
+      "domain": "engagement",
+      "definition": "Strategic investment in understanding or self-regulation; do not infer a score from test achievement alone.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.math_interest",
+      "key": "math_interest",
+      "label": "Mathematics interest/liking",
+      "domain": "engagement",
+      "definition": "Interest or liking under a named instrument, domain and time; combined liking/confidence requires composite review.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "HSLS09",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.math_self_efficacy",
+      "key": "math_self_efficacy",
+      "label": "Mathematics self-efficacy/confidence",
+      "domain": "engagement",
+      "definition": "Belief in capability on specified tasks; retain task scope and instrument, distinct from achievement.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "HSLS09",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.math_anxiety",
+      "key": "math_anxiety",
+      "label": "Mathematics anxiety",
+      "domain": "engagement",
+      "definition": "Named scale and context; distinguish mathematics anxiety from test anxiety.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.attendance_rate",
+      "key": "attendance_rate",
+      "label": "Attendance",
+      "domain": "engagement",
+      "definition": "Days/lessons attended relative to eligible days/lessons in a specified window; preserve tardiness separately.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "FREDRICKS2004",
+        "EDWARDS2012"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.assignment_completion_rate",
+      "key": "assignment_completion_rate",
+      "label": "Assignment completion",
+      "domain": "engagement",
+      "definition": "Completed/assigned tasks with period and denominator; submission and correctness differ.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "FREDRICKS2004"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.computer_use_comfort",
+      "key": "computer_use_comfort",
+      "label": "Comfort using computers in class",
+      "domain": "engagement",
+      "definition": "Self-reported comfort/enjoyment with item/scale; technology attitudes are distinct from proficiency or overall engagement.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "instruction",
+        "posttest"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "mediator",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.mathematics_assessment_achievement",
+      "key": "mathematics_assessment_achievement",
+      "label": "General mathematics achievement",
+      "domain": "performance",
+      "definition": "Instrument/version, content, scoring, occasion and population; may include more than Algebra I.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "HSLS09",
+        "P005"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.algebra_assessment_achievement",
+      "key": "algebra_assessment_achievement",
+      "label": "Algebra I assessment achievement",
+      "domain": "performance",
+      "definition": "Instrument-specific Algebra I results; scale scores, percent correct and achievement distributions remain different measures.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "HSLS09",
+        "P005",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.conceptual_understanding",
+      "key": "conceptual_understanding",
+      "label": "Conceptual understanding",
+      "domain": "performance",
+      "definition": "Understanding of concepts/relationships within a domain; broad and targeted item sets remain distinct.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.procedural_fluency",
+      "key": "procedural_fluency",
+      "label": "Procedural fluency",
+      "domain": "performance",
+      "definition": "Execution of procedures; preserve accuracy, efficiency and trained/isomorphic item-set definitions.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.transfer_problem_solving",
+      "key": "transfer_problem_solving",
+      "label": "Transfer/problem solving",
+      "domain": "performance",
+      "definition": "Applying learning to tasks extending beyond training; define novelty and item set.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "NRC2001",
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.mathematical_reasoning",
+      "key": "mathematical_reasoning",
+      "label": "Mathematical reasoning/explanation",
+      "domain": "performance",
+      "definition": "Justification/explanation assessed under tasks/rubrics; distinguish assessment from explanation prompts.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "NRC2001",
+        "IES_ALGEBRA"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.conceptual_encoding_errors",
+      "key": "conceptual_encoding_errors",
+      "label": "Conceptual-feature encoding errors",
+      "domain": "performance",
+      "definition": "Task-coded reconstruction errors involving specified conceptual features; retain task, rules and denominator.",
+      "preferred_value_type": "integer",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.nonconceptual_encoding_errors",
+      "key": "nonconceptual_encoding_errors",
+      "label": "Non-conceptual encoding errors",
+      "domain": "performance",
+      "definition": "Task-coded reconstruction errors classified as non-conceptual; preserve error taxonomy and denominator.",
+      "preferred_value_type": "integer",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.procedural_flexibility",
+      "key": "procedural_flexibility",
+      "label": "Procedural flexibility",
+      "domain": "performance",
+      "definition": "Producing/selecting effective methods under a rubric; generation and efficient-strategy selection differ.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "IES_ALGEBRA",
+        "P007"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.course_grade",
+      "key": "course_grade",
+      "label": "Course grade",
+      "domain": "performance",
+      "definition": "Course mark, grading scheme and date; dropped/no-grade remains outside the ordered grade scale.",
+      "preferred_value_type": "ordinal",
+      "native_observation_levels": [
+        "student_course"
+      ],
+      "possible_timing": [
+        "history",
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft",
+      "prior_measurement_note": "A grade from a previous mathematics course can be a historical/baseline measure; it remains distinct from the target course grade measured after instruction."
+    },
+    {
+      "id": "concept.algebra_credit_attainment",
+      "key": "algebra_credit_attainment",
+      "label": "Algebra I credit attainment",
+      "domain": "performance",
+      "definition": "Whether defined Algebra I credit was earned; preserve passing rule, semester, population and denominator.",
+      "preferred_value_type": "boolean",
+      "native_observation_levels": [
+        "student_course"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "core",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.subsequent_math_enrollment",
+      "key": "subsequent_math_enrollment",
+      "label": "Subsequent mathematics enrollment",
+      "domain": "performance",
+      "definition": "Enrollment in a defined later course/level and follow-up interval; distinct from credit attainment.",
+      "preferred_value_type": "boolean",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.subsequent_math_credit_attainment",
+      "key": "subsequent_math_credit_attainment",
+      "label": "Subsequent mathematics credit attainment",
+      "domain": "performance",
+      "definition": "Credit in a specified later course/semester; distinct from enrollment-conditional passing.",
+      "preferred_value_type": "boolean",
+      "native_observation_levels": [
+        "student_semester"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.cumulative_math_credits",
+      "key": "cumulative_math_credits",
+      "label": "Cumulative mathematics credits",
+      "domain": "performance",
+      "definition": "Accumulated math credits by a cutoff; preserve semester/full-year credit convention.",
+      "preferred_value_type": "continuous",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    },
+    {
+      "id": "concept.graduation_on_track",
+      "key": "graduation_on_track",
+      "label": "Graduation on-track indicator",
+      "domain": "performance",
+      "definition": "Administrative status under a defined credit/failure rule and date; distinct from actual graduation.",
+      "preferred_value_type": "boolean",
+      "native_observation_levels": [
+        "student"
+      ],
+      "possible_timing": [
+        "baseline",
+        "posttest",
+        "followup"
+      ],
+      "possible_analysis_roles": [
+        "baseline_covariate",
+        "outcome"
+      ],
+      "priority": "extension",
+      "reference_ids": [
+        "P005",
+        "HSLS09"
+      ],
+      "reference_role": "construct_or_measurement_motivation_not_proof_of_effect",
+      "review_status": "draft"
+    }
+  ],
+  "measurement_metadata": [
+    {
+      "id": "metadata.pretest_available",
+      "key": "pretest_available",
+      "value_type": "boolean",
+      "definition": "Usable pre-instruction measurement exists in the available evidence."
+    },
+    {
+      "id": "metadata.posttest_available",
+      "key": "posttest_available",
+      "value_type": "boolean",
+      "definition": "Usable post-instruction measurement exists."
+    },
+    {
+      "id": "metadata.paired_student_linkage_available",
+      "key": "paired_student_linkage_available",
+      "value_type": "boolean",
+      "definition": "Pre/post values can be linked to the same students with known coverage."
+    },
+    {
+      "id": "metadata.assessment_instrument_ids",
+      "key": "assessment_instrument_ids",
+      "value_type": "text",
+      "definition": "Pre/post instruments, versions, content scopes and scales."
+    },
+    {
+      "id": "metadata.assessment_dates",
+      "key": "assessment_dates",
+      "value_type": "datetime",
+      "definition": "Measurement dates relative to the instructional exposure."
+    },
+    {
+      "id": "metadata.measurement_scale_and_unit",
+      "key": "measurement_scale_and_unit",
+      "value_type": "text",
+      "definition": "Scoring rules, units, bounds and documented linking/equating."
+    },
+    {
+      "id": "metadata.observation_level",
+      "key": "observation_level",
+      "value_type": "categorical",
+      "definition": "Actual student/class/school measurement unit, independent of sample size."
+    },
+    {
+      "id": "metadata.aggregation_and_denominator",
+      "key": "aggregation_and_denominator",
+      "value_type": "text",
+      "definition": "Statistic, eligible cohort and denominator for an aggregate."
+    },
+    {
+      "id": "metadata.tested_student_count",
+      "key": "tested_student_count",
+      "value_type": "integer",
+      "definition": "Tested students represented by a result; distinct from enrollment and class size."
+    },
+    {
+      "id": "metadata.matched_student_count",
+      "key": "matched_student_count",
+      "value_type": "integer",
+      "definition": "Students represented at both occasions under documented linkage."
+    },
+    {
+      "id": "metadata.missingness_or_suppression_reason",
+      "key": "missingness_or_suppression_reason",
+      "value_type": "categorical",
+      "definition": "Missing/suppressed/not collected/not applicable status and original source code."
+    },
+    {
+      "id": "metadata.assignment_method",
+      "key": "assignment_method",
+      "value_type": "categorical",
+      "definition": "Assignment design, unit and date, retaining any uncertainty."
+    },
+    {
+      "id": "metadata.measurement_reporter_and_rater",
+      "key": "measurement_reporter_and_rater",
+      "value_type": "text",
+      "definition": "Reporter/rater and protocol; student, guardian, teacher, observer or administrative source."
+    },
+    {
+      "id": "metadata.source_study_cohort_ids",
+      "key": "source_study_cohort_ids",
+      "value_type": "text",
+      "definition": "Source/study/cohort/group provenance."
+    },
+    {
+      "id": "metadata.student_class_teacher_school_ids",
+      "key": "student_class_teacher_school_ids",
+      "value_type": "text",
+      "definition": "Linkage identifiers with dates; identifiers alone are not causal mechanisms."
+    },
+    {
+      "id": "metadata.teacher_rating_method",
+      "key": "teacher_rating_method",
+      "value_type": "text",
+      "definition": "Rubric, dates, rater and whether student outcomes or the target posttest enter the rating."
+    }
+  ],
+  "derived_measures": [
+    {
+      "id": "derived.learning_gain",
+      "definition": "Posttest minus pretest after validating comparable scales and matched/comparable cohorts.",
+      "requires": [
+        "known measurement dates",
+        "same students or justified cohort comparison",
+        "documented scale linking",
+        "attrition and grain assessed"
+      ],
+      "status": "definition_only_not_computed"
+    },
+    {
+      "id": "derived.baseline_adjusted_posttest_comparison",
+      "definition": "Analysis-specific posttest comparison using a justified baseline adjustment set.",
+      "requires": [
+        "defined exposure/estimand",
+        "baseline precedes that exposure",
+        "design/confounding assumptions",
+        "clustering/overlap assessed"
+      ],
+      "status": "definition_only_not_computed",
+      "note": "Baseline achievement can mediate longstanding family/school effects; do not automatically adjust for every variable."
+    }
+  ],
+  "concept_relationships": [
+    {
+      "source": "concept.algebra_assessment_achievement",
+      "target": "concept.mathematics_assessment_achievement",
+      "relationship": "narrower_subject_scope",
+      "status": "proposed"
+    },
+    {
+      "source": "concept.behavioral_engagement",
+      "target": "concept.student_engagement",
+      "relationship": "dimension",
+      "status": "proposed"
+    },
+    {
+      "source": "concept.emotional_engagement",
+      "target": "concept.student_engagement",
+      "relationship": "dimension",
+      "status": "proposed"
+    },
+    {
+      "source": "concept.cognitive_engagement",
+      "target": "concept.student_engagement",
+      "relationship": "dimension",
+      "status": "proposed"
+    }
+  ],
+  "references": [
+    {
+      "id": "NRC2001",
+      "title": "Adding It Up: The Strands of Mathematical Proficiency",
+      "url": "https://www.nationalacademies.org/read/9822/chapter/6",
+      "kind": "construct_framework",
+      "scope": "Primarily pre-K–8 mathematics, including beginning algebra; constructs do not establish instrument equivalence."
+    },
+    {
+      "id": "FREDRICKS2004",
+      "title": "School Engagement: Potential of the Concept, State of the Evidence",
+      "url": "https://journals.sagepub.com/doi/full/10.3102/00346543074001059",
+      "kind": "construct_review",
+      "scope": "Behavioral, emotional and cognitive engagement; adjacent attitudes and participation proxies remain distinct."
+    },
+    {
+      "id": "HSLS09",
+      "title": "High School Longitudinal Study of 2009 questionnaires",
+      "url": "https://nces.ed.gov/surveys/hsls09/questionnaires.asp",
+      "kind": "measurement_design",
+      "scope": "US ninth-grade cohort; student, parent, teacher and school instruments with algebra-focused assessments. Collecting a variable is not evidence of its effect."
+    },
+    {
+      "id": "IES_ALGEBRA",
+      "title": "Teaching Strategies for Improving Algebra Knowledge in Middle and High School Students",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/WWC_Algebra_PG_Revised_02022018.pdf",
+      "kind": "practice_guide",
+      "scope": "Algebra instruction involving solved problems, representations and strategy choice; evidence levels vary by recommendation."
+    },
+    {
+      "id": "PAPAY_KRAFT2015",
+      "title": "Productivity returns to experience in the teacher labor market",
+      "url": "https://annenberg.brown.edu/publications/productivity-returns-experience-teacher-labor-market-methodological-challenges-and-new",
+      "kind": "longitudinal_research",
+      "scope": "Teacher experience and estimated contributions to achievement; no universal experience effect or teacher-rating scale is assumed."
+    },
+    {
+      "id": "EDWARDS2012",
+      "title": "Early to rise? The effect of daily start times on academic performance",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0272775712000830",
+      "kind": "quasi_experimental_research",
+      "scope": "Wake County middle schools, 1999–2006; school schedule variation and test scores. Algebra I transportability remains unassessed."
+    },
+    {
+      "id": "KRUEGER1997",
+      "title": "Experimental Estimates of Education Production Functions",
+      "url": "https://www.nber.org/papers/w6051",
+      "kind": "randomized_research",
+      "scope": "Project STAR, Tennessee kindergarten–grade 3; class-size results are not Algebra I estimates."
+    },
+    {
+      "id": "HERNAN_ROBINS",
+      "title": "Causal Inference: What If",
+      "url": "https://miguelhernan.org/whatifbook",
+      "kind": "causal_methods",
+      "scope": "Causal assumptions, identification, measurement and selection; data fitting alone does not identify every direction."
+    },
+    {
+      "id": "P005",
+      "title": "Getting Back on Track: Comparing the Effects of Online and Face-to-Face Credit Recovery in Algebra I",
+      "url": null,
+      "kind": "existing_pilot",
+      "source_sha256": "5992b2c29c2aa05245b53a2a31aa328d92d4a2b29dbac7c9a00184e18c661c8a",
+      "scope": "Existing extracted source; retain study, measurement and comparison context. No new extraction performed."
+    },
+    {
+      "id": "P007",
+      "title": "Example Problems that Improve Student Learning in Algebra: Differentiating between Correct and Incorrect Examples",
+      "url": null,
+      "kind": "existing_pilot",
+      "source_sha256": "92640e3acd42ea9ddce6ee014fd487fe9f393794d3aadfa6422a50a33ec0420b",
+      "scope": "Existing extracted source; retain study, measurement and comparison context. No new extraction performed."
+    }
+  ]
+}
