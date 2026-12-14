@@ -24,6 +24,12 @@ pilot without changing their operational definitions. This concept catalog is
 not accepted by the current operational taxonomy validator; hierarchy and
 construct-to-measurement proposal integration remain future work.
 
+The companion [value-domain registry and checker](../VALUE_DOMAINS.md) define
+provisional starting types, units, numeric bounds and category policies for all
+80 concepts and 16 metadata fields. They support explicit measurement checks and
+versioned revisions without changing the discovery seed. Source-specific scale
+and category definitions remain required; integration with discovery is still pending.
+
 Discovery will accept a base taxonomy, which can be empty, and produce a new
 candidate version. It will read evidence, compare meanings, and record proposed
 changes while processing the selected sources. The input taxonomy remains

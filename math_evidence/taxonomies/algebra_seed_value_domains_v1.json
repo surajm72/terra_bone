@@ -1,0 +1,1888 @@
+{
+  "schema_version": 1,
+  "kind": "seed_value_domains",
+  "version": "draft-v1",
+  "base_version": null,
+  "base_sha256": null,
+  "review_status": "provisional",
+  "catalog": {
+    "path": "taxonomies/algebra_seed_concepts_v1.json",
+    "catalog_id": "us-algebra-i-concepts",
+    "version": "draft-v1",
+    "sha256": "a45de9e9c19e4c6087f1e28cb71cedf6559162b0a3f3822601045829a9f64003"
+  },
+  "policy": {
+    "mode": "review_only",
+    "missing_statuses": [
+      "missing",
+      "suppressed",
+      "not_reported",
+      "not_collected",
+      "not_applicable",
+      "unknown"
+    ],
+    "required_context": [
+      "source_id"
+    ]
+  },
+  "revision_policy": "Copy the registry to a new version for review; set base_version and base_sha256 to the previous artifact, preserve stable target/profile IDs, record the reason in changed rationales/notes, and keep changes provisional until reviewed. New observations do not widen bounds, accept aliases or overwrite the input seed automatically.",
+  "profiles": [
+    {
+      "id": "nonnegative_years",
+      "label": "Elapsed years",
+      "data_type": "continuous",
+      "unit": "years",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "reference_date"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "household_people",
+      "label": "People in a household",
+      "data_type": "integer",
+      "unit": "people",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 1,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "class_students",
+      "label": "Students in the actual instructional class",
+      "data_type": "integer",
+      "unit": "students",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 1,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "reference_date"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "student_count",
+      "label": "Number of represented students",
+      "data_type": "integer",
+      "unit": "students",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "cohort_definition"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "item_count",
+      "label": "Number of defined items/events",
+      "data_type": "integer",
+      "unit": "count",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "counted_unit",
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "nonnegative_hours",
+      "label": "Elapsed/contact hours",
+      "data_type": "continuous",
+      "unit": "hours",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "nonnegative_minutes",
+      "label": "Elapsed/contact minutes",
+      "data_type": "continuous",
+      "unit": "minutes",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "signed_currency",
+      "label": "Source-defined income amount",
+      "data_type": "continuous",
+      "unit": null,
+      "unit_status": "source_defined",
+      "bounds": {
+        "minimum": null,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "currency",
+        "price_year",
+        "income_period",
+        "household_definition"
+      ],
+      "review_status": "provisional",
+      "rationale": "No universal income bounds. Negative net income may be valid; top codes and bands require source definitions."
+    },
+    {
+      "id": "nonnegative_currency",
+      "label": "Source-defined expenditure amount",
+      "data_type": "continuous",
+      "unit": null,
+      "unit_status": "source_defined",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "currency",
+        "price_year",
+        "expenditure_scope",
+        "enrollment_denominator"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "nonnegative_credits",
+      "label": "Credits under a defined convention",
+      "data_type": "continuous",
+      "unit": "credits",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "credit_convention",
+        "cutoff_date"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "staff_fte",
+      "label": "Full-time equivalent staff",
+      "data_type": "continuous",
+      "unit": "FTE",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "staff_role",
+        "reference_date",
+        "fte_definition"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "proportion",
+      "label": "Fraction of a defined eligible total",
+      "data_type": "continuous",
+      "unit": "proportion",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": 1,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "numerator_definition",
+        "denominator_definition",
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed fraction encoding [0,1]. It is a different representation from percentage; no automatic rescaling or pooling."
+    },
+    {
+      "id": "percent",
+      "label": "Percentage of a defined eligible total",
+      "data_type": "continuous",
+      "unit": "percent",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": 100,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "numerator_definition",
+        "denominator_definition",
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed percent encoding [0,100]. It is a different representation from a fraction; no automatic rescaling or pooling."
+    },
+    {
+      "id": "clock_minutes",
+      "label": "Local minutes since midnight",
+      "data_type": "continuous",
+      "unit": "minutes_after_local_midnight",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": 1440,
+        "minimum_inclusive": true,
+        "maximum_inclusive": false
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "local_date_or_term",
+        "time_zone",
+        "schedule_definition"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed local-clock representation [0,1440); 1440 is the next day. Time-of-day values are circular, not durations or UTC instants."
+    },
+    {
+      "id": "sleep_hours",
+      "label": "Hours of sleep per school night",
+      "data_type": "continuous",
+      "unit": "hours_per_night",
+      "unit_status": "known",
+      "bounds": {
+        "minimum": 0,
+        "maximum": 24,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "measurement_window",
+        "reporter",
+        "sleep_definition"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional bound [0,24] for sleep duration per night. This is not a healthy or expected sleep range."
+    },
+    {
+      "id": "source_score",
+      "label": "Score under a named instrument",
+      "data_type": "continuous",
+      "unit": null,
+      "unit_status": "source_defined",
+      "bounds": {
+        "minimum": null,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "source_defined",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "instrument_id",
+        "scoring_rule",
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Instrument-specific bounds and units must come from a source/manual. Negative standardized scores can be valid; do not invent a universal Likert or test scale."
+    },
+    {
+      "id": "source_quantity",
+      "label": "Nonnegative quantity with a source-defined unit",
+      "data_type": "continuous",
+      "unit": null,
+      "unit_status": "source_defined",
+      "bounds": {
+        "minimum": 0,
+        "maximum": null,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true
+      },
+      "bounds_status": "proposed",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "unit_definition",
+        "measurement_window"
+      ],
+      "review_status": "provisional",
+      "rationale": "Proposed dimensional constraint; not an empirical expected range or a validated instrument rule."
+    },
+    {
+      "id": "source_categories",
+      "label": "Source-defined categories",
+      "data_type": "categorical",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "source_defined",
+      "categories": [],
+      "cardinality": "source_defined",
+      "required_context": [
+        "category_scheme_id"
+      ],
+      "review_status": "provisional",
+      "rationale": "No universal enumeration or crosswalk is proposed. Preserve source categories, coding, multiple selection and context; unknown categories require review."
+    },
+    {
+      "id": "source_ordinal",
+      "label": "Ordered source-defined categories",
+      "data_type": "ordinal",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "source_defined",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [
+        "category_scheme_id"
+      ],
+      "review_status": "provisional",
+      "rationale": "Source categories and their order are unresolved until supplied by the source. Numeric category codes do not establish order or equal intervals."
+    },
+    {
+      "id": "delivery_mode",
+      "label": "Proposed instructional delivery modes",
+      "data_type": "categorical",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "extendable",
+      "categories": [
+        {
+          "value": "in_person",
+          "label": "In person",
+          "order": null,
+          "aliases": [
+            {
+              "label": "Face-to-face",
+              "source_id": "P005",
+              "evidence_refs": [
+                "P005"
+              ],
+              "review_status": "provisional"
+            }
+          ]
+        },
+        {
+          "value": "online",
+          "label": "Online",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "blended",
+          "label": "Blended",
+          "order": null,
+          "aliases": []
+        }
+      ],
+      "cardinality": "single",
+      "required_context": [
+        "delivery_definition"
+      ],
+      "review_status": "provisional",
+      "rationale": "Starting categories only. Preserve synchrony, staffing and bundled treatment differences. Proposed aliases need review within source context."
+    },
+    {
+      "id": "boolean",
+      "label": "Explicit binary indicator",
+      "data_type": "boolean",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "JSON true/false only. Unknown and not collected remain missing statuses; raw 0/1 or Yes/No need an explicit reviewed source mapping."
+    },
+    {
+      "id": "text",
+      "label": "Source text",
+      "data_type": "text",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "single",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "Preserve nonempty source text without imposing a numeric scale or interpreting codes."
+    },
+    {
+      "id": "text_list",
+      "label": "Multiple source identifiers/descriptions",
+      "data_type": "text",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "multiple",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "Preserve separately identified values as a nonempty list; do not concatenate or infer shared identity."
+    },
+    {
+      "id": "date_list",
+      "label": "Measurement dates/instants",
+      "data_type": "datetime",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "not_applicable",
+      "categories": [],
+      "cardinality": "multiple",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "ISO calendar dates or timestamps. Occasion, precision and time zone must remain in measurement context."
+    },
+    {
+      "id": "observation_level",
+      "label": "Proposed observation units",
+      "data_type": "categorical",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "extendable",
+      "categories": [
+        {
+          "value": "student",
+          "label": "Student",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "student_course",
+          "label": "Student Course",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "classroom",
+          "label": "Classroom",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "teacher",
+          "label": "Teacher",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "guardian",
+          "label": "Guardian",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "household",
+          "label": "Household",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "school",
+          "label": "School",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "district",
+          "label": "District",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "study_group",
+          "label": "Study Group",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "study",
+          "label": "Study",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "source",
+          "label": "Source",
+          "order": null,
+          "aliases": []
+        }
+      ],
+      "cardinality": "single",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "Observation unit describes what a record represents. Sample size or tested-student count alone cannot determine it."
+    },
+    {
+      "id": "missing_reason",
+      "label": "Proposed missing-value reasons",
+      "data_type": "categorical",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "bounds": null,
+      "bounds_status": "not_applicable",
+      "category_policy": "extendable",
+      "categories": [
+        {
+          "value": "missing",
+          "label": "Missing",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "suppressed",
+          "label": "Suppressed",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "not_reported",
+          "label": "Not Reported",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "not_collected",
+          "label": "Not Collected",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "not_applicable",
+          "label": "Not Applicable",
+          "order": null,
+          "aliases": []
+        },
+        {
+          "value": "unknown",
+          "label": "Unknown",
+          "order": null,
+          "aliases": []
+        }
+      ],
+      "cardinality": "single",
+      "required_context": [],
+      "review_status": "provisional",
+      "rationale": "Preserve source sentinel and explanation in evidence. Missing/suppressed values are not zeros or valid measurement categories."
+    }
+  ],
+  "assignments": [
+    {
+      "target_id": "concept.age_at_baseline",
+      "profile_ids": [
+        "nonnegative_years"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Years at a dated baseline; preserve precision."
+    },
+    {
+      "target_id": "concept.grade_level",
+      "profile_ids": [
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Enrollment grade during the target course; retain accelerated Algebra I placement."
+    },
+    {
+      "target_id": "concept.gender_identity_as_recorded",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Preserve reporter, source categories and definition; distinguish from sex."
+    },
+    {
+      "target_id": "concept.sex_as_recorded",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Retain source wording and categories; ambiguously labeled fields remain unresolved."
+    },
+    {
+      "target_id": "concept.race_as_recorded",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Preserve source classifications, multiple selections, respondent and year."
+    },
+    {
+      "target_id": "concept.ethnicity_as_recorded",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Keep combined versus separate race/ethnicity schemes; no guessed crosswalk."
+    },
+    {
+      "target_id": "concept.home_language",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Language or languages used at home; distinct from proficiency or program status."
+    },
+    {
+      "target_id": "concept.english_learner_status",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Source-defined current/former support-program status and reference date."
+    },
+    {
+      "target_id": "concept.learning_support_status",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Documented support classifications and assessment accommodations; provision differs from underlying need."
+    },
+    {
+      "target_id": "concept.prior_algebra_exposure",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Prior enrollment, completion, failure or partial course exposure; specify semester and timing."
+    },
+    {
+      "target_id": "concept.household_income",
+      "profile_ids": [
+        "signed_currency",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Amounts and source income bands are separate representations. Keep currency, period, band boundaries and household definition; no imputed midpoints."
+    },
+    {
+      "target_id": "concept.household_size",
+      "profile_ids": [
+        "household_people"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "reference_date",
+        "household_definition"
+      ],
+      "note": "People sharing the relevant income/resources under a dated household definition."
+    },
+    {
+      "target_id": "concept.guardian_education",
+      "profile_ids": [
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Educational attainment of an identified guardian; preserve whose education and category scheme."
+    },
+    {
+      "target_id": "concept.guardian_academic_support",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.guardian_academic_expectations",
+      "profile_ids": [
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Expected mathematics/educational attainment; distinguish expectations from aspirations."
+    },
+    {
+      "target_id": "concept.guardian_school_communication",
+      "profile_ids": [
+        "source_quantity",
+        "item_count"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Record the initiator, purpose, reporting window and counted unit. A rate and a raw contact count remain distinct."
+    },
+    {
+      "target_id": "concept.quiet_study_space_access",
+      "profile_ids": [
+        "boolean",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Use binary only for an explicit yes/no definition; graded availability remains a separate source ordinal measure."
+    },
+    {
+      "target_id": "concept.home_internet_access",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Availability and adequacy for coursework; preserve source-defined access/reliability categories."
+    },
+    {
+      "target_id": "concept.teacher_total_experience_years",
+      "profile_ids": [
+        "nonnegative_years"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Accumulated teaching years before the interval; retain breaks and reference date."
+    },
+    {
+      "target_id": "concept.teacher_algebra_experience_years",
+      "profile_ids": [
+        "nonnegative_years"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Years teaching Algebra I before the interval; distinct from total experience."
+    },
+    {
+      "target_id": "concept.teacher_math_qualification",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Documented degrees, preparation or qualifications; keep different qualification measures separate."
+    },
+    {
+      "target_id": "concept.teacher_instruction_observation_rating",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.teacher_professional_learning_hours",
+      "profile_ids": [
+        "nonnegative_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "professional_learning_content"
+      ],
+      "note": "Hours, content, format and dates of Algebra I-related learning; attendance does not establish implementation."
+    },
+    {
+      "target_id": "concept.teacher_continuity",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Teacher changes, substitutions or co-teaching during the interval, with dates."
+    },
+    {
+      "target_id": "concept.curriculum_program_version",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Named program, version, unit and intended population; distinguish prescribed from delivered practices."
+    },
+    {
+      "target_id": "concept.curriculum_content_coverage",
+      "profile_ids": [
+        "proportion",
+        "percent"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "content_domain"
+      ],
+      "note": "Content actually covered in a specified topic domain; denominator required for coverage proportions."
+    },
+    {
+      "target_id": "concept.curriculum_topic_sequence",
+      "profile_ids": [
+        "text"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Order and timing of topics/prerequisites, with planned/delivered status; no invented sequence-quality score."
+    },
+    {
+      "target_id": "concept.instructional_delivery_mode",
+      "profile_ids": [
+        "delivery_mode"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "In person, online and blended are proposed starting labels, not approved equivalences between study packages."
+    },
+    {
+      "target_id": "concept.instructional_technology_platform",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Product/version and reported features or use; a platform is distinct from delivery mode."
+    },
+    {
+      "target_id": "concept.correct_worked_example_exposure",
+      "profile_ids": [
+        "item_count",
+        "nonnegative_minutes",
+        "nonnegative_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "exposure_definition",
+        "assigned_or_received"
+      ],
+      "note": "Counts, minutes and hours describe distinct received/assigned doses. Selecting a profile does not authorize conversion, decomposition or pooling."
+    },
+    {
+      "target_id": "concept.incorrect_worked_example_exposure",
+      "profile_ids": [
+        "item_count",
+        "nonnegative_minutes",
+        "nonnegative_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "exposure_definition",
+        "assigned_or_received"
+      ],
+      "note": "Counts, minutes and hours describe distinct received/assigned doses. Selecting a profile does not authorize conversion, decomposition or pooling."
+    },
+    {
+      "target_id": "concept.guided_practice_exposure",
+      "profile_ids": [
+        "item_count",
+        "nonnegative_minutes",
+        "nonnegative_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "exposure_definition",
+        "assigned_or_received"
+      ],
+      "note": "Counts, minutes and hours describe distinct received/assigned doses. Selecting a profile does not authorize conversion, decomposition or pooling."
+    },
+    {
+      "target_id": "concept.self_explanation_support",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Prompts/activities eliciting explanations; preserve type, response format and dose."
+    },
+    {
+      "target_id": "concept.solution_strategy_instruction",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Selecting, comparing or generating solution methods; preserve source strategy definitions."
+    },
+    {
+      "target_id": "concept.formative_assessment_use",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Separate administering an assessment, receiving results and adapting instruction; distinct from data availability."
+    },
+    {
+      "target_id": "concept.feedback_timeliness",
+      "profile_ids": [
+        "nonnegative_hours",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "feedback_event_definition"
+      ],
+      "note": "Delay between work and feedback in hours or source categories; quality is not implied by speed."
+    },
+    {
+      "target_id": "concept.tutoring_exposure",
+      "profile_ids": [
+        "nonnegative_minutes",
+        "nonnegative_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "provider_definition",
+        "assigned_or_received"
+      ],
+      "note": "Mathematics support actually received; minutes/hours, provider and period; assignment is a different measure."
+    },
+    {
+      "target_id": "concept.allocated_algebra_instruction_time",
+      "profile_ids": [
+        "nonnegative_minutes",
+        "nonnegative_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "schedule_definition"
+      ],
+      "note": "Scheduled minutes per week/unit; distinguish allocation from attendance and active task time."
+    },
+    {
+      "target_id": "concept.prior_content_remediation",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Revisiting prerequisites; record targeted content, diagnostic basis, timing and dose."
+    },
+    {
+      "target_id": "concept.instructional_treatment_package",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Study-specific assigned condition with all bundled differences and assignment unit/method."
+    },
+    {
+      "target_id": "concept.practice_replacement_policy",
+      "profile_ids": [
+        "item_count"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "reference_schedule"
+      ],
+      "note": "Planned practice problems replaced by other activities, relative to a specified schedule; not received practice dose."
+    },
+    {
+      "target_id": "concept.instructional_support_staffing",
+      "profile_ids": [
+        "text"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Roles/availability of teachers, mentors or support staff; retain qualifications and actual contact separately."
+    },
+    {
+      "target_id": "concept.class_size",
+      "profile_ids": [
+        "class_students"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "class_definition"
+      ],
+      "note": "Positive integer for an actual class at a date; group means require a separate operational measurement. Tested school cohorts are not classes."
+    },
+    {
+      "target_id": "concept.peer_baseline_achievement",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.perceived_teacher_support",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.grading_expectation_clarity",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.perceived_course_difficulty",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.school_start_time",
+      "profile_ids": [
+        "clock_minutes"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Local school-day start time with term, date and time zone; distinct from Algebra I lesson time."
+    },
+    {
+      "target_id": "concept.algebra_class_start_time",
+      "profile_ids": [
+        "clock_minutes"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Local lesson start time, rotation/day, term and schedule changes."
+    },
+    {
+      "target_id": "concept.per_pupil_instructional_spending",
+      "profile_ids": [
+        "nonnegative_currency"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Currency, price year, expenditure scope and enrollment denominator required."
+    },
+    {
+      "target_id": "concept.school_math_support_staffing",
+      "profile_ids": [
+        "staff_fte",
+        "item_count"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "staff_role"
+      ],
+      "note": "Support-personnel FTE/headcount, roles, denominator and year; distinct from staff assigned to one class."
+    },
+    {
+      "target_id": "concept.school_economic_composition",
+      "profile_ids": [
+        "proportion",
+        "percent"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Economic composition under a source criterion; preserve denominator/year and distinguish eligibility proxies from income."
+    },
+    {
+      "target_id": "concept.school_location_context",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Source-defined setting/urbanicity/geography and year; school identifiers alone are not this exposure."
+    },
+    {
+      "target_id": "concept.school_safety_climate",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.school_night_sleep_duration",
+      "profile_ids": [
+        "sleep_hours"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Hours/night and averaging window; distinguish baseline sleep from sleep during a schedule intervention."
+    },
+    {
+      "target_id": "concept.student_engagement",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.behavioral_engagement",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.emotional_engagement",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.cognitive_engagement",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.math_interest",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.math_self_efficacy",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.math_anxiety",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.attendance_rate",
+      "profile_ids": [
+        "proportion",
+        "percent"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Days/lessons attended relative to eligible days/lessons in a specified window; preserve tardiness separately."
+    },
+    {
+      "target_id": "concept.assignment_completion_rate",
+      "profile_ids": [
+        "proportion",
+        "percent"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Completed/assigned tasks with period and denominator; submission and correctness differ."
+    },
+    {
+      "target_id": "concept.computer_use_comfort",
+      "profile_ids": [
+        "source_score",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "No universal numeric scale is proposed. Named instruments, source bounds/categories and measurement timing are required; scores from different instruments remain distinct."
+    },
+    {
+      "target_id": "concept.mathematics_assessment_achievement",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.algebra_assessment_achievement",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.conceptual_understanding",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.procedural_fluency",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.transfer_problem_solving",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.mathematical_reasoning",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.conceptual_encoding_errors",
+      "profile_ids": [
+        "item_count"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "error_coding_rule"
+      ],
+      "note": "Task-coded reconstruction errors involving specified conceptual features; retain task, rules and denominator."
+    },
+    {
+      "target_id": "concept.nonconceptual_encoding_errors",
+      "profile_ids": [
+        "item_count"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "error_coding_rule"
+      ],
+      "note": "Task-coded reconstruction errors classified as non-conceptual; preserve error taxonomy and denominator."
+    },
+    {
+      "target_id": "concept.procedural_flexibility",
+      "profile_ids": [
+        "source_score",
+        "proportion",
+        "percent",
+        "source_ordinal"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "instrument_id",
+        "scoring_rule"
+      ],
+      "note": "Scale/rubric scores, percent correct, fractions correct and ordered proficiency levels are separate measurement representations. An outcome distribution, individual score and school mean retain distinct aggregation/denominator context."
+    },
+    {
+      "target_id": "concept.course_grade",
+      "profile_ids": [
+        "source_ordinal",
+        "source_score",
+        "percent"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "grading_scheme",
+        "measurement_window"
+      ],
+      "note": "Preserve the source grade scale and timing. Percentage marks, grade points and letters are separate measures; dropped/no-grade is not an ordered grade or zero."
+    },
+    {
+      "target_id": "concept.algebra_credit_attainment",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "administrative_rule",
+        "measurement_window"
+      ],
+      "note": "Whether defined Algebra I credit was earned; preserve passing rule, semester, population and denominator."
+    },
+    {
+      "target_id": "concept.subsequent_math_enrollment",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "administrative_rule",
+        "measurement_window"
+      ],
+      "note": "Enrollment in a defined later course/level and follow-up interval; distinct from credit attainment."
+    },
+    {
+      "target_id": "concept.subsequent_math_credit_attainment",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "administrative_rule",
+        "measurement_window"
+      ],
+      "note": "Credit in a specified later course/semester; distinct from enrollment-conditional passing."
+    },
+    {
+      "target_id": "concept.cumulative_math_credits",
+      "profile_ids": [
+        "nonnegative_credits"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition"
+      ],
+      "note": "Accumulated math credits by a cutoff; preserve semester/full-year credit convention."
+    },
+    {
+      "target_id": "concept.graduation_on_track",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [
+        "observation_level",
+        "measurement_time",
+        "measurement_definition",
+        "administrative_rule",
+        "measurement_window"
+      ],
+      "note": "Administrative status under a defined credit/failure rule and date; distinct from actual graduation."
+    },
+    {
+      "target_id": "metadata.pretest_available",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [],
+      "note": "Usable pre-instruction measurement exists in the available evidence."
+    },
+    {
+      "target_id": "metadata.posttest_available",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [],
+      "note": "Usable post-instruction measurement exists."
+    },
+    {
+      "target_id": "metadata.paired_student_linkage_available",
+      "profile_ids": [
+        "boolean"
+      ],
+      "required_context": [],
+      "note": "Pre/post values can be linked to the same students with known coverage."
+    },
+    {
+      "target_id": "metadata.assessment_instrument_ids",
+      "profile_ids": [
+        "text_list"
+      ],
+      "required_context": [],
+      "note": "Pre/post instruments, versions, content scopes and scales."
+    },
+    {
+      "target_id": "metadata.assessment_dates",
+      "profile_ids": [
+        "date_list"
+      ],
+      "required_context": [],
+      "note": "Measurement dates relative to the instructional exposure."
+    },
+    {
+      "target_id": "metadata.measurement_scale_and_unit",
+      "profile_ids": [
+        "text"
+      ],
+      "required_context": [],
+      "note": "Scoring rules, units, bounds and documented linking/equating."
+    },
+    {
+      "target_id": "metadata.observation_level",
+      "profile_ids": [
+        "observation_level"
+      ],
+      "required_context": [],
+      "note": "Actual student/class/school measurement unit, independent of sample size."
+    },
+    {
+      "target_id": "metadata.aggregation_and_denominator",
+      "profile_ids": [
+        "text"
+      ],
+      "required_context": [],
+      "note": "Statistic, eligible cohort and denominator for an aggregate."
+    },
+    {
+      "target_id": "metadata.tested_student_count",
+      "profile_ids": [
+        "student_count"
+      ],
+      "required_context": [],
+      "note": "Tested students represented by a result; distinct from enrollment and class size."
+    },
+    {
+      "target_id": "metadata.matched_student_count",
+      "profile_ids": [
+        "student_count"
+      ],
+      "required_context": [],
+      "note": "Students represented at both occasions under documented linkage."
+    },
+    {
+      "target_id": "metadata.missingness_or_suppression_reason",
+      "profile_ids": [
+        "missing_reason"
+      ],
+      "required_context": [],
+      "note": "Missing/suppressed/not collected/not applicable status and original source code."
+    },
+    {
+      "target_id": "metadata.assignment_method",
+      "profile_ids": [
+        "source_categories"
+      ],
+      "required_context": [],
+      "note": "Assignment design, unit and date, retaining any uncertainty."
+    },
+    {
+      "target_id": "metadata.measurement_reporter_and_rater",
+      "profile_ids": [
+        "text"
+      ],
+      "required_context": [],
+      "note": "Reporter/rater and protocol; student, guardian, teacher, observer or administrative source."
+    },
+    {
+      "target_id": "metadata.source_study_cohort_ids",
+      "profile_ids": [
+        "text_list"
+      ],
+      "required_context": [],
+      "note": "Source/study/cohort/group provenance."
+    },
+    {
+      "target_id": "metadata.student_class_teacher_school_ids",
+      "profile_ids": [
+        "text_list"
+      ],
+      "required_context": [],
+      "note": "Linkage identifiers with dates; identifiers alone are not causal mechanisms."
+    },
+    {
+      "target_id": "metadata.teacher_rating_method",
+      "profile_ids": [
+        "text"
+      ],
+      "required_context": [],
+      "note": "Rubric, dates, rater and whether student outcomes or the target posttest enter the rating."
+    }
+  ],
+  "revision_note": "Initial proposed value domains for all 80 concepts and 16 metadata fields; source-specific scales/categories still require review."
+}

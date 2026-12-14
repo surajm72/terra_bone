@@ -11,6 +11,11 @@ fields**, two derived-analysis definitions, and a small prior with **15 nodes an
 
 [Concept catalog](../taxonomies/algebra_seed_concepts_v1.json) · [Causal prior](../taxonomies/algebra_causal_prior_v1.json) · [Pilot link proposals](../examples/taxonomy_seed/pilot_concept_links.json)
 
+The companion [starting value domains](../VALUE_DOMAINS.md) now propose types,
+units, ranges, categories and source-definition requirements for all 80 concepts
+and 16 metadata fields. The registry and its checker are provisional and operate
+separately from current discovery inputs.
+
 ## Status and scope
 
 This is a concept-level planning catalog, not an executable schema-1/2/3 taxonomy.
@@ -323,7 +328,8 @@ liking/confidence remain composite-review items; no component values are manufac
 
 1. Review the variable definitions and choose the first exposure, outcome, population and interval.
 2. Review the 50 concept-link proposals, especially treatment packages and combined outcomes.
-3. Specify operational instruments, category domains, timing and scope for accepted concepts.
+3. Review the [proposed value domains](../VALUE_DOMAINS.md), then specify source-specific
+   operational instruments, category domains, timing and scope for accepted concepts.
 4. Implement construct-to-measurement links and source proposals while preserving operational
    IDs, lineage and exact-context merge safeguards.
 5. Review a source/design-specific graph, identify missing measurements, then fit justified analyses.
