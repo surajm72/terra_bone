@@ -5,6 +5,12 @@ structured study evidence → candidate taxonomy, mappings, proposals, and revie
 reports. It uses OpenAI Responses with a strict JSON schema, the native PDF,
 and text labeled with physical PDF page numbers.
 
+After extraction and [source reconciliation](MERGING.md), the
+[seed discovery stage](SEED_DISCOVERY.md) now proposes links to the starting
+concept catalog and value domains, applies explicit review decisions and saves
+an application-compatible candidate. It reuses accepted evidence without new
+model calls and keeps source measurements distinct.
+
 Implementation status, December 3, 2026: the real OpenAI pilot completed for
 P005 and P007. Run `discovery-85e828905db143bff307a291` produced 3 study records,
 32 findings, 38 candidate variables and 17 enumerated values. All accepted

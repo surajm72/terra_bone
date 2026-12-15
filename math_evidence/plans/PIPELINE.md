@@ -55,11 +55,16 @@ concept does not merge instruments, scopes or values. Pretest availability is
 measurement metadata; baseline achievement is a measured construct. Teacher
 ratings require instrument, rater, date and separation from target outcomes.
 
-The current discovery recipes and stored dataset are unchanged. The new catalog
-is a planning artifact, not an executable taxonomy seed. Next, review definitions
-and links, specify operational measurements, then implement concept-to-measurement
-links and source/design-specific analysis. The causal prior guides questions and
-assumptions; fitting data cannot automatically prove the graph or an absent edge.
+The [seed discovery stage](../SEED_DISCOVERY.md) now consumes the catalog and
+proposed value domains after source reconciliation. A v7 recipe freezes these
+inputs, generates concept/profile proposals, applies explicit reviewed extensions
+and saves a schema-4 candidate. The existing application and taxonomy storage
+paths accept that enriched document. The real pilot retains 50 operational
+variables, proposes 50 links covering 30 concepts, and preserves all 2,209 records
+in the local application check. Review remains pending; no real-source extension
+has been approved. Next, review definitions, links and measurement domains before
+source/design-specific analysis. The causal prior guides questions and assumptions;
+fitting data cannot automatically prove the graph or an absent edge.
 
 ### Separate discovery from application
 

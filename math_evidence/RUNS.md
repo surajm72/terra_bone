@@ -30,6 +30,11 @@ future work.
 Version 6 adds mixed paper/tabular application with frozen reader settings,
 exact discovery sampling and canonical source rows. See the
 [current three-source rebuild](MIXED_DATASETS.md) for recipes and verification.
+
+Version 7 adds [concept-seed reconciliation](SEED_DISCOVERY.md): pin the source
+reconciliation run, concept catalog, value domains, optional link hints, review
+file and previous enriched taxonomy. It retains upstream sampling, makes no
+model calls, and emits a schema-4 candidate plus concept/domain review artifacts.
 Earlier pilot identities below are historical and were archived during reset.
 
 ## Reconcile source taxonomies

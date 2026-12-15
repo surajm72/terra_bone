@@ -13,15 +13,16 @@ fields**, two derived-analysis definitions, and a small prior with **15 nodes an
 
 The companion [starting value domains](../VALUE_DOMAINS.md) now propose types,
 units, ranges, categories and source-definition requirements for all 80 concepts
-and 16 metadata fields. The registry and its checker are provisional and operate
-separately from current discovery inputs.
+and 16 metadata fields. The registry and its checker are provisional; seed
+discovery uses them for source-linked mapping and domain proposals.
 
 ## Status and scope
 
-This is a concept-level planning catalog, not an executable schema-1/2/3 taxonomy.
-The discovery recipes still use their existing seed. Concept hierarchy, semantic proposals
-and operational-seed integration remain implementation work. The existing 50-variable
-taxonomy and 2,209-record dataset are unchanged.
+This concept catalog is now an input to the [seed discovery stage](../SEED_DISCOVERY.md).
+Source discovery retains its existing operational seed. The new stage links source
+measurements to concepts/domains and saves a schema-4 taxonomy compatible with the
+existing application and storage tools. The pilot adds proposed links to the 50
+operational variables; the application check retains all 2,209 original records.
 
 Most proposed inputs are not measured in the current pilot. Inclusion means a construct
 is worth defining and looking for; it does not establish prediction or causation. References
@@ -330,8 +331,9 @@ liking/confidence remain composite-review items; no component values are manufac
 2. Review the 50 concept-link proposals, especially treatment packages and combined outcomes.
 3. Review the [proposed value domains](../VALUE_DOMAINS.md), then specify source-specific
    operational instruments, category domains, timing and scope for accepted concepts.
-4. Implement construct-to-measurement links and source proposals while preserving operational
-   IDs, lineage and exact-context merge safeguards.
+4. Use the [implemented review workflow](../SEED_DISCOVERY.md) to apply accepted
+   construct-to-measurement links and source proposals, preserving operational IDs,
+   lineage and exact-context merge safeguards.
 5. Review a source/design-specific graph, identify missing measurements, then fit justified analyses.
 
 Artifact checks: JSON parse, unique IDs, reference/target integrity, all 50 pilot variables

@@ -5,10 +5,12 @@ rules for all **80 starting concepts** and **16 measurement/provenance fields**.
 It pins the existing concept catalog by ID, version and SHA-256. All rules remain
 **provisional**, and the checker operates in **review-only** mode.
 
-The registry is a companion to the concept catalog. Existing discovery runs and
-dataset builders do not consume it yet. The operational taxonomy, stored dataset
-and causal prior have not changed. Connecting a reviewed concept/domain to a
-source measurement is the next integration step.
+The registry is a companion to the concept catalog. The new
+[seed discovery stage](SEED_DISCOVERY.md) consumes it after source extraction,
+proposes measurement links, runs bounded domain checks and saves reviewed
+extensions as a new candidate. Existing dataset builders accept the enriched
+taxonomy and retain its seed layer. They continue to use operational source
+mappings; exhaustive per-record domain enforcement remains separate work.
 
 ## Proposed starting rules
 
@@ -165,5 +167,6 @@ must not become the bottom of an ordered grade scale.
    domain assignments in the new registry version. Keep earlier snapshots for
    reproducibility.
 
-The current CLI reports individual review items; assembling a source-linked
-discovery proposal queue and applying reviewed concept links remain future work.
+The standalone CLI reports individual review items. The
+[seed discovery workflow](SEED_DISCOVERY.md) now assembles the source-linked
+queue, applies reviewed extensions and retains prior versions.

@@ -62,9 +62,9 @@ def scan_local(root):
                    "created_at": state["created_at"], "updated_at": state["updated_at"], "fingerprint": lock["fingerprint"],
                    "source_ids": spec["inputs"]["source_ids"], "path": str(path),
                    "dataset_ids": [], "produced_taxonomies": [],
-                   "upstream_run_ids": sorted({r["run_id"] for key in ("application_inputs", "reconciliation_inputs")
+                   "upstream_run_ids": sorted({r["run_id"] for key in ("application_inputs", "reconciliation_inputs", "seed_inputs")
                                                for r in definition.get(key, [])}),
-                   "taxonomy_inputs": sorted({a["sha256"] for a in definition["assets"] if a["kind"] in {"taxonomy", "base_taxonomy"}}),
+                   "taxonomy_inputs": sorted({a["sha256"] for a in definition["assets"] if a["kind"] in {"taxonomy", "base_taxonomy", "seed_previous_taxonomy"}}),
                    "raw_source_paths": raw_paths, "problems": []}
             chosen = {}
             for output in state["outputs"]:
@@ -95,6 +95,10 @@ def scan_local(root):
                     catalog["taxonomies"].append({"id": sha, "taxonomy_id": tax["taxonomy_id"], "version": tax["version"],
                         "status": tax["status"], "created_at": state["created_at"], "variable_count": len(tax["variables"]),
                         "source_ids": taxonomy_sources(tax), "copy": tax_copy})
+                    if tax.get("schema_version") == 4:
+                        catalog["taxonomies"][-1].update(concept_count=len(tax["concept_seed"]["catalog"]["concepts"]),
+                            domain_profile_count=len(tax["concept_seed"]["value_domains"]["profiles"]),
+                            concept_mapping_count=len(tax["concept_seed"]["mappings"]))
                 except (EvidenceError, OSError, ValueError, KeyError, TypeError):
                     row["problems"].append("Unreadable or changed registered " + kind + " artifact.")
             catalog["runs"].append(row)

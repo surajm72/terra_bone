@@ -90,7 +90,7 @@ def bind_value(variable, source_id, paper_variable_id, raw_label, bindings):
 
 def resolve_variable(profile, mapping, taxonomy):
     variables = taxonomy["variables"]
-    if taxonomy["schema_version"] == 3:
+    if taxonomy["schema_version"] in (3, 4):
         # Reconciled IDs/context can differ from a discovery's source IDs.
         # Resolve only through the recorded source member, never a global label.
         members = [m for m in taxonomy["reconciliation"]["members"]

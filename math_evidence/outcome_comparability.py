@@ -65,7 +65,7 @@ def profile_snapshot(profile):
 
 def source_definition(taxonomy, source_id, field_id, variable_id):
     """Find the original definition and any reviewed structured context."""
-    if taxonomy["schema_version"] == 3:
+    if taxonomy["schema_version"] in (3, 4):
         members = [m for m in taxonomy["reconciliation"]["members"] if m["source_id"] == source_id and field_id in m["field_ids"]]
         if len(members) == 1:
             m = members[0]

@@ -11,6 +11,14 @@ The [current three-source run](MIXED_DATASETS.md) is stored as
 findings and 1,917 school observations. Statistical estimators and graph generation
 remain separate work. Earlier pilot IDs below describe archived versions.
 
+[Seed discovery](SEED_DISCOVERY.md) adds a schema-4 taxonomy containing the concept
+catalog, domains and reviewed/proposed source links. Application accepts it while
+following the original operational mappings. Its local three-source check retains
+the same 2,209 records, with the complete seed layer embedded for provenance.
+For the larger batch import, the hosted pilot applies the bounded function timeout
+in [seed_dataset_store_timeout.sql](seed_dataset_store_timeout.sql) after the
+existing mixed-dataset performance script.
+
 The application makes no model calls. It retains reported values, source
 wording and citations while mapping variables and categorical values to the
 selected taxonomy. It does not add new taxonomy definitions or invent missing

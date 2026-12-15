@@ -13,7 +13,9 @@ not infer previously unknown semantic synonyms. A separate
 [paper discovery executor](PAPER_DISCOVERY.md) now implements PDF evidence and
 model-assisted taxonomy proposals. The [reconciliation executor](MERGING.md)
 combines source candidates and records merge/related/separation decisions.
-Variable splitting and raw tabular X/Y exports remain future work.
+The [seed discovery stage](SEED_DISCOVERY.md) maps those results into the starting
+concept catalog and value domains. [Mixed application](MIXED_DATASETS.md) builds
+paper records and tabular observations; variable splitting remains future work.
 
 ## Run the real dataset pilot
 

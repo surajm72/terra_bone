@@ -1,0 +1,115 @@
+{
+  "code": {
+    "files": [],
+    "version": "concept-domains-v1"
+  },
+  "extraction": {
+    "settings": {
+      "proposal_method": "lexical_and_optional_unreviewed_hints",
+      "review_required": true
+    },
+    "version": "concept-domains-v1"
+  },
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "D002",
+      "P005",
+      "P007"
+    ]
+  },
+  "mode": "reconciliation",
+  "model": null,
+  "name": "three-source-seed-discovery",
+  "outputs": [
+    {
+      "description": "Change proposals.",
+      "name": "change_proposals",
+      "required": true
+    },
+    {
+      "description": "Concept catalog.",
+      "name": "concept_catalog",
+      "required": true
+    },
+    {
+      "description": "Concept mappings.",
+      "name": "concept_mappings",
+      "required": true
+    },
+    {
+      "description": "Review decisions.",
+      "name": "review_decisions",
+      "required": true
+    },
+    {
+      "description": "Review report.",
+      "name": "review_report",
+      "required": true
+    },
+    {
+      "description": "Taxonomy candidate.",
+      "name": "taxonomy_candidate",
+      "required": true
+    },
+    {
+      "description": "Value domains.",
+      "name": "value_domains",
+      "required": true
+    }
+  ],
+  "prompts": [],
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "schema_version": 7,
+  "scope": {
+    "description": "Map verified P005/P007 and Florida discoveries into the starting concept catalog and value domains, with explicit review before any extension.",
+    "exclusion_criteria": [
+      "No new extraction, model calls, value conversion, measurement merging or causal estimation."
+    ],
+    "inclusion_criteria": [
+      "Preserve every selected source definition, measurement boundary, categorical value and evidence link.",
+      "Merge only equivalent definitions with supported compatible context; record all decisions and mappings."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "seed_reconciliation": {
+    "catalog": {
+      "path": "../taxonomies/algebra_seed_concepts_v1.json",
+      "sha256": "a45de9e9c19e4c6087f1e28cb71cedf6559162b0a3f3822601045829a9f64003",
+      "version": "draft-v1"
+    },
+    "link_hints": {
+      "path": "../examples/taxonomy_seed/pilot_concept_links.json",
+      "sha256": "3ec6fd128d714f3543db0efe518a8db381f1c0600ea5ea30792ad0ddf4683b5a"
+    },
+    "previous_taxonomy": null,
+    "review": null,
+    "source_run": {
+      "fingerprint": "6f54fbb9c0b94975de1d01fed375b4f468dd617e95363d03a5e68c2229f0afb7",
+      "path": "../runs/reconciliation-6f54fbb9c0b94975de1d01fe"
+    },
+    "value_domains": {
+      "path": "../taxonomies/algebra_seed_value_domains_v1.json",
+      "sha256": "b079036a906b6243837b66b5ac58f9912876696846c9419514b20dc6351ecd76",
+      "version": "draft-v1"
+    }
+  },
+  "taxonomy": null
+}

@@ -1,0 +1,175 @@
+{
+  "application": {
+    "baseline_dataset_id": "dataset-ebcb49c9d153df81fa63ace3",
+    "dataset_id": "dataset-1154b24b7e41edd435d16582",
+    "fingerprint": "1154b24b7e41edd435d1658222790a7071f390da8ab8b2a39c6afe375250228a",
+    "original_records_equal": true,
+    "record_counts": {
+      "finding": 32,
+      "observation": 1917,
+      "source": 3,
+      "statistic": 157,
+      "study": 3,
+      "variable_role": 97
+    },
+    "records_canonical_sha256": "d510f5d01e4ebae02bcece65d0ec16e09be949b975dd2bc529f9bf722dd62f12",
+    "run_id": "application-5033057d39d7faed9d53bd66",
+    "total_records": 2209
+  },
+  "checks": {
+    "completed_replay_verified": true,
+    "local_inventory_and_dependencies_verified": true,
+    "old_input_seed_and_causal_prior_hashes_unchanged": true,
+    "source_operational_definitions_and_lineage_unchanged": true,
+    "supabase_warning_or_critical_issues_after_change": 0,
+    "synthetic_review_adds_concept_profile_and_assignment": true,
+    "unit_tests_passed": 174
+  },
+  "counts": {
+    "checked_values": 43,
+    "composite_members": [
+      "member_895faecb3e9ac27cf5640f7b",
+      "member_9697f913370de17d4b74013c",
+      "member_a882d06889235b31f21ea33c",
+      "member_aef05f3ca3ae5505e259dfe0",
+      "member_cf63b1c9cb0f3032b222cdac",
+      "member_ea3c5ea5469602704f8b323f"
+    ],
+    "concepts": 80,
+    "domain_assessed_members": 38,
+    "domain_profiles": 26,
+    "domain_proposals": 166,
+    "domain_status_counts": {
+      "needs_review": 34,
+      "violates_domain": 4
+    },
+    "linked_concepts": 30,
+    "mapping_status_counts": {
+      "proposed": 50
+    },
+    "metadata_fields": 16,
+    "new_concepts": 0,
+    "operational_variables": 50,
+    "policy": "concept-domains-v1",
+    "review_required": true,
+    "reviewed_extensions": 0,
+    "schema_version": 1,
+    "scope": "Concept relationships only. Original operational variables, categories, observations and causal graph are not merged, converted, split or estimated.",
+    "source_ids": [
+      "D002",
+      "P005",
+      "P007"
+    ],
+    "source_members": 50,
+    "taxonomy_version": "seeded-27c5b6c940d89be7",
+    "unprofiled_members": [
+      "member_605ed6d8396eb6ab08133edc",
+      "member_80ac33837bff11d2221b75c7",
+      "member_895faecb3e9ac27cf5640f7b",
+      "member_9697f913370de17d4b74013c",
+      "member_a882d06889235b31f21ea33c",
+      "member_aef05f3ca3ae5505e259dfe0",
+      "member_b81d9eb977a64e7830196b87",
+      "member_ba1ab5406a9d0fe089553b3c",
+      "member_bb36a2995f0e2bdabc10a19d",
+      "member_c7fb1d451ba548ea7cb7ec48",
+      "member_cf63b1c9cb0f3032b222cdac",
+      "member_ea3c5ea5469602704f8b323f"
+    ]
+  },
+  "development_cleanup": {
+    "operation_id": "cleanup-01b58579b0ea91a7a877c19c738ef11049723fb076bd6059909780f4b24c223e",
+    "scope": "Two superseded local development runs moved to recoverable trash; original pilot and final outputs retained."
+  },
+  "hosted_dataset": {
+    "dataset_id": "dataset-1154b24b7e41edd435d16582",
+    "fingerprint": "1154b24b7e41edd435d1658222790a7071f390da8ab8b2a39c6afe375250228a",
+    "project_url": "https://gghrevywewsmgeqymjae.supabase.co",
+    "record_count": 2209,
+    "reused": false,
+    "round_trip_verified": true,
+    "taxonomy_version": "seeded-27c5b6c940d89be7",
+    "verified_elapsed_seconds": 19.155
+  },
+  "hosted_import_configuration": {
+    "function": "public.math_store_dataset(jsonb)",
+    "migration": "math_evidence_seed_dataset_import_timeout_v1",
+    "public_client_execute": false,
+    "security_invoker": true,
+    "sql_sha256": "735026766b849f38ea032f13dd3f8f61895e521cc7f07a3d354f916dd962f459",
+    "statement_timeout": "45s"
+  },
+  "hosted_taxonomy": {
+    "project_url": "https://gghrevywewsmgeqymjae.supabase.co",
+    "round_trip_verified": true,
+    "sha256": "849c4687d68b0137e4b192d770b3583f58dd1f4b8fd47988041644f9025b4cc4",
+    "status": "candidate",
+    "taxonomy_id": "us-algebra-i",
+    "version": "seeded-27c5b6c940d89be7"
+  },
+  "input_hashes": {
+    "catalog_sha256": "a45de9e9c19e4c6087f1e28cb71cedf6559162b0a3f3822601045829a9f64003",
+    "previous_taxonomy_sha256": null,
+    "source_taxonomy_sha256": "35b7a47c2d0abac6ae12c2879c8d7b4f10eb4b7b1c0fa35fe153af7e28ae0184",
+    "value_domains_sha256": "b079036a906b6243837b66b5ac58f9912876696846c9419514b20dc6351ecd76"
+  },
+  "outputs": [
+    {
+      "bytes": 295198,
+      "name": "change_proposals",
+      "path": "outputs/change_proposals/f376971575cb671f3829cbaff9e7ce78fe6f29a9cf38e1fc0cb96abac59e4c7e/change_proposals.json",
+      "sha256": "f376971575cb671f3829cbaff9e7ce78fe6f29a9cf38e1fc0cb96abac59e4c7e"
+    },
+    {
+      "bytes": 95338,
+      "name": "concept_catalog",
+      "path": "outputs/concept_catalog/c76db6efd22811d3d6eb2b438cf46415fb43ae1c02844826d2119076f03d4dc5/concept_catalog.json",
+      "sha256": "c76db6efd22811d3d6eb2b438cf46415fb43ae1c02844826d2119076f03d4dc5"
+    },
+    {
+      "bytes": 139482,
+      "name": "concept_mappings",
+      "path": "outputs/concept_mappings/50a46b9795939e72936cc0f2002373603259be23333257443e2f3f2681343151/concept_mappings.json",
+      "sha256": "50a46b9795939e72936cc0f2002373603259be23333257443e2f3f2681343151"
+    },
+    {
+      "bytes": 367,
+      "name": "review_decisions",
+      "path": "outputs/review_decisions/dc779a7410249b550bf38f98131759f6dd3dd0ca015b899e4d9c787119e14ff5/review_decisions.json",
+      "sha256": "dc779a7410249b550bf38f98131759f6dd3dd0ca015b899e4d9c787119e14ff5"
+    },
+    {
+      "bytes": 1534,
+      "name": "review_report",
+      "path": "outputs/review_report/c2a988a18d3bedacebb0350360d8afed858138561318beef073a6744bfc82e00/review_report.json",
+      "sha256": "c2a988a18d3bedacebb0350360d8afed858138561318beef073a6744bfc82e00"
+    },
+    {
+      "bytes": 2350463,
+      "name": "taxonomy_candidate",
+      "path": "outputs/taxonomy_candidate/849c4687d68b0137e4b192d770b3583f58dd1f4b8fd47988041644f9025b4cc4/taxonomy_candidate.json",
+      "sha256": "849c4687d68b0137e4b192d770b3583f58dd1f4b8fd47988041644f9025b4cc4"
+    },
+    {
+      "bytes": 59286,
+      "name": "value_domains",
+      "path": "outputs/value_domains/f38bf63e4212540971acbd66576d8b5c67186870514df262dbbbca12e9e2fd58/value_domains.json",
+      "sha256": "f38bf63e4212540971acbd66576d8b5c67186870514df262dbbbca12e9e2fd58"
+    },
+    {
+      "bytes": 7635,
+      "name": "review_report",
+      "path": "outputs/review_report/b8a96e127d785627009b1e5379189d4732dc322e88ed5e85d897e2113ca6636f/review_report.md",
+      "sha256": "b8a96e127d785627009b1e5379189d4732dc322e88ed5e85d897e2113ca6636f"
+    }
+  ],
+  "review_template": "runs/seed_discovery_review.json",
+  "schema_version": 1,
+  "scope": "First-pass concept/domain proposals from existing P005/P007/D002 extractions. Real mappings/extensions remain unapproved.",
+  "seed_run_fingerprint": "27c5b6c940d89be7a765b19ba2558d3af34a406e16177c7ac74c766d321d0bfc",
+  "seed_run_id": "reconciliation-27c5b6c940d89be7a765b19b",
+  "status": "passed",
+  "taxonomy_sha256": "849c4687d68b0137e4b192d770b3583f58dd1f4b8fd47988041644f9025b4cc4",
+  "taxonomy_version": "seeded-27c5b6c940d89be7",
+  "verified_at_utc": "2026-12-15T00:01:44.699620+00:00"
+}

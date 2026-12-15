@@ -156,14 +156,14 @@ def no_credentials(value):
 
 
 def validate_spec(spec):
-    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3, 4, 5, 6):
+    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3, 4, 5, 6, 7):
         raise RunError("Unsupported run spec schema_version.")
     fields = ("schema_version", "name", "mode", "inputs", "scope", "sampling",
               "extraction", "model", "prompts", "code", "taxonomy", "outputs")
-    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",)}[spec["schema_version"]]
+    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",), 7: ("seed_reconciliation",)}[spec["schema_version"]]
     object_fields(spec, fields + extra, "Run spec")
     text_value(spec["name"], "name", identifier=True)
-    if spec["mode"] not in (("reconciliation",) if spec["schema_version"] == 5 else ("discovery", "application")):
+    if spec["mode"] not in (("reconciliation",) if spec["schema_version"] in (5, 7) else ("discovery", "application")):
         raise RunError("Use reconciliation mode for v5; discovery or application for earlier contracts.")
     inputs = spec["inputs"]
     object_fields(inputs, ("manifest", "data_root", "source_ids"), "inputs")
@@ -258,6 +258,9 @@ def validate_spec(spec):
     if spec["schema_version"] == 5:
         from taxonomy_merge import validate_merge_config
         validate_merge_config(spec)
+    if spec["schema_version"] == 7:
+        from seed_reconciliation import validate_config
+        validate_config(spec)
     no_credentials(spec)
     return spec
 
@@ -280,7 +283,7 @@ def contained_file(base, reference):
 
 
 def readiness(spec):
-    if spec["schema_version"] in (2, 4, 5, 6):
+    if spec["schema_version"] in (2, 4, 5, 6, 7):
         return []
     issues = []
     if spec["model"] is None:
@@ -325,7 +328,7 @@ def prepare(spec_path):
         if file_hash(path) != (checksum, size):
             raise RunError("Source {} does not match its manifest hash and size.".format(source_id))
         bucket, object_path = acquisition.get("bucket"), acquisition.get("object_path")
-        local_origin = spec["schema_version"] in (2, 3, 4, 5, 6) and acquisition.get("origin") == "local"
+        local_origin = spec["schema_version"] in (2, 3, 4, 5, 6, 7) and acquisition.get("origin") == "local"
         if local_origin:
             if bucket is not None or object_path is not None:
                 raise RunError("Local source metadata must not claim a Supabase bucket or object path.")
@@ -364,8 +367,13 @@ def prepare(spec_path):
                                                   "requirements-discovery.txt", "mixed_dataset_store.sql"))
     if spec["schema_version"] == 5:
         code_paths.extend(ROOT / name for name in ("merge_taxonomies.py", "taxonomy_merge.py", "taxonomy.py", "evidence_confidence.py"))
+    if spec["schema_version"] == 7:
+        code_paths.extend(ROOT / name for name in ("seed_discovery.py", "seed_reconciliation.py", "seed_domains.py", "taxonomy_store.py",
+                                                  "taxonomy.py", "taxonomy_merge.py", "evidence_confidence.py"))
     if spec["schema_version"] in (2, 3, 4, 6):
         code_paths.append(ROOT / "outcome_comparability.py")
+    if spec["schema_version"] in (4, 6):
+        code_paths.extend(ROOT / name for name in ("seed_reconciliation.py", "seed_domains.py"))
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
         if path not in code_paths:
@@ -473,6 +481,11 @@ def prepare(spec_path):
         definition["application_inputs"] = freeze_inputs(spec, base, sources, add_asset)
         definition["runtime"]["dependencies"] = {"xlrd": importlib.metadata.version("xlrd")} if any(
             r["format"] == "florida_xls" for b in definition["application_inputs"] for r in b.get("readers", {}).values()) else {}
+    if spec["schema_version"] == 7:
+        from seed_reconciliation import freeze_inputs
+        frozen = freeze_inputs(spec, base, sources, add_asset)
+        definition["seed_inputs"] = frozen["inputs"]
+        definition["seed_binding"] = frozen["binding"]
     fingerprint = digest_bytes(canonical(definition))
     lock = {"schema_version": SCHEMA_VERSION, "run_id": spec["mode"] + "-" + fingerprint[:24],
             "fingerprint": fingerprint, "definition": definition}

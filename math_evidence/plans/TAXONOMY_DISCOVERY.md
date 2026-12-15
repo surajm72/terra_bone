@@ -21,14 +21,15 @@ December 14, 2026: a research-informed [concept seed draft](INITIAL_TAXONOMY.md)
 now defines 80 candidate concepts, measurement metadata and a separate unfitted
 causal prior. Proposed links cover all 50 variables in the current three-source
 pilot without changing their operational definitions. This concept catalog is
-not accepted by the current operational taxonomy validator; hierarchy and
-construct-to-measurement proposal integration remain future work.
+consumed by the new [seed discovery stage](../SEED_DISCOVERY.md), which attaches
+concept/domain links to a schema-4 operational taxonomy after source reconciliation.
 
 The companion [value-domain registry and checker](../VALUE_DOMAINS.md) define
 provisional starting types, units, numeric bounds and category policies for all
 80 concepts and 16 metadata fields. They support explicit measurement checks and
-versioned revisions without changing the discovery seed. Source-specific scale
-and category definitions remain required; integration with discovery is still pending.
+versioned revisions without overwriting the input seed. The new stage calls these
+checks on source profiles and applies explicit review decisions. Source-specific
+scale/category definitions, semantic review and exhaustive row checking remain required.
 
 Discovery will accept a base taxonomy, which can be empty, and produce a new
 candidate version. It will read evidence, compare meanings, and record proposed

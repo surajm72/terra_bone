@@ -178,7 +178,10 @@ def read_json(path):
 
 def load_registry(path=DEFAULT_REGISTRY, catalog_path=None):
     registry = read_json(path)
-    catalog_path = Path(catalog_path) if catalog_path else ROOT / registry["catalog"]["path"]
+    if catalog_path is None:
+        relative = Path(path).resolve().parent / registry["catalog"]["path"]
+        catalog_path = relative if relative.is_file() else ROOT / registry["catalog"]["path"]
+    catalog_path = Path(catalog_path)
     raw = catalog_path.read_bytes()
     catalog = read_json(catalog_path)
     return validate_registry(registry, catalog, raw), catalog

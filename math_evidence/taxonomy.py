@@ -53,11 +53,13 @@ def validate_alias(alias):
 
 
 def validate_taxonomy(taxonomy):
-    extra = {"reconciliation"} if isinstance(taxonomy, dict) and taxonomy.get("schema_version") == 3 else set()
+    extra = {"reconciliation"} if isinstance(taxonomy, dict) and taxonomy.get("schema_version") in (3, 4) else set()
+    if isinstance(taxonomy, dict) and taxonomy.get("schema_version") == 4:
+        extra.add("concept_seed")
     require(isinstance(taxonomy, dict) and set(taxonomy) == {"schema_version", "taxonomy_id", "version", "status",
                                                          "base_version", "outcome_families", "variables"} | extra,
             "Invalid taxonomy document fields.")
-    require(type(taxonomy["schema_version"]) is int and taxonomy["schema_version"] in (1, 2, 3), "Unsupported taxonomy schema version.")
+    require(type(taxonomy["schema_version"]) is int and taxonomy["schema_version"] in (1, 2, 3, 4), "Unsupported taxonomy schema version.")
     require(nonempty(taxonomy["taxonomy_id"]) and nonempty(taxonomy["version"]), "Taxonomy IDs and versions must be nonempty.")
     require(taxonomy["status"] in {"seed", "candidate", "finalized"}, "Invalid taxonomy status.")
     require(taxonomy["base_version"] is None or nonempty(taxonomy["base_version"]), "Invalid base taxonomy version.")
@@ -111,9 +113,12 @@ def validate_taxonomy(taxonomy):
             if variable["data_type"] == "ordinal":
                 orders = [c["order"] for c in variable["categories"]]
                 require(None not in orders and len(orders) == len(set(orders)), "Finalized ordinal categories need unique ordering.")
-    if taxonomy["schema_version"] == 3:
+    if taxonomy["schema_version"] in (3, 4):
         from taxonomy_merge import validate_reconciliation
         validate_reconciliation(taxonomy)
+    if taxonomy["schema_version"] == 4:
+        from seed_reconciliation import validate_seed_taxonomy
+        validate_seed_taxonomy(taxonomy)
     return taxonomy
 
 
