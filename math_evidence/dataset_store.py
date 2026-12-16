@@ -16,8 +16,8 @@ from storage import EvidenceError, Storage, load_config
 
 
 class DatasetStore:
-    TABLES = {"math_datasets", "math_dataset_records", "math_taxonomy_versions"}
-    RPCS = {"rpc/math_store_dataset"}
+    TABLES = {"math_datasets", "math_dataset_records", "math_taxonomy_versions", "math_analysis_chunks"}
+    RPCS = {"rpc/math_store_dataset", "rpc/math_begin_analysis_dataset", "rpc/math_stage_analysis_chunk", "rpc/math_finish_analysis_dataset"}
 
     def __init__(self, config=None):
         self.client = Storage(config if config is not None else load_config())
@@ -57,6 +57,10 @@ class DatasetStore:
         if len(rows) != 1:
             raise EvidenceError("The stored dataset was not found uniquely.")
         dataset = rows[0]["metadata"]
+        analysis_storage = dataset.pop("analysis_storage", None)
+        if analysis_storage is not None:
+            from analysis_store import hydrate
+            hydrate(self, dataset, analysis_storage)
         taxonomy = self.request("math_taxonomy_versions", parameters={"select": "document", "sha256": "eq." + dataset["taxonomy"]["sha256"]})
         if len(taxonomy) != 1:
             raise EvidenceError("The stored taxonomy was not found uniquely.")
@@ -76,7 +80,11 @@ class DatasetStore:
 
     def publish(self, dataset):
         validate_dataset(dataset)
-        receipt = self.request("rpc/math_store_dataset", {"p_dataset": dataset})
+        if dataset["schema_version"] == 3:
+            from analysis_store import publish as publish_analysis
+            receipt = publish_analysis(self, dataset)
+        else:
+            receipt = self.request("rpc/math_store_dataset", {"p_dataset": dataset})
         restored = self.load(dataset["dataset_id"])
         if runs.canonical(restored) != runs.canonical(dataset):
             raise EvidenceError("Stored dataset failed its exact content round-trip check.")

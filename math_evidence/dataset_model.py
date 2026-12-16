@@ -264,6 +264,9 @@ def build_dataset(application_run_id, taxonomy, taxonomy_sha256, upstream, sourc
 
 
 def validate_dataset(dataset):
+    if isinstance(dataset, dict) and dataset.get("schema_version") == 3:
+        from analysis_model import validate_analysis
+        return validate_analysis(dataset)
     fields = {"schema_version", "kind", "application_run_id", "review_status", "review_required", "taxonomy", "upstream_runs", "record_counts", "records", "dataset_id", "fingerprint"}
     if "outcome_comparability" in dataset:
         fields.add("outcome_comparability")

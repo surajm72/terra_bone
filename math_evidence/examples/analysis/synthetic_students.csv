@@ -1,0 +1,7 @@
+StudentID,SchoolID,ClassID,Pretest,Posttest,Passed
+s1,S1,A,20,0,true
+s2,S1,A,,10,false
+s3,S1,A,40,*,true
+s4,S1,B,60,20,true
+s5,S1,B,80,30,true
+s6,S2,C,100,,false

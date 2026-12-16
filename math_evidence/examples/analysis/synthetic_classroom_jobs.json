@@ -1,0 +1,87 @@
+{
+  "aggregations": [
+    {
+      "covariates": [
+        {
+          "field_id": "field_8f8e6da594dd92039fb33469",
+          "method": "mean",
+          "role": "baseline_covariate",
+          "timing": "pre_exposure"
+        }
+      ],
+      "evidence_refs": [
+        "source_e91b47d4c88a38a688a8e72d"
+      ],
+      "group_fields": [
+        "field_1142f463bb7132a1b1f91c65",
+        "field_2f4e9212b5d0da24401372b5"
+      ],
+      "id": "classroom-posttest",
+      "method": "mean",
+      "outcome_field": "field_1c282cd10f63162c014b2a6c",
+      "rationale": "Explicit synthetic class membership and posttest occasion.",
+      "reviewer": "Synthetic fixture author",
+      "source_id": "SYNTHETIC",
+      "subject_field": "field_c1a8cc5b919945050e43fc16",
+      "success_values": [],
+      "time_point": "posttest"
+    },
+    {
+      "covariates": [
+        {
+          "field_id": "field_8f8e6da594dd92039fb33469",
+          "method": "mean",
+          "role": "baseline_covariate",
+          "timing": "pre_exposure"
+        }
+      ],
+      "evidence_refs": [
+        "source_e91b47d4c88a38a688a8e72d"
+      ],
+      "group_fields": [
+        "field_1142f463bb7132a1b1f91c65",
+        "field_2f4e9212b5d0da24401372b5"
+      ],
+      "id": "classroom-passed",
+      "method": "proportion",
+      "outcome_field": "field_36edf25bac44c6fd3b5817df",
+      "rationale": "Explicit synthetic class membership and posttest occasion.",
+      "reviewer": "Synthetic fixture author",
+      "source_id": "SYNTHETIC",
+      "subject_field": "field_c1a8cc5b919945050e43fc16",
+      "success_values": [
+        true
+      ],
+      "time_point": "posttest"
+    }
+  ],
+  "contract": "Job fragments for the synthetic fixture, not a complete pinned v8 run spec.",
+  "fields": {
+    "ClassID": {
+      "field_id": "field_2f4e9212b5d0da24401372b5",
+      "variable_id": "var_20546bab9f29fb0a270946f4"
+    },
+    "Passed": {
+      "field_id": "field_36edf25bac44c6fd3b5817df",
+      "variable_id": "var_1e7a9727af1c481c4e27f79f"
+    },
+    "Posttest": {
+      "field_id": "field_1c282cd10f63162c014b2a6c",
+      "variable_id": "var_9575db2b44870d7aca01c49b"
+    },
+    "Pretest": {
+      "field_id": "field_8f8e6da594dd92039fb33469",
+      "variable_id": "var_5297910ae49ae80aeed555b2"
+    },
+    "SchoolID": {
+      "field_id": "field_1142f463bb7132a1b1f91c65",
+      "variable_id": "var_1af69d68e30f0561141edb08"
+    },
+    "StudentID": {
+      "field_id": "field_c1a8cc5b919945050e43fc16",
+      "variable_id": "var_c0c4135977e4134ac1c12493"
+    }
+  },
+  "not_research_evidence": true,
+  "synthetic": true
+}

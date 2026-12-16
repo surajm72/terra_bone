@@ -2,6 +2,12 @@
 
 Implementation checkpoint: December 7, 2026.
 
+December 16: the same inventory and cleanup paths now recognize `analysis-*`
+runs and schema-3 [analysis datasets](ANALYSIS_DATASETS.md). Listings include
+outcome-case/segment counts, and local analysis runs retain their parent
+application dependency. Original record counts remain distinct from analysis
+case counts. Counts later in this document describe earlier checkpoints.
+
 The management CLI lists and inspects local runs, generated taxonomies and
 datasets together with their actual Supabase storage status. A storage receipt
 is historical evidence, not proof that a version is still stored.

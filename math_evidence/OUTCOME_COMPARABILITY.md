@@ -2,6 +2,14 @@
 
 Planning checkpoint: December 7, 2026.
 
+December 16 update: [analysis preparation](ANALYSIS_DATASETS.md) now preserves the
+original measurements in an analysis dataset with 13,516 outcome cases, 56
+source/study segments, covariate strata and design roles. Eleven segments retain
+unresolved outcome definitions. Explicit student-to-classroom jobs are supported
+and tested separately with synthetic student rows; the real pilot remains school
+results and paper summaries. Environment compatibility and statistical/causal
+eligibility remain unassessed.
+
 The [current three-source dataset](MIXED_DATASETS.md),
 `dataset-ebcb49c9d153df81fa63ace3`, has 45 provisional buckets: 38 paper
 result buckets and seven Florida school fields. Their source and record grains

@@ -1,0 +1,112 @@
+{
+  "canonical_dataset_bytes": 20599885,
+  "checkpoint": "2026-12-16",
+  "database_checks": {
+    "anonymous_authenticated_access": false,
+    "case_status_counts_match": true,
+    "chunk_counts_match": true,
+    "issues": {
+      "health": "complete",
+      "performance": "complete",
+      "security": "complete",
+      "warning_count": 0
+    },
+    "partial_upload_finish_rejected": true,
+    "rls_enabled_on_all_new_tables": true,
+    "synthetic_begin_stage_finish_rollback": {
+      "original_records": 7,
+      "outcome_cases": 2,
+      "pending_imports_after_finish": 0
+    }
+  },
+  "dataset_fingerprint": "3d5a0c33aade20803b682e154c60f21d04e3c72b64b159f45de33aeefa2d0a12",
+  "dataset_id": "dataset-3d5a0c33aade20803b682e15",
+  "development_cleanup": {
+    "local_prototype_operation": "cleanup-0da22997234b50410ae751943903e10a0118e6099f03323a532addc5c46b8e3b",
+    "prior_research_versions_retained": true,
+    "recovery_backups_verified": true,
+    "superseded_versions_operation": "cleanup-a64e89635f1bd7cce40ef3b49dbe3e6b11dcf5f182cb80c1b0987e6e22713dd0"
+  },
+  "findings_without_numeric_outcome": 2,
+  "input_dataset": {
+    "application_run_id": "application-5033057d39d7faed9d53bd66",
+    "dataset_id": "dataset-1154b24b7e41edd435d16582",
+    "fingerprint": "1154b24b7e41edd435d1658222790a7071f390da8ab8b2a39c6afe375250228a",
+    "kind": "mixed_evidence",
+    "schema_version": 2
+  },
+  "interpretation": {
+    "causal_identification": "not_assessed",
+    "cross_source_pooling": "not_performed",
+    "outcome_cases_are_independent_sample_size": false,
+    "real_student_to_classroom_jobs": 0,
+    "statistical_eligibility": "not_assessed",
+    "synthetic_student_to_classroom_jobs": 2
+  },
+  "largest_chunk_bytes": 786083,
+  "original_record_counts": {
+    "finding": 32,
+    "observation": 1917,
+    "source": 3,
+    "statistic": 157,
+    "study": 3,
+    "variable_role": 97
+  },
+  "original_record_upload_chunks": 8,
+  "original_records_preserved_exactly": true,
+  "original_records_sha256": "d510f5d01e4ebae02bcece65d0ec16e09be949b975dd2bc529f9bf722dd62f12",
+  "outcome_cases_by_source": {
+    "D002": 13419,
+    "P005": 47,
+    "P007": 50
+  },
+  "replay_verified": true,
+  "run_fingerprint": "702999214b1ec3e0beba97dc8142c964f450cf197e376d18809b7d7f8e8f2285",
+  "run_id": "analysis-702999214b1ec3e0beba97dc",
+  "segment_status_counts": {
+    "candidate": 45,
+    "unresolved": 11
+  },
+  "sources": [
+    "D002",
+    "P005",
+    "P007"
+  ],
+  "storage": {
+    "dataset_id": "dataset-3d5a0c33aade20803b682e15",
+    "fingerprint": "3d5a0c33aade20803b682e154c60f21d04e3c72b64b159f45de33aeefa2d0a12",
+    "project_url": "https://gghrevywewsmgeqymjae.supabase.co",
+    "record_count": 2209,
+    "reused": false,
+    "round_trip_verified": true,
+    "storage_format": "analysis_chunks_v1",
+    "taxonomy_version": "seeded-27c5b6c940d89be7",
+    "uploaded_chunks": 45
+  },
+  "storage_development_note": "A single large JSON import was unreliable during database restarts; the final version uses bounded SHA-256 chunks with atomic publication and verified readback.",
+  "stored_analysis_chunks": 37,
+  "summary": {
+    "aggregation_jobs": 0,
+    "covariate_profiles": 25,
+    "derived_cases": 0,
+    "design_profiles": 31,
+    "original_record_count": 2209,
+    "outcome_cases": 13516,
+    "segments": 56,
+    "units": 2014,
+    "value_status_counts": {
+      "reported": 12158,
+      "suppressed": 1358
+    }
+  },
+  "supporting_statistics_not_y_cases": 60,
+  "synthetic_classroom_check": "synthetic_classroom_verification.json",
+  "taxonomy_preserved_exactly": true,
+  "taxonomy_version": "seeded-27c5b6c940d89be7",
+  "tests": {
+    "analysis_tests": 21,
+    "command": "cd math_evidence && ../.venv/bin/python -m unittest discover -p 'test_*.py' -q",
+    "passed": 195
+  },
+  "upload_chunks": 45
+}

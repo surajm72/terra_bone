@@ -2,6 +2,21 @@
 
 Planning checkpoint: December 7, 2026, America/Los_Angeles.
 
+December 16 implementation update: [analysis preparation](../ANALYSIS_DATASETS.md)
+now consumes the concept-enriched three-source application dataset. It preserves
+all 2,209 evidence records and creates 13,516 outcome cases in 56 source/study
+segments, with covariate coverage, study/finding design roles and explicit
+student-to-classroom aggregation support. The real pilot has school rows and
+paper summaries, so aggregation is verified with separate synthetic student
+fixtures. Missing measurements and latent hypotheses remain separate. Intervention
+assignment, received treatment and candidate instruments have distinct roles;
+none automatically certifies a causal effect. Earlier counts below are historical.
+
+The next milestone is to select one well-defined outcome/question, review its
+measurement and control coverage, choose a design-appropriate statistical method
+and preserve clustering/dependence and uncertainty in its result. Broader
+cross-source pooling and the fitted evidence graph remain later work.
+
 The goal is to turn selected Algebra I datasets and research papers into a
 versioned taxonomy and consistent datasets for studying performance and
 engagement. Run tracking and a first deterministic dataset discovery pipeline
@@ -185,9 +200,9 @@ are persisted in Postgres. See [run specification usage](../RUNS.md).
 | 2 | Evidence extraction | Field catalog, dataset observations, study evidence, and extraction report. | Dataset profiles and sampling implemented. Two-paper OpenAI pilot completed with source-checked study/results evidence. Row exports remain planned. |
 | 3 | Taxonomy discovery and reconciliation | Candidate variables, definitions, categories, aliases, and review items. | Per-source inventories and v5 context-based reconciliation implemented. Four-source pilot retains 69 definitions and nominates 24 pairs; no unsupported merges applied. |
 | 4 | Review and finalization | Recorded accept, rename, merge, split, or reject decisions and a finalized taxonomy version. | Context annotations and merge/related/different/defer review files implemented. Splitting and full finalization tooling remain planned. Explicit provisional application preserves review states. |
-| 5 | Application and dataset generation | Values mapped to the fixed taxonomy and analysis datasets with compatible X and Y definitions. | Paper adapter and provisional outcome buckets implemented and stored against the shared taxonomy. Source/study partitions and separate N meanings retained. Raw tabular observation adapters remain planned. |
-| 6 | Database persistence and validation reporting | Relational evidence and taxonomy storage, dataset/run relationships, and coverage and quality reports. | Paper datasets, taxonomy versions and typed records stored in Supabase with duplicate-safe imports and verified readback. |
-| 7 | Statistical analysis and graph generation | Analysis eligibility checks, justified estimates and uncertainty, and graph links backed by specific study results. | Planned. |
+| 5 | Application and dataset generation | Values mapped to the fixed taxonomy and analysis datasets with compatible X and Y definitions. | Paper/tabular adapters and concept-enriched application implemented. Analysis views add source/study segments, coverage/design profiles and explicit classroom rollups. |
+| 6 | Database persistence and validation reporting | Relational evidence and taxonomy storage, dataset/run relationships, and coverage and quality reports. | Original and analysis datasets and taxonomy versions use immutable Supabase imports and exact readback verification. |
+| 7 | Statistical analysis and graph generation | Analysis eligibility checks, justified estimates and uncertainty, and graph links backed by specific study results. | Descriptive input preparation implemented. Method selection, eligibility decisions, estimation and fitted graph remain planned. |
 | 8 | Scale and presentation | Expanded source coverage, manual taxonomy refinement, sensitivity checks, and a graph exported for presentation. | Planned after the complete pilot. |
 
 Database design should be informed by the extraction contracts. The first pass

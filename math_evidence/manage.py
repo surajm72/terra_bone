@@ -36,6 +36,9 @@ def render_catalog(data, kind, status=None, sources=()):
             else:
                 detail = (row["taxonomy_id"] + "@" + row["version"] + " / " + str(row["variable_count"]) + " variables") if key == "taxonomies" else (
                     str(sum(row["record_counts"].values())) + " records / " + str(row.get("bucket_count", 0)) + " outcome buckets")
+                if key == "datasets" and row.get("analysis_summary"):
+                    summary = row["analysis_summary"]
+                    detail += " / {} outcome cases / {} analysis segments".format(summary["outcome_cases"], summary["segments"])
                 values.append([row["id"], "+".join(row["locations"]), row["status"], detail])
         headers = ["ID", "Status", "Name", "Sources"] if key == "runs" else ["ID", "Location", "Status", "Details"]
         blocks.append(key.upper() + "\n" + table(headers, values))

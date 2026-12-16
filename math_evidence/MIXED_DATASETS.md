@@ -2,6 +2,12 @@
 
 Implementation checkpoint: December 7, 2026.
 
+December 16: the concept-enriched application version is
+`dataset-1154b24b7e41edd435d16582`. Its [analysis view](ANALYSIS_DATASETS.md),
+`dataset-3d5a0c33aade20803b682e15`, adds comparison segments, coverage/design
+profiles and aggregation infrastructure while retaining the same 2,209 records.
+The original rebuild identities below remain historical checkpoints.
+
 Requested sequence: archive/remove all existing generated experiment versions,
 discover candidates from P005/P007 and D002, run context-based taxonomy
 reconciliation, and build/store one dataset against the resulting shared version.

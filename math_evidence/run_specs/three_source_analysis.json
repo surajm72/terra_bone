@@ -1,0 +1,120 @@
+{
+  "analysis": {
+    "aggregations": [],
+    "annotations": {
+      "comparison_groups": [],
+      "covariates": [],
+      "roles": []
+    },
+    "covariates": [],
+    "dataset_run": {
+      "fingerprint": "5033057d39d7faed9d53bd661332d74e829bba5e35db9c159083037439bc2d76",
+      "path": "../runs/application-5033057d39d7faed9d53bd66"
+    },
+    "latent_variables": [],
+    "question": {
+      "exposure_variables": [],
+      "id": "algebra-outcome-inventory",
+      "kind": "descriptive",
+      "label": "Comparable Algebra I outcome segments and covariate coverage",
+      "outcome_variables": []
+    }
+  },
+  "code": {
+    "files": [],
+    "version": "analysis-preparation-v1"
+  },
+  "extraction": {
+    "settings": {
+      "aggregation": "explicit_recipes_only",
+      "causal_identification": "not_assessed",
+      "comparison_scope": "source_study"
+    },
+    "version": "analysis-preparation-v1"
+  },
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "D002",
+      "P005",
+      "P007"
+    ]
+  },
+  "mode": "analysis",
+  "model": null,
+  "name": "three-source-analysis-segments",
+  "outputs": [
+    {
+      "description": "Aggregation lineage.",
+      "name": "aggregation_lineage",
+      "required": true
+    },
+    {
+      "description": "Analysis cases.",
+      "name": "analysis_cases",
+      "required": true
+    },
+    {
+      "description": "Analysis units.",
+      "name": "analysis_units",
+      "required": true
+    },
+    {
+      "description": "Comparison segments.",
+      "name": "comparison_segments",
+      "required": true
+    },
+    {
+      "description": "Covariate profiles.",
+      "name": "covariate_profiles",
+      "required": true
+    },
+    {
+      "description": "Dataset.",
+      "name": "dataset",
+      "required": true
+    },
+    {
+      "description": "Design profiles.",
+      "name": "design_profiles",
+      "required": true
+    },
+    {
+      "description": "Review report.",
+      "name": "review_report",
+      "required": true
+    }
+  ],
+  "prompts": [],
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "schema_version": 8,
+  "scope": {
+    "description": "Prepare source-scoped outcome segments, covariate coverage and design roles from the existing two-paper/one-dataset pilot.",
+    "exclusion_criteria": [
+      "No imputation, statistical effect estimation or automatic cross-source pooling."
+    ],
+    "inclusion_criteria": [
+      "Retain all selected source findings, variable roles and reported statistics with canonical mappings and source provenance.",
+      "Retain every eligible school observation and its raw and canonical values, including suppression."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "taxonomy": null
+}

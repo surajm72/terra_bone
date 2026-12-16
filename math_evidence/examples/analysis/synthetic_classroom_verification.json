@@ -1,0 +1,214 @@
+{
+  "cases": [
+    {
+      "baseline_rollup": {
+        "eligible_n": 2,
+        "excluded_status_counts": {},
+        "field_id": "field_8f8e6da594dd92039fb33469",
+        "observed_n": 2,
+        "population": "students_with_observed_outcome",
+        "role": "baseline_covariate",
+        "status": "reported",
+        "timing": "pre_exposure",
+        "value": 70.0,
+        "variable_id": "var_5297910ae49ae80aeed555b2"
+      },
+      "excluded_statuses": [],
+      "group": [
+        "S1",
+        "B"
+      ],
+      "job_id": "classroom-passed",
+      "sample_size": {
+        "cluster_count": 1,
+        "eligible_n": 2,
+        "outcome_n": 2
+      },
+      "status": "reported",
+      "uncertainty": {
+        "descriptive_sd": null,
+        "precision_status": "not_estimated_independence_not_assumed",
+        "standard_error": null
+      },
+      "value": 1.0
+    },
+    {
+      "baseline_rollup": {
+        "eligible_n": 2,
+        "excluded_status_counts": {},
+        "field_id": "field_8f8e6da594dd92039fb33469",
+        "observed_n": 2,
+        "population": "students_with_observed_outcome",
+        "role": "baseline_covariate",
+        "status": "reported",
+        "timing": "pre_exposure",
+        "value": 70.0,
+        "variable_id": "var_5297910ae49ae80aeed555b2"
+      },
+      "excluded_statuses": [],
+      "group": [
+        "S1",
+        "B"
+      ],
+      "job_id": "classroom-posttest",
+      "sample_size": {
+        "cluster_count": 1,
+        "eligible_n": 2,
+        "outcome_n": 2
+      },
+      "status": "reported",
+      "uncertainty": {
+        "descriptive_sd": 7.0710678118654755,
+        "precision_status": "not_estimated_independence_not_assumed",
+        "standard_error": null
+      },
+      "value": 25.0
+    },
+    {
+      "baseline_rollup": {
+        "eligible_n": 1,
+        "excluded_status_counts": {},
+        "field_id": "field_8f8e6da594dd92039fb33469",
+        "observed_n": 1,
+        "population": "students_with_observed_outcome",
+        "role": "baseline_covariate",
+        "status": "reported",
+        "timing": "pre_exposure",
+        "value": 100.0,
+        "variable_id": "var_5297910ae49ae80aeed555b2"
+      },
+      "excluded_statuses": [],
+      "group": [
+        "S2",
+        "C"
+      ],
+      "job_id": "classroom-passed",
+      "sample_size": {
+        "cluster_count": 1,
+        "eligible_n": 1,
+        "outcome_n": 1
+      },
+      "status": "reported",
+      "uncertainty": {
+        "descriptive_sd": null,
+        "precision_status": "not_estimated_independence_not_assumed",
+        "standard_error": null
+      },
+      "value": 0.0
+    },
+    {
+      "baseline_rollup": {
+        "eligible_n": 2,
+        "excluded_status_counts": {
+          "missing": 1
+        },
+        "field_id": "field_8f8e6da594dd92039fb33469",
+        "observed_n": 1,
+        "population": "students_with_observed_outcome",
+        "role": "baseline_covariate",
+        "status": "reported",
+        "timing": "pre_exposure",
+        "value": 20.0,
+        "variable_id": "var_5297910ae49ae80aeed555b2"
+      },
+      "excluded_statuses": [
+        "suppressed"
+      ],
+      "group": [
+        "S1",
+        "A"
+      ],
+      "job_id": "classroom-posttest",
+      "sample_size": {
+        "cluster_count": 1,
+        "eligible_n": 3,
+        "outcome_n": 2
+      },
+      "status": "reported",
+      "uncertainty": {
+        "descriptive_sd": 7.0710678118654755,
+        "precision_status": "not_estimated_independence_not_assumed",
+        "standard_error": null
+      },
+      "value": 5.0
+    },
+    {
+      "baseline_rollup": {
+        "eligible_n": 0,
+        "excluded_status_counts": {},
+        "field_id": "field_8f8e6da594dd92039fb33469",
+        "observed_n": 0,
+        "population": "students_with_observed_outcome",
+        "role": "baseline_covariate",
+        "status": "missing",
+        "timing": "pre_exposure",
+        "value": null,
+        "variable_id": "var_5297910ae49ae80aeed555b2"
+      },
+      "excluded_statuses": [
+        "missing"
+      ],
+      "group": [
+        "S2",
+        "C"
+      ],
+      "job_id": "classroom-posttest",
+      "sample_size": {
+        "cluster_count": 1,
+        "eligible_n": 1,
+        "outcome_n": 0
+      },
+      "status": "missing",
+      "uncertainty": {
+        "descriptive_sd": null,
+        "precision_status": "not_estimated_independence_not_assumed",
+        "standard_error": null
+      },
+      "value": null
+    },
+    {
+      "baseline_rollup": {
+        "eligible_n": 3,
+        "excluded_status_counts": {
+          "missing": 1
+        },
+        "field_id": "field_8f8e6da594dd92039fb33469",
+        "observed_n": 2,
+        "population": "students_with_observed_outcome",
+        "role": "baseline_covariate",
+        "status": "reported",
+        "timing": "pre_exposure",
+        "value": 30.0,
+        "variable_id": "var_5297910ae49ae80aeed555b2"
+      },
+      "excluded_statuses": [],
+      "group": [
+        "S1",
+        "A"
+      ],
+      "job_id": "classroom-passed",
+      "sample_size": {
+        "cluster_count": 1,
+        "eligible_n": 3,
+        "outcome_n": 3
+      },
+      "status": "reported",
+      "uncertainty": {
+        "descriptive_sd": null,
+        "precision_status": "not_estimated_independence_not_assumed",
+        "standard_error": null
+      },
+      "value": 0.6666666666666666
+    }
+  ],
+  "classrooms": 3,
+  "derived_cases": 6,
+  "input_file": "synthetic_students.csv",
+  "input_sha256": "01bc9a64d1e4b3667fb28c70ad13fe82e9e2e7d1e0a1cacbb1f09f0a0eb21744",
+  "not_research_evidence": true,
+  "original_records_preserved": true,
+  "reproduce": "cd math_evidence && ../.venv/bin/python -m unittest test_analysis.AnalysisTests -v",
+  "role_example_warning": "Instrument role tests exercise validation with synthetic declarations; no instrument is scientifically proposed or certified.",
+  "student_rows": 6,
+  "synthetic": true
+}

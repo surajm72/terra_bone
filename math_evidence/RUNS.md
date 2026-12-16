@@ -37,6 +37,15 @@ file and previous enriched taxonomy. It retains upstream sampling, makes no
 model calls, and emits a schema-4 candidate plus concept/domain review artifacts.
 Earlier pilot identities below are historical and were archived during reset.
 
+Version 8 adds [analysis preparation](ANALYSIS_DATASETS.md) from a pinned v4/v6
+dataset run. It preserves original evidence and adds outcome segments,
+covariate/design profiles and explicitly reviewed classroom aggregation jobs.
+It makes no model calls and does not certify statistical or causal eligibility.
+
+```sh
+.venv/bin/python math_evidence/analysis_dataset.py math_evidence/run_specs/three_source_analysis.json --store
+```
+
 ## Reconcile source taxonomies
 
 Run-specification version 5 freezes completed v2/v3 discoveries and explicit
