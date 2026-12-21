@@ -1,0 +1,160 @@
+{
+  "schema_version": 9,
+  "name": "three-source-assessment",
+  "mode": "assessment",
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "D002",
+      "P005",
+      "P007"
+    ]
+  },
+  "scope": {
+    "description": "Assess the pilot's reported assignments and two unadjusted school-level associations.",
+    "inclusion_criteria": [
+      "Retain paper findings even when an arm comparison cannot be calculated.",
+      "Describe native outcomes separately for each source and measurement."
+    ],
+    "exclusion_criteria": [
+      "No pooling or causal certification. Never substitute study enrollment for outcome N."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "extraction": {
+    "version": "evidence-assessment-v1",
+    "settings": {
+      "pooling": "not_performed"
+    }
+  },
+  "model": null,
+  "prompts": [],
+  "code": {
+    "files": [],
+    "version": "evidence-assessment-v1"
+  },
+  "taxonomy": null,
+  "outputs": [
+    {
+      "name": "assessment",
+      "description": "Question index, study evidence, estimates and limitations.",
+      "required": true
+    },
+    {
+      "name": "review_report",
+      "description": "Readable comparisons, measurement coverage and review gaps.",
+      "required": true
+    }
+  ],
+  "assessment": {
+    "dataset_run": {
+      "path": "../runs/analysis-702999214b1ec3e0beba97dc",
+      "fingerprint": "702999214b1ec3e0beba97dc8142c964f450cf197e376d18809b7d7f8e8f2285"
+    },
+    "selections": [
+      {
+        "arm_ids": [
+          "statistic_ec8ed88f79696c462831e30e",
+          "statistic_8de85acbd2bb631fee321ae5"
+        ],
+        "rationale": "P005 posttest: use the more precise Figure 2 means. The whole-percent narrative is a second presentation."
+      },
+      {
+        "arm_ids": [
+          "statistic_bd8da1514a4e02d4d2b2ca76",
+          "statistic_a0e7f3c927a5feaf81e3dec3"
+        ],
+        "rationale": "P007 E2-F5: use Table 3 unadjusted posttest means. Narrative percentages differ and their adjustment is unclear."
+      },
+      {
+        "arm_ids": [
+          "statistic_0a687189275fd6b74cb3029f",
+          "statistic_5eded778c4c6c2c67cb2b5f6"
+        ],
+        "rationale": "P007 E2-F7: use Table 3 unadjusted posttest errors. Narrative values differ and lower counts are better."
+      }
+    ],
+    "precision_links": [
+      {
+        "method": "arm_sds",
+        "arm_ids": [
+          "statistic_c9f8d7893ecb4357f60eff79",
+          "statistic_d2978e2ede65547ffe30cef8"
+        ],
+        "support_ids": [
+          "statistic_34b26f6c065b4757040c37ad",
+          "statistic_664a66a691094a4f8e5c1cca"
+        ],
+        "rationale": "E2-F2: corresponding narrative posttest means and SDs in percent units; adjustment unknown."
+      },
+      {
+        "method": "arm_sds",
+        "arm_ids": [
+          "statistic_bd8da1514a4e02d4d2b2ca76",
+          "statistic_a0e7f3c927a5feaf81e3dec3"
+        ],
+        "support_ids": [
+          "statistic_1d2851496e7285b343aa4111",
+          "statistic_34ee963702622d7b485daae2"
+        ],
+        "rationale": "E2-F5: Table 3 feature knowledge means and SDs in proportions."
+      },
+      {
+        "method": "arm_sds",
+        "arm_ids": [
+          "statistic_0a687189275fd6b74cb3029f",
+          "statistic_5eded778c4c6c2c67cb2b5f6"
+        ],
+        "support_ids": [
+          "statistic_c6f833035099f4676dff0b61",
+          "statistic_5367ed47728a00861fcce278"
+        ],
+        "rationale": "E2-F7: Table 3 conceptual errors, Incorrect Only versus Correct Only."
+      },
+      {
+        "method": "arm_sds",
+        "arm_ids": [
+          "statistic_6278e2ea7c843ec834226230",
+          "statistic_b9dacfcb9e3a07da8498f3a5"
+        ],
+        "support_ids": [
+          "statistic_43345fed682ea77507eaa787",
+          "statistic_99cc390ffb05fc07ba0f3c81"
+        ],
+        "rationale": "E2-F8: Table 3 conceptual errors, Combined versus Incorrect Only."
+      }
+    ],
+    "associations": [
+      {
+        "x_id": "var_655354410c033c40545e4180",
+        "segment_id": "segment_2f4d52bf6e9076e5cb64aae9",
+        "increment": 100,
+        "rationale": "Describe Florida school outcomes by first-time test-taker count per school. This is neither class size nor a randomized exposure."
+      },
+      {
+        "x_id": "var_655354410c033c40545e4180",
+        "segment_id": "segment_563d0315dbdf959aa36d2da9",
+        "increment": 100,
+        "rationale": "Describe Florida school outcomes by first-time test-taker count per school. This is neither class size nor a randomized exposure."
+      }
+    ]
+  }
+}

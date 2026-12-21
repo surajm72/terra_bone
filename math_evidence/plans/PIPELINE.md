@@ -2,6 +2,17 @@
 
 Planning checkpoint: December 7, 2026, America/Los_Angeles.
 
+December 21 implementation update: [evidence assessment](../EVIDENCE_ASSESSMENT.md)
+now reads a frozen analysis dataset and indexes X/Y evidence without assigning
+package effects to proposed mechanisms. The [pilot report](../examples/assessment/three_source_report.md)
+includes 28 differences from 22 paper findings, four descriptive standardized
+differences and two explicitly selected, unadjusted school associations.
+No comparable contrast has multiple studies or linked sampling uncertainty.
+The next milestone is to review a specific assignment question, recover
+contrast-level precision and outcome denominators where available, and add
+independent comparable evidence. Decide on control requirements, risk of bias
+and target settings before considering synthesis or changes to the causal graph.
+
 December 16 implementation update: [analysis preparation](../ANALYSIS_DATASETS.md)
 now consumes the concept-enriched three-source application dataset. It preserves
 all 2,209 evidence records and creates 13,516 outcome cases in 56 source/study
@@ -11,11 +22,6 @@ paper summaries, so aggregation is verified with separate synthetic student
 fixtures. Missing measurements and latent hypotheses remain separate. Intervention
 assignment, received treatment and candidate instruments have distinct roles;
 none automatically certifies a causal effect. Earlier counts below are historical.
-
-The next milestone is to select one well-defined outcome/question, review its
-measurement and control coverage, choose a design-appropriate statistical method
-and preserve clustering/dependence and uncertainty in its result. Broader
-cross-source pooling and the fitted evidence graph remain later work.
 
 The goal is to turn selected Algebra I datasets and research papers into a
 versioned taxonomy and consistent datasets for studying performance and

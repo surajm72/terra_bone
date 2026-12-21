@@ -156,15 +156,17 @@ def no_credentials(value):
 
 
 def validate_spec(spec):
-    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in (1, 2, 3, 4, 5, 6, 7, 8):
+    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in range(1, 10):
         raise RunError("Unsupported run spec schema_version.")
     fields = ("schema_version", "name", "mode", "inputs", "scope", "sampling",
               "extraction", "model", "prompts", "code", "taxonomy", "outputs")
-    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",), 7: ("seed_reconciliation",), 8: ("analysis",)}[spec["schema_version"]]
+    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",), 7: ("seed_reconciliation",), 8: ("analysis",), 9: ("assessment",)}[spec["schema_version"]]
     object_fields(spec, fields + extra, "Run spec")
     text_value(spec["name"], "name", identifier=True)
-    if spec["mode"] not in (("analysis",) if spec["schema_version"] == 8 else ("reconciliation",) if spec["schema_version"] in (5, 7) else ("discovery", "application")):
-        raise RunError("Use reconciliation mode for v5; discovery or application for earlier contracts.")
+    modes = {5: "reconciliation", 7: "reconciliation", 8: "analysis", 9: "assessment"}
+    required = modes.get(spec["schema_version"])
+    if spec["mode"] not in ((required,) if required else ("discovery", "application")):
+        raise RunError("Run mode does not match the schema version.")
     inputs = spec["inputs"]
     object_fields(inputs, ("manifest", "data_root", "source_ids"), "inputs")
     text_value(inputs["manifest"], "inputs.manifest")
@@ -223,7 +225,7 @@ def validate_spec(spec):
     object_fields(spec["code"], ("version", "files"), "code")
     text_value(spec["code"]["version"], "code.version")
     strings(spec["code"]["files"], "code.files", nonempty=False)
-    if spec["mode"] in ("discovery", "reconciliation", "analysis"):
+    if spec["mode"] in ("discovery", "reconciliation", "analysis", "assessment"):
         if spec["taxonomy"] is not None:
             raise RunError("A discovery run must have taxonomy: null.")
     else:
@@ -264,6 +266,9 @@ def validate_spec(spec):
     if spec["schema_version"] == 8:
         from analysis_config import validate_config
         validate_config(spec)
+    if spec["schema_version"] == 9:
+        from assessment_model import validate_config
+        validate_config(spec)
     no_credentials(spec)
     return spec
 
@@ -286,7 +291,7 @@ def contained_file(base, reference):
 
 
 def readiness(spec):
-    if spec["schema_version"] in (2, 4, 5, 6, 7, 8):
+    if spec["schema_version"] in (2, 4, 5, 6, 7, 8, 9):
         return []
     issues = []
     if spec["model"] is None:
@@ -331,7 +336,7 @@ def prepare(spec_path):
         if file_hash(path) != (checksum, size):
             raise RunError("Source {} does not match its manifest hash and size.".format(source_id))
         bucket, object_path = acquisition.get("bucket"), acquisition.get("object_path")
-        local_origin = spec["schema_version"] in (2, 3, 4, 5, 6, 7, 8) and acquisition.get("origin") == "local"
+        local_origin = spec["schema_version"] >= 2 and acquisition.get("origin") == "local"
         if local_origin:
             if bucket is not None or object_path is not None:
                 raise RunError("Local source metadata must not claim a Supabase bucket or object path.")
@@ -377,10 +382,12 @@ def prepare(spec_path):
         code_paths.append(ROOT / "outcome_comparability.py")
     if spec["schema_version"] in (4, 6):
         code_paths.extend(ROOT / name for name in ("seed_reconciliation.py", "seed_domains.py"))
-    if spec["schema_version"] == 8:
+    if spec["schema_version"] in (8, 9):
         code_paths.extend(ROOT / name for name in ("analysis_dataset.py", "analysis_model.py", "analysis_config.py", "analysis_aggregation.py",
             "dataset_model.py", "dataset_store.py", "analysis_store.py", "analysis_dataset_store.sql", "analysis_dataset_chunks.sql", "outcome_comparability.py", "tabular_application.py", "dataset_readers.py",
             "taxonomy.py", "taxonomy_merge.py", "seed_reconciliation.py", "seed_domains.py", "evidence_confidence.py"))
+    if spec["schema_version"] == 9:
+        code_paths.extend(ROOT / name for name in ("assess.py", "assessment_model.py", "assessment_metrics.py"))
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
         if path not in code_paths:
@@ -496,6 +503,9 @@ def prepare(spec_path):
     if spec["schema_version"] == 8:
         from analysis_config import freeze_inputs
         definition["analysis_inputs"] = freeze_inputs(spec, base, sources, add_asset)
+    if spec["schema_version"] == 9:
+        from analysis_config import freeze_inputs
+        definition["assessment_inputs"] = freeze_inputs(spec, base, sources, add_asset)
     fingerprint = digest_bytes(canonical(definition))
     lock = {"schema_version": SCHEMA_VERSION, "run_id": spec["mode"] + "-" + fingerprint[:24],
             "fingerprint": fingerprint, "definition": definition}

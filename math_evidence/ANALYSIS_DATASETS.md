@@ -8,6 +8,9 @@ cases, comparison segments, covariate coverage and study-design roles, and can
 execute explicitly reviewed student-to-classroom summaries. It makes no model
 calls and computes no causal effects.
 
+The next stage, [evidence assessment](EVIDENCE_ASSESSMENT.md), reads this
+completed analysis to calculate descriptive comparisons and index evidence by X/Y.
+
 ## Run the existing pilot
 
 From the repository root:

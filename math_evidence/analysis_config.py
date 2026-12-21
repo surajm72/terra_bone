@@ -128,22 +128,29 @@ def validate_recipe(config, base):
 
 def freeze_inputs(spec, base_dir, sources, add_asset):
     from dataset_model import validate_dataset
-    config = spec["analysis"]
+    assessment = spec["mode"] == "assessment"
+    config = spec[spec["mode"]]
     directory = (base_dir / config["dataset_run"]["path"]).resolve()
     need(directory.is_dir(), "Input dataset run is missing.")
     with runs.locked(directory / ".lock"):
         lock, state = runs.load_run(directory)
         runs.verify_files(directory, lock, state)
+        upstream = "analysis" if assessment else "application"
         need(lock["fingerprint"] == config["dataset_run"]["fingerprint"] and state["status"] == "completed" and
-             lock["definition"]["spec"]["schema_version"] in (4, 6), "Use a completed, pinned application run.")
+             lock["definition"]["spec"]["schema_version"] in ((8,) if assessment else (4, 6)),
+             "Use a completed, pinned " + upstream + " run.")
         need({s["source_id"]:s["sha256"] for s in sources} == {s["source_id"]:s["sha256"] for s in lock["definition"]["sources"]}, "Analysis must retain the input's exact sources and hashes.")
         outputs = [o for o in state["outputs"] if o["name"] == "dataset" and o["path"].endswith(".json")]
         need(len(outputs) == 1, "Input run must contain one current dataset.")
         raw = runs.contained_file(directory, outputs[0]["path"]).read_bytes()
         dataset = validate_dataset(runs.parse_json(raw))
-        need(dataset["schema_version"] in (1, 2), "Prepare new versions from original evidence datasets, not earlier analysis views.")
-        validate_recipe(config, dataset)
-        add_asset("analysis_input", "dataset", dataset["fingerprint"], raw, ".json")
+        if assessment:
+            need(dataset["schema_version"] == 3 and dataset["application_run_id"] == lock["run_id"],
+                 "Assess the analysis dataset produced by the pinned run.")
+        else:
+            need(dataset["schema_version"] in (1, 2), "Prepare new versions from original evidence datasets, not earlier analysis views.")
+            validate_recipe(config, dataset)
+        add_asset(spec["mode"] + "_input", "dataset", dataset["fingerprint"], raw, ".json")
         add_asset("upstream_lock", lock["run_id"], "1", (directory / "run.lock.json").read_bytes(), ".json")
         add_asset("upstream_state", lock["run_id"], "1", (directory / "state.json").read_bytes(), ".json")
         return [{"run_id":lock["run_id"],"fingerprint":lock["fingerprint"],"dataset_id":dataset["dataset_id"],"dataset_fingerprint":dataset["fingerprint"]}]

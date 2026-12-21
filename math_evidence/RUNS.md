@@ -46,6 +46,14 @@ It makes no model calls and does not certify statistical or causal eligibility.
 .venv/bin/python math_evidence/analysis_dataset.py math_evidence/run_specs/three_source_analysis.json --store
 ```
 
+Version 9 adds [evidence assessment](EVIDENCE_ASSESSMENT.md) from a completed
+v8 analysis. It registers a local JSON pair index with estimates and a Markdown
+review report. The input dataset and comparison choices are frozen with the run.
+
+```sh
+.venv/bin/python math_evidence/assess.py run math_evidence/run_specs/three_source_assessment.json
+```
+
 ## Reconcile source taxonomies
 
 Run-specification version 5 freezes completed v2/v3 discoveries and explicit
