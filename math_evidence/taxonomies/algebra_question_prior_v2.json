@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "version": "question-prior-v2",
+  "status": "untested_prior",
+  "base_graph_sha256": "1612e435f266e276ec51fa0c8439f9249615b1b3dcf535512f65201d7c444d36",
+  "interpretation": "Priority 2 marks a primary collection and sensitivity target. Priority 1 is secondary. Neither number estimates causal strength. Unmeasured common causes remain possible.",
+  "additional_nodes": {
+    "cohort_size": "The number of first-time Algebra I testers in a school administration",
+    "school_result": "A school mean or proficiency share for a defined administration",
+    "prior_achievement_mix": "Prior attainment in the eligible school cohort before testing",
+    "grade_and_course_selection": "Earlier placement, course eligibility and selection into first-time testing",
+    "socioeconomic_composition": "School economic composition before this testing window",
+    "school_resources": "Resources available before the instructional interval",
+    "tutoring_received": "Participation in supplemental tutoring after baseline",
+    "course_result": "Course credits, grades or later administrative progression"
+  },
+  "hypotheses": [
+    ["prior_achievement_mix", "cohort_size"], ["prior_achievement_mix", "school_result"],
+    ["grade_and_course_selection", "cohort_size"], ["grade_and_course_selection", "school_result"],
+    ["socioeconomic_composition", "cohort_size"], ["socioeconomic_composition", "school_result"],
+    ["school_resources", "cohort_size"], ["school_resources", "school_result"],
+    ["baseline_achievement", "course_result"], ["baseline_engagement", "course_result"],
+    ["previous_grades", "course_result"], ["baseline_achievement", "tutoring_received"],
+    ["support_history", "tutoring_received"], ["baseline_engagement", "tutoring_received"],
+    ["income_history", "tutoring_received"], ["teacher_experience", "engagement"]
+  ],
+  "questions": [
+    {
+      "id": "assigned_performance",
+      "design": "randomized",
+      "family": "performance",
+      "x": ["assigned_summer_credit_recovery_course", "experiment_1_tutor_condition", "experiment_2_tutor_condition"],
+      "exposure_node": "assignment",
+      "outcome_nodes": ["posttest", "course_result"],
+      "purpose": "baseline_diagnostics",
+      "priorities": {"baseline_achievement": 2, "baseline_engagement": 1, "previous_grades": 1},
+      "exclude": ["examples", "attendance", "engagement"],
+      "rationale": "Within a genuine lottery baseline achievement predicts performance but should not determine assignment. Compare prior grades separately to assess whether the pretest is sufficient. Receipt and persistence may follow assignment."
+    },
+    {
+      "id": "assigned_engagement",
+      "design": "randomized",
+      "family": "engagement",
+      "x": ["assigned_summer_credit_recovery_course", "experiment_1_tutor_condition", "experiment_2_tutor_condition"],
+      "exposure_node": "assignment",
+      "outcome_nodes": ["engagement"],
+      "purpose": "baseline_diagnostics",
+      "priorities": {"baseline_engagement": 2, "baseline_achievement": 1, "support_history": 1},
+      "exclude": ["examples", "attendance", "posttest"],
+      "rationale": "Prior engagement is the nearest baseline for attitudes. Prior attainment and support can predict survey response. Check attrition by arm. These diagnostics alone do not resolve selective follow-up."
+    },
+    {
+      "id": "school_testing_cohort",
+      "design": "observational",
+      "family": "performance",
+      "x": ["number_of_students"],
+      "exposure_node": "cohort_size",
+      "outcome_nodes": ["school_result"],
+      "purpose": "candidate_confounders",
+      "priorities": {"prior_achievement_mix": 2, "grade_and_course_selection": 2, "socioeconomic_composition": 1, "school_resources": 1},
+      "exclude": ["school_result"],
+      "rationale": "Placement and prior attainment can affect both first-time tester counts and scores. School composition and prior resources can influence both. A cohort count has no defined classroom intervention."
+    }
+  ],
+  "future_questions": [
+    {
+      "id": "tutoring_received_performance",
+      "exposure_node": "tutoring_received",
+      "outcome_nodes": ["posttest"],
+      "priorities": {"baseline_achievement": 2, "baseline_engagement": 2, "income_history": 1, "support_history": 1},
+      "exclude": ["attendance", "engagement"],
+      "rationale": "Prior need, motivation and access can influence tutoring uptake and end scores. A randomized invitation would define a distinct assignment question."
+    },
+    {
+      "id": "examples_received_performance",
+      "exposure_node": "examples",
+      "outcome_nodes": ["posttest"],
+      "priorities": {"assignment": 2, "teacher_experience": 1, "curriculum": 1, "baseline_achievement": 2},
+      "exclude": ["engagement"],
+      "rationale": "Course assignment and teachers may affect both examples received and outcomes through other channels. Check treatment variation within each package before analysis."
+    }
+  ]
+}

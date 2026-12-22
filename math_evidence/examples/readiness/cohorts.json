@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "areas": {
+    "classroom_practice": "How teaching is delivered in class, including staffing, format, scheduling within lessons and feedback.",
+    "curriculum_content": "What is taught or practiced, including materials, sequence, content and worked examples.",
+    "supplemental_learning": "Tutoring and additional instruction beyond the main course, including after-school programs.",
+    "external_conditions": "Conditions affecting school life and learning, including breakfast, sleep, household resources and school start time."
+  },
+  "samples": [
+    {
+      "id": "P005-back-on-track",
+      "scopes": ["study_de5f3aad98aa69fd70d01f6f"],
+      "population": "Chicago ninth graders in summer credit recovery",
+      "period": "Summers 2011 and 2012, combined",
+      "regions": ["Chicago"],
+      "areas": ["classroom_practice", "curriculum_content"],
+      "evidence": "P005 pp. 2, 5–6. One trial across two summer cohorts. Online delivery changes course content and staffing. Follow-up outcomes reuse the trial sample."
+    },
+    {
+      "id": "P007-E1",
+      "scopes": ["study_6299d83110a71ce98ae132a9"],
+      "population": "Students in nine regular Algebra I classrooms at three high schools",
+      "period": null,
+      "regions": ["US West Coast", "US Mid-Atlantic"],
+      "areas": ["curriculum_content", "classroom_practice"],
+      "evidence": "P007 p. 10. Four assigned conditions with a pooled example comparison and a common practice-only control."
+    },
+    {
+      "id": "P007-E2",
+      "scopes": ["study_1f00d9657edef3313013b5f4"],
+      "population": "Eighth graders in one suburban school",
+      "period": null,
+      "regions": ["US Midwest"],
+      "areas": ["curriculum_content", "classroom_practice"],
+      "evidence": "P007 pp. 18–19. Three supplemental example versions within regular classroom instruction. Comparisons reuse arms."
+    },
+    {
+      "id": "FL-2025-first-time",
+      "scopes": ["D002"],
+      "population": "Florida school-level summaries for first-time Algebra I EOC test takers",
+      "period": "Spring 2025",
+      "regions": ["Florida"],
+      "areas": [],
+      "evidence": "D002 Alg1 Sch. The two associations reuse the same school administration. A school outcome file has no intervention-specific topic."
+    }
+  ],
+  "relationships": [
+    {
+      "samples": ["P007-E1", "P007-E2"],
+      "status": "disjoint",
+      "evidence": "P007 pp. 10, 18–19 describe separate experiments, school sites and grade populations. Shared publication and platform remain relevant."
+    }
+  ]
+}

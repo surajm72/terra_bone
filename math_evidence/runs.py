@@ -396,6 +396,8 @@ def prepare(spec_path):
             "synthesis_review.py", "assessment_metrics.py", "assessment_model.py", "assess.py", "analysis_config.py",
             "taxonomy.py", "paper_api.py", "paper_records.py", "paper_reader.py", "evidence_confidence.py",
             "outcome_comparability.py"))
+        if "readiness" in spec["synthesis"]:
+            code_paths.extend(ROOT / name for name in ("study_evidence.py", "research_policy.py", "reference_check.py"))
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
         if path not in code_paths:

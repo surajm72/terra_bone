@@ -32,6 +32,64 @@ def describe(row, x_name):
             "r = " + number(r["pearson_r"]) + ", slope " + number(r["slope_per_increment"], True) + " " + r["slope_unit"])
 
 
+def review_tables(lines, data):
+    r = data["readiness"]
+    refs, humans = r["reference_results"], r["human_results"]
+    lines.extend(["## Validation and sample reuse", "",
+        f"The source review verified {data['summary']['verified_flow_counts']} participant and setting counts. "
+        f"{len(r['repeated_arms'])} arm categories recur in multiple estimates. "
+        "A study count does not supply an outcome denominator.", "",
+        f"Source-reference cases matched {refs['passed']} of {refs['total']} "
+        f"({refs['matching_fields']} of {refs['fields']} field checks). "
+        "These checks cover selected cases. They do not estimate corpus-wide recall.", "",
+        (f"Human checks matched {humans['passed']} of {humans['total']}." if humans["total"]
+         else "No independent human checks are recorded for this run."), ""])
+    for case in refs["cases"]:
+        if not case["passed"]:
+            lines.append("- **Review needed** — " + case["id"] + " · " +
+                         ", ".join(k for k, v in case["fields"].items() if not v["match"]))
+    for case in humans["checks"]:
+        lines.append("- " + case["field"] + " · " + ("match" if case["match"] else "disagreement") +
+                     " · " + case["evidence"])
+    lines.extend(["", "### Participant flow and study settings", ""])
+    flow = []
+    for key, record in r["studies"].items():
+        study = data["studies"][key]
+        facts = record["flow"]
+        pages = sorted({f["evidence"]["page"] for f in record["evidence"]})
+        settings = ", ".join(f"{facts[k]} {k}" for k in ("schools", "classrooms", "sections") if k in facts)
+        flow.append((study["source_id"] + " " + study["id"], ", ".join(map(str, pages)) or "—",
+                     *(facts.get(k, "—") for k in ("entered", "assigned", "analyzed", "lost")),
+                     percent(facts.get("loss_fraction")), settings or "—", record["clustering"]))
+    table(lines, ["Study", "PDF page", "Entered", "Assigned", "Analyzed", "Lost", "Loss", "Settings", "Cluster adjustment"], flow)
+    for key, record in r["studies"].items():
+        groups = [name + " " + ", ".join(f"{n} {k}" for k, n in values.items() if k != "loss_fraction")
+                  for name, values in record["arms"].items()]
+        lines.append("- **" + data["studies"][key]["id"] + "** — " + " · ".join(groups) +
+                     ". " + " ".join(record["limitations"]))
+    lines.extend(["", "### Cohorts and research areas", "",
+                  "The first area is primary. Further tags describe overlap. A common topic does not make two results comparable.", ""])
+    table(lines, ["Sample", "Population", "Area tags", "Estimates"], [
+        (sid, sample["population"], ", ".join(sample["areas"]) or "Outcome context only",
+         len(r["estimates_by_sample"].get(sid, []))) for sid, sample in r["samples"].items()])
+    lines.extend(["### Baseline and confounder review", "",
+        "Priority weights reflect provisional collection priorities. Equal weights give each domain one vote. "
+        "Measured and adjusted coverage count only explicit documentation.", ""])
+    groups = {}
+    for row in data["estimates"]:
+        c = row["confounders"]
+        key = (row["sample_id"], row["prior_question"], c["documented_measurement"], c["equal_weight_measurement"],
+               c["documented_adjustment"], c["equal_weight_adjustment"])
+        groups[key] = groups.get(key, 0) + 1
+    table(lines, ["Sample", "Question", "Estimates", "Measured · priority", "Measured · equal",
+                  "Adjusted · priority", "Adjusted · equal"],
+          [(k[0], k[1], count, *(percent(v) for v in k[2:])) for k, count in groups.items()])
+    for q in r["prior"]["questions"]:
+        domains = ", ".join(f"{k.replace('_', ' ')} ({w})" for k, w in q["priorities"].items())
+        lines.append("- **" + q["id"].replace("_", " ") + "** — " + domains + ". " + q["rationale"])
+    lines.append("")
+
+
 def markdown(data):
     summary = data["summary"]
     rows = data["estimates"]
@@ -50,8 +108,8 @@ def markdown(data):
         ("Distinct samples across all questions", summary["distinct_samples"]),
         ("Comparisons with multiple samples", summary["multiple_sample_bodies"]),
         ("Comparisons with measurable setting distance", summary["with_environment_distance"]),
-        ("Arm differences with outcome-specific group sizes", upstream["differences_with_group_sizes"]),
-        ("Arm differences with intervals", upstream["differences_with_intervals"]),
+        ("Arm differences with outcome-specific group sizes", summary.get("outcome_denominator_pairs", upstream["differences_with_group_sizes"])),
+        ("Arm differences with intervals", summary.get("contrasts_with_intervals", upstream["differences_with_intervals"])),
         ("Arm differences with descriptive standardization", upstream["descriptive_standardized_differences"]),
         ("Arm differences with Hedges’ g", upstream["differences_with_hedges_g"]),
         ("Estimates with a measured control on the checklist", summary["measured_control_evidence"]),
@@ -59,6 +117,8 @@ def markdown(data):
         ("Estimates with candidate instrument checks", summary["with_instrument_review"]),
         ("Findings held separately", summary["held_findings"]),
         ("Qualitative reviews", summary["review_packets"]), ("Human reviews", summary["human_reviews"])])
+    if "readiness" in data:
+        review_tables(lines, data)
     lines.extend(["## Metric overlay", "",
         "Read differences as A minus B. Lower values can be favorable for error counts. "
         "Each row is one estimate. Several rows can share the same participants. "
@@ -151,7 +211,8 @@ def calculate(definition, read):
     assets = {a["kind"]: a["path"] for a in definition["assets"]}
     data = runs.parse_json(read(assets["synthesis_input"]))
     facts = runs.parse_json(read(assets["source_support"]))
-    result = build(data, spec["synthesis"], facts)
+    documents = {kind[7:]: runs.parse_json(read(path)) for kind, path in assets.items() if kind.startswith("review_")}
+    result = build(data, spec["synthesis"], facts, documents)
     return result, read(assets["prompts"]).decode() if spec["model"] else None
 
 

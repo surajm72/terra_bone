@@ -2,6 +2,14 @@
 
 Planning checkpoint: December 7, 2026, America/Los_Angeles.
 
+**Current checkpoint, December 21, 2026** — Start with the [end-to-end workflow](../WORKFLOW.md).
+The [reviewed pilot](../examples/readiness/three_source_report.md) adds
+source-verified study counts, 20 provisional identity decisions, a cohort
+register, question-specific priors, weight sensitivity and 11 source-reference
+cases. The [research plan and TODOs](RESEARCH_AREAS.md) cover the four
+research areas, the next corpus and outstanding statistical work. No graph
+has been fitted. Earlier notes below describe prior checkpoints.
+
 December 21, 2026 — [Evidence synthesis and metric definitions](../EVIDENCE_SYNTHESIS.md)
 now follow assessment. The [comparison report](../examples/synthesis/three_source_report.md)
 keeps 21 assignment comparisons, seven descriptive grade differences and two

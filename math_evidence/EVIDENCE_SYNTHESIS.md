@@ -1,5 +1,16 @@
 # Algebra I evidence metrics and synthesis
 
+**Reviewed pilot update.** The [workflow](WORKFLOW.md) and
+[new comparison report](examples/readiness/three_source_report.md) add
+source-verified participant flow, explicit sample relationships, a
+[question-specific prior](taxonomies/algebra_question_prior_v2.json), and
+separate reference and human checks. With readiness enabled, the prior
+supplies the control slots and weights for each question. The base recipe
+maps operational IDs. Both priority-weighted and equal-weight coverage are
+reported. The original equal-weight checkpoint below remains reproducible.
+Independent human validation and the three [statistical TODOs](plans/RESEARCH_AREAS.md#statistical-todos)
+remain open.
+
 [Read the 30 comparisons](examples/synthesis/three_source_report.md) · [Inspect the recipe](run_specs/three_source_synthesis.json) · [Read the review prompt](prompts/synthesis_review_v1.md)
 
 ## What the pilot tells us

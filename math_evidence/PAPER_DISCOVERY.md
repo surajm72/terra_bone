@@ -1,5 +1,11 @@
 # Paper evidence and taxonomy discovery
 
+Use the [v2 statistical prompt](prompts/paper_discovery_v2.md) and
+[recipe](run_specs/three_source_papers_v2.json) for a new extraction after
+checking the page selections. The [workflow](WORKFLOW.md) includes the native
+text scanner, source review, denominator rules and validation steps. The
+reviewed pilot retains the frozen v1 model extraction for comparison.
+
 `papers.py` implements the first paper path: verified PDFs → page packets →
 structured study evidence → candidate taxonomy, mappings, proposals, and review
 reports. It uses OpenAI Responses with a strict JSON schema, the native PDF,

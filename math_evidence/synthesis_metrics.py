@@ -143,7 +143,7 @@ def control_rule(rules, result):
     return matches[0] if matches else None
 
 
-def profile(data, result, finding, contexts, cfg, facts):
+def profile(data, result, finding, contexts, cfg, facts, review=None):
     sid = result.get("study_id")
     study = data["studies"].get(sid, {})
     scope = sid or result["source_id"]
@@ -161,17 +161,28 @@ def profile(data, result, finding, contexts, cfg, facts):
     profiles = [data["coverage"][k] for k in sorted(cov_ids)]
     designs = [data["designs"][k] for k in sorted(design_ids)]
     rule = control_rule(cfg["controls"], result)
+    extra = {}
+    if review:
+        import research_policy
+        q, rule = research_policy.policy_for(review["prior"], result, design, data["variables"], rule)
+        need(scope in contexts, "Missing cohort and context for a result.")
+        sample = review["samples"][ctx["sample_id"]]
+        extra.update(prior_question=q["id"], areas=sample["areas"])
+        if sid:
+            extra["participant_flow"] = review["studies"][sid]
     if rule:
         need(all(not {result["x_id"], result["y_id"]}.intersection(slot["variable_ids"]) for slot in rule["slots"]),
              "An exposure or its outcome cannot be its own control.")
     controls = control_coverage(profiles, rule, design == "randomized", adjustment == "unadjusted")
+    if review:
+        controls.update(research_policy.sensitivity(controls))
     evidence = credibility(study, result, finding, ctx, controls, designs)
     claim = finding["claim_basis"] if finding else None
     key = [result["x_id"], result["y_id"], design, question, claim, study.get("assignment_unit"),
            alternatives, result["measurement"], result.get("estimate", {}).get("unit"),
            sorted({tuple(sorted(p["adjusted_variable_ids"])) for p in profiles})]
     group_id = stable_id("body_", key)
-    return {"id": result["id"], "source_id": result["source_id"], "study_id": sid,
+    return {**extra, "id": result["id"], "source_id": result["source_id"], "study_id": sid,
             "finding_id": result.get("finding_id"), "x_id": result["x_id"], "y_id": result["y_id"],
             "reference": finding["source_finding_id"] if finding else result["segment_id"],
             "design": design, "question": question, "claim_basis": claim,
@@ -204,7 +215,7 @@ def random_effects(estimates):
             "small_study_count_warning": len(estimates) < 10}
 
 
-def body(members, dimensions, approval):
+def body(members, dimensions, approval, links=None):
     first = members[0]
     need(all(all(r[k] == first[k] for k in ("body_id", "design", "question", "x_id", "y_id"))
              for r in members), "Different designs or comparisons must remain separate.")
@@ -212,6 +223,12 @@ def body(members, dimensions, approval):
     studies = {r["study_id"] for r in members if r["study_id"]}
     estimates = [r["result"] for r in members]
     issues = []
+    overlap = None
+    if links is not None:
+        from research_policy import dependence
+        overlap = dependence(members, links)
+        if overlap["unresolved"]:
+            issues.append("sample_overlap_or_independence_unresolved")
     if len(studies) < 2:
         issues.append("fewer_than_two_studies")
     if len(samples) != len(members) or len(studies) != len({r["id"] for r in members if r["study_id"]}):
@@ -230,14 +247,33 @@ def body(members, dimensions, approval):
         need(not issues, "Cannot pool: " + ", ".join(issues))
         need(sorted(approval["estimate_ids"]) == sorted(r["id"] for r in members),
              "Approval must match the full exact body and its sample membership.")
+    environment = diversity([r["context"] for r in members], dimensions)
+    if overlap and overlap["unresolved"]:
+        environment.update(status="overlap_review_required", mean_distance=None, pair_count=0)
     return {"id": first["body_id"], "x_id": first["x_id"], "y_id": first["y_id"],
             "design": first["design"], "question": first["question"], "studies": len(studies),
-            "estimate_ids": [r["id"] for r in members], "review": approval,
-            "environment": diversity([r["context"] for r in members], dimensions),
+            "estimate_ids": [r["id"] for r in members], "review": approval, "dependence": overlap,
+            "environment": environment,
             "blockers": issues, "pooled": random_effects(estimates) if not issues else None}
 
 
-def build(data, cfg, facts):
+def build(data, cfg, facts, documents=None):
+    review, links = None, None
+    if "readiness" in cfg:
+        import research_policy
+        import study_evidence
+        import reference_check
+        from copy import deepcopy
+        need(documents, "Missing frozen review inputs.")
+        data = deepcopy(data)
+        prior = research_policy.validate_prior(documents["prior"], documents["base_graph"])
+        samples, links = research_policy.register(documents["registry"], cfg["contexts"])
+        studies = study_evidence.extract(data, documents["evidence"], documents["packets"])
+        refs = documents["references"]
+        benchmark = reference_check.evaluate(data, refs, studies, documents["evidence"]["source_hashes"])
+        review = {"studies": studies, "prior": prior, "samples": samples, "reference_results": benchmark,
+                  "reviewer": documents["evidence"]["reviewer"], "relationships": documents["registry"]["relationships"],
+                  "area_definitions": documents["registry"]["areas"]}
     findings = {f["id"]: f for f in data["findings"]}
     contexts = {c["scope_id"]: c for c in cfg["contexts"]}
     variables = set(data["variables"])
@@ -249,13 +285,26 @@ def build(data, cfg, facts):
          "A control policy has no matching estimate.")
     need(set(contexts) <= set(data["studies"]) | {a["source_id"] for a in data["row_associations"]},
          "A supplied context has no study or row source.")
-    for ctx in contexts.values():
+    for scope, ctx in list(contexts.items()):
         counts = ctx["counts"]
+        if review and scope in studies:
+            flow = studies[scope]["flow"]
+            entered = flow.get("assigned", flow.get("entered"))
+            if "analyzed" in flow and entered:
+                verified = {"entered": entered, "analyzed": flow["analyzed"]}
+                need(counts is None or counts == verified, "Context and source participant counts conflict.")
+                contexts[scope] = {**ctx, "counts": verified}
+                counts = verified
+            elif counts:
+                need(False, "Unverified context counts cannot replace missing study flow.")
         if counts:
             study = data["studies"].get(ctx["scope_id"], {})
             key = {"randomized": "entered", "analyzed": "analyzed"}.get(study.get("sample_size_kind"))
             need(key and study["sample_size"] == counts[key], "Cohort counts conflict with the reported study count.")
-    estimates = [profile(data, e, findings.get(e.get("finding_id")), contexts, cfg, facts) for e in results]
+    estimates = [profile(data, e, findings.get(e.get("finding_id")), contexts, cfg, facts, review) for e in results]
+    if review:
+        review.update(research_policy.inventory(estimates, documents["registry"]))
+        review["human_results"] = reference_check.human_comparison(documents["human_checks"], studies, estimates)
     grouped, by_pair = defaultdict(list), defaultdict(list)
     for row in estimates:
         grouped[row["body_id"]].append(row)
@@ -272,7 +321,7 @@ def build(data, cfg, facts):
         key = approval["body_id"]
         need(key in grouped and key not in approvals, "Unknown or duplicate review body.")
         approvals[key] = approval
-    bodies = {k: body(rows, cfg["dimensions"], approvals.get(k)) for k, rows in grouped.items()}
+    bodies = {k: body(rows, cfg["dimensions"], approvals.get(k), links) for k, rows in grouped.items()}
     pairs = []
     for pair in data["pairs"]:
         rows = by_pair[pair["x_id"], pair["y_id"]]
@@ -295,7 +344,17 @@ def build(data, cfg, facts):
                "pools": sum(b["pooled"] is not None for b in bodies.values()),
                "with_instrument_review": sum(bool(r["credibility"]["instrument_checks"]) for r in estimates),
                "cross_design_pairs": sum(len(p["designs"]) > 1 for p in pairs)}
+    if review:
+        summary.update(reference_checks_passed=benchmark["passed"], reference_checks=benchmark["total"],
+                       human_checks=review["human_results"]["total"], human_checks_passed=review["human_results"]["passed"],
+                       samples_with_repeated_estimates=review["samples_with_repeated_estimates"],
+                       repeated_arms=len(review["repeated_arms"]),
+                       verified_flow_counts=sum(len(s["evidence"]) for s in studies.values()),
+                       outcome_denominator_pairs=sum(all(arm["outcome_n"] is not None for arm in c["arms"])
+                                                     for c in data["contrasts"]),
+                       contrasts_with_intervals=sum(c["precision"]["confidence_interval"] is not None for c in data["contrasts"]))
     return {"schema_version": 1, "kind": "evidence_synthesis", "assessment_run_id": data["run_id"],
+            **({"readiness": review} if review else {}),
             "taxonomy_version": data["taxonomy_version"], "summary": summary, "input_summary": data["summary"],
             "variables": data["variables"], "studies": data["studies"], "pairs": pairs, "bodies": bodies,
             "coverage": data["coverage"], "dimensions": cfg["dimensions"],

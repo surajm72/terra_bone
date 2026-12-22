@@ -1,0 +1,156 @@
+{
+  "code": {
+    "files": [],
+    "version": "paper-discovery-v1"
+  },
+  "extraction": {
+    "settings": {
+      "keep_outcome_measures_distinct": true,
+      "preserve_missing_and_suppression_codes": true,
+      "preserve_observation_level_and_record_kind": true,
+      "preserve_raw_values": true,
+      "require_source_locators": true,
+      "unresolved_mappings": "flag_for_review"
+    },
+    "version": "paper-evidence-v2"
+  },
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "P005",
+      "P007"
+    ]
+  },
+  "mode": "discovery",
+  "model": {
+    "model_id": "gpt-6.2-sol",
+    "parameters": {
+      "max_output_tokens": 24000,
+      "reasoning_effort": "medium"
+    },
+    "provider": "openai"
+  },
+  "name": "paper-statistics-pilot",
+  "outputs": [
+    {
+      "description": "Physical PDF pages and native text with source hashes.",
+      "name": "paper_packets",
+      "required": true
+    },
+    {
+      "description": "Structured studies, variables, findings, cited statistics and result-level confidence.",
+      "name": "paper_evidence",
+      "required": true
+    },
+    {
+      "description": "Raw API responses with secret-free model, usage and checksum receipts.",
+      "name": "model_responses",
+      "required": true
+    },
+    {
+      "description": "Provisional variables, enumerations, scoped aliases and per-finding evidence support.",
+      "name": "taxonomy_candidate",
+      "required": true
+    },
+    {
+      "description": "Paper constructs and values mapped to candidate taxonomy identifiers.",
+      "name": "source_mappings",
+      "required": true
+    },
+    {
+      "description": "Evidence-linked taxonomy additions and aliases awaiting review.",
+      "name": "change_proposals",
+      "required": true
+    },
+    {
+      "description": "Coverage, findings, confidence explanations and limitations for human review.",
+      "name": "review_report",
+      "required": true
+    }
+  ],
+  "paper_discovery": {
+    "base_taxonomy": {
+      "path": "../taxonomies/empty.json",
+      "sha256": "d8b4a65fde62dcf5ff4e4ca31b3231c98b225ac59d7c35774f485a54a1babcf2",
+      "version": "seed-v1"
+    },
+    "confidence_rubric": "paper-triage-v1",
+    "max_chars": 180000,
+    "max_findings": 16,
+    "max_model_calls": 6,
+    "max_pages": 100,
+    "max_repairs": 2,
+    "sources": {
+      "P005": {
+        "render_pages": [
+          2,
+          5,
+          8,
+          9
+        ],
+        "result_pages": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "P007": {
+        "max_output_tokens": 32000,
+        "render_pages": [
+          10,
+          15,
+          19,
+          23,
+          38,
+          39
+        ],
+        "result_pages": [
+          14,
+          15,
+          23,
+          24,
+          38,
+          39
+        ]
+      }
+    }
+  },
+  "prompts": [
+    {
+      "name": "paper_evidence",
+      "path": "../prompts/paper_discovery_v2.md",
+      "version": "paper-discovery-v2"
+    }
+  ],
+  "sampling": {
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "schema_version": 3,
+  "scope": {
+    "description": "Discover provisional study variables and result-level evidence from two US Algebra I research papers.",
+    "exclusion_criteria": [
+      "Do not treat background citations as current-study evidence.",
+      "Do not attribute bundled intervention effects to independently untested components."
+    ],
+    "inclusion_criteria": [
+      "Reported performance and engagement findings from the current studies, including null findings.",
+      "Retain assigned conditions, measured outcomes, relevant covariates and described components with distinct experimental status."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "taxonomy": null
+}

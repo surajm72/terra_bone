@@ -1,5 +1,12 @@
 # Evidence pipeline run specifications
 
+The [workflow](WORKFLOW.md) covers the complete sequence. Use
+`.venv/bin/python math_evidence/reviewed_pilot.py` for local replay or
+add `--rediscover` to begin with the raw files and original model prompt.
+With the optional v10 readiness inputs, the run freezes the cohort registry,
+base graph, question prior, statistical review, reference cases, human checks
+and verified paper packets alongside the assessment.
+
 Use the [experiment management CLI](MANAGEMENT.md) to list local/stored versions,
 inspect dependencies, preview cleanup, restore and purge selected experiments.
 The commands below handle run execution and integrity tracking.

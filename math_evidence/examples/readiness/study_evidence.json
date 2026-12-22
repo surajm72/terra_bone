@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex (source-checked, provisional)",
+  "source_hashes": {
+    "P005": "5992b2c29c2aa05245b53a2a31aa328d92d4a2b29dbac7c9a00184e18c661c8a",
+    "P007": "92640e3acd42ea9ddce6ee014fd487fe9f393794d3aadfa6422a50a33ec0420b"
+  },
+  "studies": [
+    {
+      "study_id": "study_de5f3aad98aa69fd70d01f6f",
+      "limitations": [
+        "The survey and posttest cover persisters. Rounded grade shares do not identify exact outcome denominators.",
+        "Schools and sections are delivery settings. The lottery assigned individual students."
+      ],
+      "clustering": "not_reported",
+      "facts": [
+        {
+          "field": "assigned",
+          "arm": null,
+          "evidence": {
+            "value": 1224,
+            "page": 5,
+            "quote": "A total of 1,224 first-time freshmen participated"
+          }
+        },
+        {
+          "field": "assigned",
+          "arm": "Online",
+          "evidence": {
+            "value": 613,
+            "page": 5,
+            "quote": "In total, 613 students were"
+          }
+        },
+        {
+          "field": "assigned",
+          "arm": "Face-to-Face",
+          "evidence": {
+            "value": 611,
+            "page": 5,
+            "quote": "611 were assigned to take the face-to-face class."
+          }
+        },
+        {
+          "field": "schools",
+          "arm": null,
+          "evidence": {
+            "value": 17,
+            "page": 5,
+            "quote": "17 CPS high schools"
+          }
+        },
+        {
+          "field": "sections",
+          "arm": null,
+          "evidence": {
+            "value": 76,
+            "page": 5,
+            "quote": "76 sections offered"
+          }
+        }
+      ]
+    },
+    {
+      "study_id": "study_6299d83110a71ce98ae132a9",
+      "limitations": [
+        "Posttest losses by assigned arm are unresolved. The 86 example-based completers include the three example groups."
+      ],
+      "clustering": "not_reported",
+      "facts": [
+        {
+          "field": "entered",
+          "arm": null,
+          "evidence": {
+            "value": 134,
+            "page": 10,
+            "quote": "134 high school students"
+          }
+        },
+        {
+          "field": "schools",
+          "arm": null,
+          "evidence": {
+            "value": 3,
+            "page": 10,
+            "quote": "three high schools"
+          }
+        },
+        {
+          "field": "classrooms",
+          "arm": null,
+          "evidence": {
+            "value": 9,
+            "page": 10,
+            "quote": "nine Algebra 1 classrooms"
+          }
+        },
+        {
+          "field": "lost",
+          "arm": null,
+          "evidence": {
+            "value": 18,
+            "page": 10,
+            "quote": "Eighteen students were excluded from analysis"
+          }
+        },
+        {
+          "field": "analyzed",
+          "arm": null,
+          "evidence": {
+            "value": 116,
+            "page": 10,
+            "quote": "a final sample of 116 students"
+          }
+        },
+        {
+          "field": "analyzed",
+          "arm": "Correct Only",
+          "evidence": {
+            "value": 30,
+            "page": 10,
+            "quote": "30 correct examples only"
+          }
+        },
+        {
+          "field": "analyzed",
+          "arm": "Incorrect Only",
+          "evidence": {
+            "value": 31,
+            "page": 10,
+            "quote": "31 incorrect examples only"
+          }
+        },
+        {
+          "field": "analyzed",
+          "arm": "Combined",
+          "evidence": {
+            "value": 25,
+            "page": 10,
+            "quote": "25 correct and incorrect examples"
+          }
+        },
+        {
+          "field": "analyzed",
+          "arm": "Control",
+          "evidence": {
+            "value": 30,
+            "page": 10,
+            "quote": "and 30 control"
+          }
+        }
+      ]
+    },
+    {
+      "study_id": "study_1f00d9657edef3313013b5f4",
+      "limitations": [
+        "Enrollment on p. 19 and model degrees of freedom on pp. 22–23 do not establish an analyzed N. Retain the discrepancy."
+      ],
+      "clustering": "not_reported",
+      "facts": [
+        {
+          "field": "assigned",
+          "arm": null,
+          "evidence": {
+            "value": 64,
+            "page": 19,
+            "quote": "Sixty-four students participated"
+          }
+        },
+        {
+          "field": "assigned",
+          "arm": "Correct Only",
+          "evidence": {
+            "value": 22,
+            "page": 19,
+            "quote": "correct examples only (N = 22)"
+          }
+        },
+        {
+          "field": "assigned",
+          "arm": "Incorrect Only",
+          "evidence": {
+            "value": 21,
+            "page": 19,
+            "quote": "incorrect examples only (N = 21)"
+          }
+        },
+        {
+          "field": "assigned",
+          "arm": "Combined",
+          "evidence": {
+            "value": 21,
+            "page": 19,
+            "quote": "correct and incorrect examples (N = 21)"
+          }
+        }
+      ]
+    }
+  ],
+  "contrasts": []
+}

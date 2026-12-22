@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "context_annotations": [
+    {
+      "member_id": "member_898a3e6118e88fcb81825f2e",
+      "evidence_refs": [
+        "paper_field_6235eb40e2bfe04302570d70"
+      ],
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "Source field definition and measurement context for end of course algebra posttest score.",
+      "context": {
+        "instrument": {
+          "status": "known",
+          "value": "P005 study algebra assessment, 28 items"
+        },
+        "timing": {
+          "status": "known",
+          "value": "End of summer recovery"
+        },
+        "population": {
+          "status": "known",
+          "value": "Participating persisters"
+        },
+        "aggregation": {
+          "status": "known",
+          "value": "Treatment arm mean"
+        }
+      }
+    },
+    {
+      "member_id": "member_d00223f54c086eda26eab72e",
+      "evidence_refs": [
+        "field_da06d7357b73b57b0fcb4f2f"
+      ],
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "Source field definition and measurement context for mean scale score.",
+      "context": {
+        "timing": {
+          "status": "known",
+          "value": "Spring 2025"
+        }
+      }
+    },
+    {
+      "member_id": "member_a97121766b7683571edd9086",
+      "evidence_refs": [
+        "paper_field_a31c748826646d6ccb170306"
+      ],
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "Source field definition and measurement context for experiment 2 overall pretest score.",
+      "context": {
+        "timing": {
+          "status": "known",
+          "value": "Before instruction"
+        },
+        "population": {
+          "status": "known",
+          "value": "Experiment 2 eighth-grade Algebra I students"
+        }
+      }
+    },
+    {
+      "member_id": "member_482995f302d409f54c305144",
+      "evidence_refs": [
+        "paper_field_2579ba9a72257504431fdb89"
+      ],
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "Source field definition and measurement context for experiment 2 overall posttest score.",
+      "context": {
+        "timing": {
+          "status": "known",
+          "value": "After instruction"
+        },
+        "population": {
+          "status": "known",
+          "value": "Experiment 2 eighth-grade Algebra I students"
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "members": [
+        "member_3b91725ab9a602b6183a09f5",
+        "member_d7d3902d757e7f9563d44660"
+      ],
+      "action": "related",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 E1 uses trained equation structures for isomorphic items and unfamiliar features for transfer. Accuracy is task-specific.",
+      "evidence_refs": [
+        "paper_field_66b27e011935a9aab7626943",
+        "paper_field_89cfa161821126b216539f3e"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_3ee8cb6167a98d9e3cdc10ba",
+        "member_a4f0a370aff91082342f788b"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 2 and 1. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_beb92e1a061896c1c2219f3d",
+        "field_c670eb7e4bd55e65f079cca4"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_3ee8cb6167a98d9e3cdc10ba",
+        "member_a87442f610f36ae57e2a9403"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 2 and 3. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_7ae7b077120429838d5dd1eb",
+        "field_beb92e1a061896c1c2219f3d"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_3ee8cb6167a98d9e3cdc10ba",
+        "member_f0b127629aa227bf849477e3"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 2 and 4. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_beb92e1a061896c1c2219f3d",
+        "field_daad1e94006668289be8e802"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_3ee8cb6167a98d9e3cdc10ba",
+        "member_ff2b06d1f25c1f863ede96f4"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 2 and 5. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_ad54b31b48ed9f9cf234047a",
+        "field_beb92e1a061896c1c2219f3d"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_482995f302d409f54c305144",
+        "member_a97121766b7683571edd9086"
+      ],
+      "action": "related",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 E2 measures the overall score before and after instruction. Keep both occasions to prevent using a posttest as a baseline.",
+      "evidence_refs": [
+        "paper_field_2579ba9a72257504431fdb89",
+        "paper_field_a31c748826646d6ccb170306"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_585f56fbd16dc3d2ac60ea6d",
+        "member_b7f425c72128cc73378bb736"
+      ],
+      "action": "related",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 E1 has a practice-only comparison and replaces eight problems. E2 uses twelve examples and different alternatives.",
+      "evidence_refs": [
+        "paper_field_0b0f04be9df1ae89f44a0ae9",
+        "paper_field_51f722d3da8d76d7de094ee8"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_7ba5a3a277f87ecd8930cc88",
+        "member_dbdea95c27d4c01255113f90"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P005 records subsequent course enrollment separately from earning credit. A student can enroll without receiving credit.",
+      "evidence_refs": [
+        "paper_field_2e94e9307d6e8de5063fd1c9",
+        "paper_field_cc73a46d4063283404f6d78a"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_895faecb3e9ac27cf5640f7b",
+        "member_9697f913370de17d4b74013c"
+      ],
+      "action": "related",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 E1 combines broad concepts and procedural performance. E2 tests targeted feature knowledge and two encoding error counts.",
+      "evidence_refs": [
+        "paper_field_10de67c417bfdbb2dad8315f",
+        "paper_field_9108347d32181bc1efa4903f"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_895faecb3e9ac27cf5640f7b",
+        "member_a882d06889235b31f21ea33c"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 E2 separates feature and encoding measures from equation solving and flexibility. These multivariate tests address different outcomes.",
+      "evidence_refs": [
+        "paper_field_10de67c417bfdbb2dad8315f",
+        "paper_field_5012ee6da6f7946086dd33ce"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_9697f913370de17d4b74013c",
+        "member_a882d06889235b31f21ea33c"
+      ],
+      "action": "related",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 E1 mixes concepts and equation solving. The E2 procedural battery adds flexibility and changes the equation sets.",
+      "evidence_refs": [
+        "paper_field_5012ee6da6f7946086dd33ce",
+        "paper_field_9108347d32181bc1efa4903f"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_a4f0a370aff91082342f788b",
+        "member_a87442f610f36ae57e2a9403"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 1 and 3. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_7ae7b077120429838d5dd1eb",
+        "field_c670eb7e4bd55e65f079cca4"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_a4f0a370aff91082342f788b",
+        "member_f0b127629aa227bf849477e3"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 1 and 4. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_c670eb7e4bd55e65f079cca4",
+        "field_daad1e94006668289be8e802"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_a4f0a370aff91082342f788b",
+        "member_ff2b06d1f25c1f863ede96f4"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 1 and 5. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_ad54b31b48ed9f9cf234047a",
+        "field_c670eb7e4bd55e65f079cca4"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_a87442f610f36ae57e2a9403",
+        "member_f0b127629aa227bf849477e3"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 3 and 4. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_7ae7b077120429838d5dd1eb",
+        "field_daad1e94006668289be8e802"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_a87442f610f36ae57e2a9403",
+        "member_ff2b06d1f25c1f863ede96f4"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 3 and 5. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_7ae7b077120429838d5dd1eb",
+        "field_ad54b31b48ed9f9cf234047a"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_a97121766b7683571edd9086",
+        "member_bb36a2995f0e2bdabc10a19d"
+      ],
+      "action": "related",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 uses a distinct baseline composite in each experiment. E1 does not specify the same scoring rule and E2 includes flexibility.",
+      "evidence_refs": [
+        "paper_field_a31c748826646d6ccb170306",
+        "paper_field_bbde135f04d6bc59553b650d"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_b81d9eb977a64e7830196b87",
+        "member_ba1ab5406a9d0fe089553b3c"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P007 distinguishes errors in conceptual features from other letter or number copying errors. Their classification rules differ.",
+      "evidence_refs": [
+        "paper_field_68a5f579d87c52214ac62650",
+        "paper_field_e972e8da710684643795518c"
+      ],
+      "category_pairs": []
+    },
+    {
+      "members": [
+        "member_f0b127629aa227bf849477e3",
+        "member_ff2b06d1f25c1f863ede96f4"
+      ],
+      "action": "different",
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "D002 reports disjoint achievement levels 4 and 5. The denominator is shared but the numerators differ.",
+      "evidence_refs": [
+        "field_ad54b31b48ed9f9cf234047a",
+        "field_daad1e94006668289be8e802"
+      ],
+      "category_pairs": []
+    },
+    {
+      "action": "related",
+      "members": [
+        "member_898a3e6118e88fcb81825f2e",
+        "member_d00223f54c086eda26eab72e"
+      ],
+      "evidence_refs": [
+        "paper_field_6235eb40e2bfe04302570d70",
+        "field_da06d7357b73b57b0fcb4f2f"
+      ],
+      "category_pairs": [],
+      "reviewer": "Codex (provisional source review)",
+      "rationale": "P005 p. 5 reports a study-specific summer posttest for persisters. D002 is a school mean on the Florida EOC for first-time testers. Scale, timing and unit differ."
+    }
+  ]
+}

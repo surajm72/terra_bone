@@ -1,5 +1,12 @@
 # Reconcile source taxonomies
 
+The [latest provisional review](examples/merging/three_source_review.json)
+covers all 19 original proposals and one additional cross-source comparison.
+The [reviewed recipe](run_specs/three_source_reviewed_merge.json) retains
+50 variables, seven related pairs, 13 distinct pairs and no merges. The
+decisions are by Codex and remain subject to human review. The [workflow](WORKFLOW.md)
+shows how to carry them into the dataset and final report.
+
 Implementation checkpoint: December 7, 2026. This stage comes before expanding
 dataset construction or building statistical and graph tools.
 

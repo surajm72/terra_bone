@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "reviewer": "Project owner (prompted check)",
+      "id": "study_de5f3aad98aa69fd70d01f6f",
+      "field": "Online.assigned",
+      "expected": 613,
+      "evidence": "P005, PDF page 5. The reviewer classified 613 students as assigned to the online course."
+    },
+    {
+      "reviewer": "Project owner (prompted check)",
+      "id": "study_de5f3aad98aa69fd70d01f6f",
+      "field": "Face-to-Face.assigned",
+      "expected": 611,
+      "evidence": "P005, PDF page 5. The reviewer classified 611 students as assigned to the face-to-face course."
+    },
+    {
+      "reviewer": "Project owner (prompted check)",
+      "id": "study_6299d83110a71ce98ae132a9",
+      "field": "analyzed",
+      "expected": 116,
+      "evidence": "P007, Experiment 1, PDF page 10. The reviewer selected 116 as the overall analyzed sample after posttest exclusions."
+    }
+  ]
+}

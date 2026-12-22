@@ -10,8 +10,19 @@ from assess import artifact
 
 def validate_config(spec):
     cfg = spec["synthesis"]
-    runs.object_fields(cfg, ("assessment_run", "dimensions", "contexts", "controls", "reviewed_pools",
-                             "human_reviews", "max_model_calls"), "synthesis")
+    fields = ("assessment_run", "dimensions", "contexts", "controls", "reviewed_pools", "human_reviews", "max_model_calls")
+    if "readiness" in cfg:
+        fields += ("readiness",)
+        section = cfg["readiness"]
+        runs.object_fields(section, ("evidence", "registry", "prior", "base_graph", "references",
+                                     "human_checks", "discoveries"), "readiness")
+        need(isinstance(section["discoveries"], list), "Specify the paper discoveries.")
+        for ref in section["discoveries"]:
+            runs.object_fields(ref, ("path", "fingerprint"), "paper discovery")
+            runs.text_value(ref["path"], "paper discovery path")
+            need(isinstance(ref["fingerprint"], str) and runs.SHA256.fullmatch(ref["fingerprint"]),
+                 "Pin the paper discovery fingerprint.")
+    runs.object_fields(cfg, fields, "synthesis")
     parent = cfg["assessment_run"]
     runs.object_fields(parent, ("path", "fingerprint", "sha256"), "assessment run")
     runs.text_value(parent["path"], "assessment path")
@@ -147,4 +158,33 @@ def freeze_inputs(spec, base, sources, add_asset):
         add_asset("source_support", "facts", asset["sha256"], runs.canonical(facts), ".json")
         add_asset("upstream_lock", lock["run_id"], "1", (directory / "run.lock.json").read_bytes(), ".json")
         add_asset("upstream_state", lock["run_id"], "1", (directory / "state.json").read_bytes(), ".json")
-        return [{"run_id": lock["run_id"], "fingerprint": lock["fingerprint"], "assessment_sha256": parent["sha256"]}]
+        dependencies = [{"run_id": lock["run_id"], "fingerprint": lock["fingerprint"], "assessment_sha256": parent["sha256"]}]
+    if "readiness" in cfg:
+        dependencies.extend(freeze_review(cfg["readiness"], base, sources, data, add_asset))
+    return dependencies
+
+
+def freeze_review(section, base, sources, data, add_asset):
+    from study_evidence import read_discovery
+    hashes = {s["source_id"]: s["sha256"] for s in sources}
+    documents, packets, dependencies = {}, {}, []
+    for name, ref in section.items():
+        if name == "discoveries":
+            continue
+        runs.object_fields(ref, ("path", "sha256"), "review input")
+        runs.text_value(ref["path"], "review path")
+        content = runs.local_file(base, ref["path"]).read_bytes()
+        need(runs.digest_bytes(content) == ref["sha256"], "Review input changed: " + name)
+        documents[name] = runs.parse_json(content)
+        runs.no_credentials(documents[name])
+        add_asset("review_" + name, name, ref["sha256"], content, ".json")
+    need(documents["prior"]["base_graph_sha256"] == section["base_graph"]["sha256"], "Prior graph changed.")
+    for ref in section["discoveries"]:
+        dependency, incoming = read_discovery((base / ref["path"]).resolve(), ref["fingerprint"])
+        dependencies.append(dependency)
+        for sid, packet in incoming.items():
+            need(sid not in packets and hashes.get(sid) == packet["source_sha256"], "Unexpected or duplicate paper source.")
+            packets[sid] = packet
+    need({s["source_id"] for s in data["studies"].values()} <= set(packets), "Missing study paper packet.")
+    add_asset("review_packets", "papers", "1", runs.canonical(packets), ".json")
+    return dependencies

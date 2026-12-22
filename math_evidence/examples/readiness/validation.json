@@ -1,0 +1,619 @@
+{
+  "status": "source_reference_regression_and_prompted_human_checks",
+  "run_id": "synthesis-d3e4be9b449ae2ca1873f2a5",
+  "assessment_run_id": "assessment-f2878da0a323903835747f82",
+  "taxonomy_version": "seeded-d3430135b24ad6f0",
+  "summary": {
+    "bodies": 30,
+    "by_design_and_question": {
+      "observational:unadjusted_association": 2,
+      "randomized:assignment_comparison": 21,
+      "randomized:descriptive_arm_difference": 7
+    },
+    "confirmed_adjustment_evidence": 0,
+    "contrasts_with_intervals": 0,
+    "cross_design_pairs": 0,
+    "distinct_samples": 4,
+    "estimates": 30,
+    "estimates_by_family": {
+      "engagement": 6,
+      "performance": 24
+    },
+    "held_findings": 10,
+    "human_checks": 3,
+    "human_checks_passed": 3,
+    "human_reviews": 0,
+    "indexed_pairs": 53,
+    "measured_control_evidence": 7,
+    "multiple_sample_bodies": 0,
+    "outcome_denominator_pairs": 0,
+    "pairs_with_estimates": 22,
+    "pools": 0,
+    "reference_checks": 11,
+    "reference_checks_passed": 11,
+    "repeated_arms": 9,
+    "review_packets": 24,
+    "samples_with_repeated_estimates": 4,
+    "verified_flow_counts": 18,
+    "with_environment_distance": 0,
+    "with_instrument_review": 0
+  },
+  "source_reference": {
+    "cases": [
+      {
+        "fields": {
+          "attribution_scope": {
+            "expected": "randomized_package",
+            "match": true,
+            "observed": "randomized_package"
+          },
+          "face_to_face_n": {
+            "expected": 611,
+            "match": true,
+            "observed": 611
+          },
+          "independent_mentor_or_content_effect": {
+            "expected": false,
+            "match": true,
+            "observed": false
+          },
+          "online_n": {
+            "expected": 613,
+            "match": true,
+            "observed": 613
+          },
+          "randomized_sample": {
+            "expected": 1224,
+            "match": true,
+            "observed": 1224
+          }
+        },
+        "finding_ids": [],
+        "id": "credit_recovery_randomization",
+        "passed": true,
+        "source_id": "P005"
+      },
+      {
+        "fields": {
+          "direction": {
+            "expected": "no_clear_difference",
+            "match": true,
+            "observed": "no_clear_difference"
+          },
+          "face_to_face_mean": {
+            "expected": 1.66,
+            "match": true,
+            "observed": 1.66
+          },
+          "online_mean": {
+            "expected": 1.64,
+            "match": true,
+            "observed": 1.64
+          },
+          "outcome_id": {
+            "expected": "student_engagement",
+            "match": true,
+            "observed": "student_engagement"
+          },
+          "source_page.P005-engagement": {
+            "expected": [
+              7,
+              8
+            ],
+            "match": true,
+            "observed": [
+              7,
+              8
+            ]
+          },
+          "statistical_conclusion": {
+            "expected": "not_significant",
+            "match": true,
+            "observed": "not_significant"
+          }
+        },
+        "finding_ids": [
+          "finding_327b7d5f8af888973a5de1b0"
+        ],
+        "id": "credit_recovery_engagement_null",
+        "passed": true,
+        "source_id": "P005"
+      },
+      {
+        "fields": {
+          "favored_group": {
+            "expected": "face-to-face",
+            "match": true,
+            "observed": "face-to-face"
+          },
+          "figure_face_to_face_percent": {
+            "expected": 40.2,
+            "match": true,
+            "observed": 40.2
+          },
+          "figure_online_percent": {
+            "expected": 37.5,
+            "match": true,
+            "observed": 37.5
+          },
+          "narrative_rounded_face_to_face_percent": {
+            "expected": 40,
+            "match": true,
+            "observed": 40
+          },
+          "narrative_rounded_online_percent": {
+            "expected": 38,
+            "match": true,
+            "observed": 38
+          },
+          "outcome_id": {
+            "expected": "end_of_course_algebra_posttest_score",
+            "match": true,
+            "observed": "end_of_course_algebra_posttest_score"
+          },
+          "source_page.P005-post": {
+            "expected": [
+              8,
+              9
+            ],
+            "match": true,
+            "observed": [
+              8,
+              9
+            ]
+          },
+          "statistical_conclusion": {
+            "expected": "significant",
+            "match": true,
+            "observed": "significant"
+          }
+        },
+        "finding_ids": [
+          "finding_9c070b5220cbd69825b5ee00"
+        ],
+        "id": "credit_recovery_posttest",
+        "passed": true,
+        "source_id": "P005"
+      },
+      {
+        "fields": {
+          "face_to_face_percent": {
+            "expected": 76,
+            "match": true,
+            "observed": 76
+          },
+          "favored_group": {
+            "expected": "face-to-face",
+            "match": true,
+            "observed": "face-to-face"
+          },
+          "online_percent": {
+            "expected": 66,
+            "match": true,
+            "observed": 66
+          },
+          "outcome_id": {
+            "expected": "summer_algebra_ib_credit_recovery",
+            "match": true,
+            "observed": "summer_algebra_ib_credit_recovery"
+          },
+          "source_page.P005-recovery": {
+            "expected": [
+              9
+            ],
+            "match": true,
+            "observed": [
+              9
+            ]
+          },
+          "statistical_conclusion": {
+            "expected": "significant",
+            "match": true,
+            "observed": "significant"
+          }
+        },
+        "finding_ids": [
+          "finding_090d4b075a4b8ca04608008c"
+        ],
+        "id": "credit_recovery_credit",
+        "passed": true,
+        "source_id": "P005"
+      },
+      {
+        "fields": {
+          "experiment_1_analyzed_n": {
+            "expected": 116,
+            "match": true,
+            "observed": 116
+          },
+          "experiment_1_randomized_n": {
+            "expected": 134,
+            "match": true,
+            "observed": 134
+          },
+          "experiment_2_methods_reported_n": {
+            "expected": 64,
+            "match": true,
+            "observed": 64
+          },
+          "experiment_2_sample_or_df_inconsistency_must_be_flagged": {
+            "expected": true,
+            "match": true,
+            "observed": true
+          },
+          "experiment_count": {
+            "expected": 2,
+            "match": true,
+            "observed": 2
+          }
+        },
+        "finding_ids": [],
+        "id": "worked_examples_distinct_experiments",
+        "passed": true,
+        "source_id": "P007"
+      },
+      {
+        "fields": {
+          "control_percent": {
+            "expected": 58,
+            "match": true,
+            "observed": 58
+          },
+          "experiment": {
+            "expected": 1,
+            "match": true,
+            "observed": 1
+          },
+          "outcome_id": {
+            "expected": "broad_conceptual_knowledge",
+            "match": true,
+            "observed": "broad_conceptual_knowledge"
+          },
+          "p_value": {
+            "expected": 0.05,
+            "match": true,
+            "observed": 0.05
+          },
+          "p_value_operator": {
+            "expected": "<",
+            "match": true,
+            "observed": "<"
+          },
+          "pooled_examples_percent": {
+            "expected": 63,
+            "match": true,
+            "observed": 63
+          },
+          "source_page.E1-F2": {
+            "expected": [
+              15
+            ],
+            "match": true,
+            "observed": [
+              15
+            ]
+          },
+          "statistical_conclusion": {
+            "expected": "significant",
+            "match": true,
+            "observed": "significant"
+          }
+        },
+        "finding_ids": [
+          "finding_bf02ad6e1d81ef093077bc4a"
+        ],
+        "id": "worked_examples_exp1_conceptual",
+        "passed": true,
+        "source_id": "P007"
+      },
+      {
+        "fields": {
+          "control_percent": {
+            "expected": 41,
+            "match": true,
+            "observed": 41
+          },
+          "direction": {
+            "expected": "no_clear_difference",
+            "match": true,
+            "observed": "no_clear_difference"
+          },
+          "experiment": {
+            "expected": 1,
+            "match": true,
+            "observed": 1
+          },
+          "outcome_id": {
+            "expected": "experiment_1_isomorphic_procedural_knowledge",
+            "match": true,
+            "observed": "experiment_1_isomorphic_procedural_knowledge"
+          },
+          "p_value": {
+            "expected": 0.86,
+            "match": true,
+            "observed": 0.86
+          },
+          "p_value_operator": {
+            "expected": "=",
+            "match": true,
+            "observed": "="
+          },
+          "pooled_examples_percent": {
+            "expected": 42,
+            "match": true,
+            "observed": 42
+          },
+          "source_page.E1-F3": {
+            "expected": [
+              15
+            ],
+            "match": true,
+            "observed": [
+              15
+            ]
+          }
+        },
+        "finding_ids": [
+          "finding_3b3f7cbbae6028d8a3ee7599"
+        ],
+        "id": "worked_examples_exp1_isomorphic_null",
+        "passed": true,
+        "source_id": "P007"
+      },
+      {
+        "fields": {
+          "control_percent": {
+            "expected": 16,
+            "match": true,
+            "observed": 16
+          },
+          "established_at_005": {
+            "expected": false,
+            "match": true,
+            "observed": false
+          },
+          "experiment": {
+            "expected": 1,
+            "match": true,
+            "observed": 1
+          },
+          "outcome_id": {
+            "expected": "experiment_1_transfer_procedural_knowledge",
+            "match": true,
+            "observed": "experiment_1_transfer_procedural_knowledge"
+          },
+          "p_value": {
+            "expected": 0.07,
+            "match": true,
+            "observed": 0.07
+          },
+          "p_value_operator": {
+            "expected": "=",
+            "match": true,
+            "observed": "="
+          },
+          "pooled_examples_percent": {
+            "expected": 24,
+            "match": true,
+            "observed": 24
+          },
+          "source_page.E1-F4": {
+            "expected": [
+              15
+            ],
+            "match": true,
+            "observed": [
+              15
+            ]
+          }
+        },
+        "finding_ids": [
+          "finding_e7bfdcddfdcb997debae2cfc"
+        ],
+        "id": "worked_examples_exp1_transfer_trend",
+        "passed": true,
+        "source_id": "P007"
+      },
+      {
+        "fields": {
+          "combined_percent": {
+            "expected": 63,
+            "match": true,
+            "observed": 63
+          },
+          "correct_only_percent": {
+            "expected": 51,
+            "match": true,
+            "observed": 51
+          },
+          "experiment": {
+            "expected": 2,
+            "match": true,
+            "observed": 2
+          },
+          "multiplicity_adjustment": {
+            "expected": "Bonferroni",
+            "match": true,
+            "observed": "Bonferroni"
+          },
+          "omnibus_established_at_005": {
+            "expected": false,
+            "match": true,
+            "observed": false
+          },
+          "omnibus_p_value": {
+            "expected": 0.1,
+            "match": true,
+            "observed": 0.1
+          },
+          "omnibus_p_value_operator": {
+            "expected": "<",
+            "match": true,
+            "observed": "<"
+          },
+          "outcome_id": {
+            "expected": "experiment_2_overall_posttest_score",
+            "match": true,
+            "observed": "experiment_2_overall_posttest_score"
+          },
+          "pairwise_p_value": {
+            "expected": 0.05,
+            "match": true,
+            "observed": 0.05
+          },
+          "source_page.E2-F1": {
+            "expected": [
+              23
+            ],
+            "match": true,
+            "observed": [
+              23
+            ]
+          },
+          "source_page.E2-F2": {
+            "expected": [
+              23
+            ],
+            "match": true,
+            "observed": [
+              23
+            ]
+          }
+        },
+        "finding_ids": [
+          "finding_fcdc4a0bd6e1af56cec0849f",
+          "finding_46735dbcbde0641a01fbb1f5"
+        ],
+        "id": "worked_examples_exp2_overall_pairwise",
+        "passed": true,
+        "source_id": "P007"
+      },
+      {
+        "fields": {
+          "combined_percent": {
+            "expected": 72,
+            "match": true,
+            "observed": 72
+          },
+          "correct_only_percent": {
+            "expected": 53,
+            "match": true,
+            "observed": 53
+          },
+          "experiment": {
+            "expected": 2,
+            "match": true,
+            "observed": 2
+          },
+          "outcome_id": {
+            "expected": "targeted_conceptual_feature_knowledge",
+            "match": true,
+            "observed": "targeted_conceptual_feature_knowledge"
+          },
+          "pairwise_p_value": {
+            "expected": 0.01,
+            "match": true,
+            "observed": 0.01
+          },
+          "pairwise_p_value_operator": {
+            "expected": "<",
+            "match": true,
+            "observed": "<"
+          },
+          "source_page.E2-F5": {
+            "expected": [
+              23
+            ],
+            "match": true,
+            "observed": [
+              23,
+              39
+            ]
+          }
+        },
+        "finding_ids": [
+          "finding_e2a1b90a08836f3256cb7c25"
+        ],
+        "id": "worked_examples_exp2_conceptual",
+        "passed": true,
+        "source_id": "P007"
+      },
+      {
+        "fields": {
+          "direction": {
+            "expected": "no_clear_difference",
+            "match": true,
+            "observed": "no_clear_difference"
+          },
+          "experiment": {
+            "expected": 2,
+            "match": true,
+            "observed": 2
+          },
+          "multivariate_p_value": {
+            "expected": 0.23,
+            "match": true,
+            "observed": 0.23
+          },
+          "outcome_id": {
+            "expected": "experiment_2_procedural_posttest_battery",
+            "match": true,
+            "observed": "experiment_2_procedural_posttest_battery"
+          },
+          "source_page.E2-F11": {
+            "expected": [
+              24
+            ],
+            "match": true,
+            "observed": [
+              24
+            ]
+          }
+        },
+        "finding_ids": [
+          "finding_27ecc3f99678d47175d102d5"
+        ],
+        "id": "worked_examples_exp2_procedural_null",
+        "passed": true,
+        "source_id": "P007"
+      }
+    ],
+    "fields": 77,
+    "matching_fields": 77,
+    "passed": 11,
+    "total": 11
+  },
+  "new_human_checks": {
+    "checks": [
+      {
+        "evidence": "P005, PDF page 5. The reviewer classified 613 students as assigned to the online course.",
+        "expected": 613,
+        "field": "Online.assigned",
+        "id": "study_de5f3aad98aa69fd70d01f6f",
+        "match": true,
+        "observed": 613,
+        "reviewer": "Project owner (prompted check)"
+      },
+      {
+        "evidence": "P005, PDF page 5. The reviewer classified 611 students as assigned to the face-to-face course.",
+        "expected": 611,
+        "field": "Face-to-Face.assigned",
+        "id": "study_de5f3aad98aa69fd70d01f6f",
+        "match": true,
+        "observed": 611,
+        "reviewer": "Project owner (prompted check)"
+      },
+      {
+        "evidence": "P007, Experiment 1, PDF page 10. The reviewer selected 116 as the overall analyzed sample after posttest exclusions.",
+        "expected": 116,
+        "field": "analyzed",
+        "id": "study_6299d83110a71ce98ae132a9",
+        "match": true,
+        "observed": 116,
+        "reviewer": "Project owner (prompted check)"
+      }
+    ],
+    "passed": 3,
+    "total": 3
+  }
+}
