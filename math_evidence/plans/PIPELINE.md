@@ -2,6 +2,15 @@
 
 Planning checkpoint: December 7, 2026, America/Los_Angeles.
 
+December 21, 2026 — [Evidence synthesis and metric definitions](../EVIDENCE_SYNTHESIS.md)
+now follow assessment. The [comparison report](../examples/synthesis/three_source_report.md)
+keeps 21 assignment comparisons, seven descriptive grade differences and two
+unadjusted school associations separate. Setting coverage and distance,
+design checks and weighted control coverage have deterministic calculations
+and qualitative drafts. Twenty-four draft reviews cover 30 estimates. Human
+review is pending. There are no independent replications of an exact comparison
+and no pooled estimates. Earlier implementation notes describe their own stages.
+
 December 21 implementation update: [evidence assessment](../EVIDENCE_ASSESSMENT.md)
 now reads a frozen analysis dataset and indexes X/Y evidence without assigning
 package effects to proposed mechanisms. The [pilot report](../examples/assessment/three_source_report.md)
@@ -208,7 +217,7 @@ are persisted in Postgres. See [run specification usage](../RUNS.md).
 | 4 | Review and finalization | Recorded accept, rename, merge, split, or reject decisions and a finalized taxonomy version. | Context annotations and merge/related/different/defer review files implemented. Splitting and full finalization tooling remain planned. Explicit provisional application preserves review states. |
 | 5 | Application and dataset generation | Values mapped to the fixed taxonomy and analysis datasets with compatible X and Y definitions. | Paper/tabular adapters and concept-enriched application implemented. Analysis views add source/study segments, coverage/design profiles and explicit classroom rollups. |
 | 6 | Database persistence and validation reporting | Relational evidence and taxonomy storage, dataset/run relationships, and coverage and quality reports. | Original and analysis datasets and taxonomy versions use immutable Supabase imports and exact readback verification. |
-| 7 | Statistical analysis and graph generation | Analysis eligibility checks, justified estimates and uncertainty, and graph links backed by specific study results. | Descriptive input preparation implemented. Method selection, eligibility decisions, estimation and fitted graph remain planned. |
+| 7 | Statistical analysis and graph generation | Analysis eligibility checks, justified estimates and uncertainty, and graph links backed by specific study results. | v9 computes estimates and linked precision. v10 adds design checks, review and gated exploratory pooling. Causal estimation and graph fitting remain open. |
 | 8 | Scale and presentation | Expanded source coverage, manual taxonomy refinement, sensitivity checks, and a graph exported for presentation. | Planned after the complete pilot. |
 
 Database design should be informed by the extraction contracts. The first pass
@@ -246,10 +255,11 @@ management CLI, and ran discovery, reconciliation and application. The
 32 paper findings and 1,917 school observations across 45 provisional outcome
 buckets. Raw sources and recovery backups remain intact.
 
-Next: manually review the 19 proposed matches, add supported identity context,
-then define source-specific analysis views and metrics before building the
-causal/evidence graph. Environmental and control-set compatibility remain
-analysis decisions; the combined container does not pool observations.
+The [analysis views](../ANALYSIS_DATASETS.md) and [first metric suite](../EVIDENCE_SYNTHESIS.md)
+are implemented. Next, prioritize taxonomy matches relevant to one target
+comparison, verify source identities and outcome definitions, and find an
+independent replication. Follow the [scale-up checklist](../EVIDENCE_SYNTHESIS.md#before-a-larger-analysis)
+before expanding the corpus or fitting the causal graph.
 
 Experiment iteration tooling: implemented the [management CLI](../MANAGEMENT.md)
 to list local/stored versions, inspect dependencies, preview cleanup, quarantine
@@ -340,9 +350,8 @@ handling before affected records enter a scalar analysis dataset.
 
 The dataset-builder deliverable now consumes a discovery run and pinned
 taxonomy version, stores a queryable dataset, and verifies a round trip from
-the database. Reconciliation and raw-dataset observation exports precede the
-first analysis and graph run. Tabular sources will feed their own compatible
-analysis views using the same versioning and provenance rules.
+the database. Reconciliation, raw-dataset observations, initial analysis and
+the local evidence review are complete for the pilot. The fitted graph remains open.
 
 ### Statistical and causal scope
 

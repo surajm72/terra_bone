@@ -2,6 +2,13 @@
 
 Planning checkpoint: December 7, 2026.
 
+December 21, 2026 — [Assessment](EVIDENCE_ASSESSMENT.md) matches compatible
+arms within a finding. [Synthesis](EVIDENCE_SYNTHESIS.md) separates designs,
+assignment questions, descriptive results, ordered alternatives, outcome
+definitions, observation levels, timing and adjustment. It measures setting
+distance only within an exact comparison. Each of the pilot's 30 comparisons
+has a single sample. A missing distance means that diversity remains unknown.
+
 December 16 update: [analysis preparation](ANALYSIS_DATASETS.md) now preserves the
 original measurements in an analysis dataset with 13,516 outcome cases, 56
 source/study segments, covariate strata and design roles. Eleven segments retain

@@ -8,7 +8,7 @@ from outcome_comparability import bucket_ids
 from storage import EvidenceError
 
 
-RUN_ID = re.compile(r"(?:discovery|application|reconciliation|analysis|assessment)-[a-f0-9]{24}\Z")
+RUN_ID = re.compile(r"(?:discovery|application|reconciliation|analysis|assessment|synthesis)-[a-f0-9]{24}\Z")
 DATASET_ID = re.compile(r"dataset-[a-f0-9]{24}\Z")
 OPERATION_ID = re.compile(r"cleanup-[a-f0-9]{64}\Z")
 
@@ -62,7 +62,7 @@ def scan_local(root):
                    "created_at": state["created_at"], "updated_at": state["updated_at"], "fingerprint": lock["fingerprint"],
                    "source_ids": spec["inputs"]["source_ids"], "path": str(path),
                    "dataset_ids": [], "produced_taxonomies": [],
-                   "upstream_run_ids": sorted({r["run_id"] for key in ("application_inputs", "reconciliation_inputs", "seed_inputs", "analysis_inputs", "assessment_inputs")
+                   "upstream_run_ids": sorted({r["run_id"] for key in ("application_inputs", "reconciliation_inputs", "seed_inputs", "analysis_inputs", "assessment_inputs", "synthesis_inputs")
                                                for r in definition.get(key, [])}),
                    "taxonomy_inputs": sorted({a["sha256"] for a in definition["assets"] if a["kind"] in {"taxonomy", "base_taxonomy", "seed_previous_taxonomy"}}),
                    "raw_source_paths": raw_paths, "problems": []}

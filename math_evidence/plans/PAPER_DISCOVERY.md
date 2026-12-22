@@ -2,6 +2,12 @@
 
 Planning checkpoint: December 3, 2026, America/Los_Angeles.
 
+December 21, 2026 — The [downstream metric review](../EVIDENCE_SYNTHESIS.md)
+retains 28 paper differences from 22 findings. Ten findings have no matching
+arm contrast. The next extraction benchmark should include unmatched tests,
+shared controls, outcome denominators and the distinction between adjusted
+tests and descriptive means.
+
 Status: implemented locally in [the paper executor](../PAPER_DISCOVERY.md),
 with source validation, bounded model extraction, result-level confidence,
 candidate taxonomy construction, review artifacts and retry/replay tests.

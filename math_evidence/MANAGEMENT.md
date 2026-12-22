@@ -2,6 +2,16 @@
 
 Implementation checkpoint: December 7, 2026.
 
+December 21, 2026 — The local inventory follows the chain from
+[`synthesis-*`](EVIDENCE_SYNTHESIS.md) to [`assessment-*`](EVIDENCE_ASSESSMENT.md)
+to `analysis-*`. These last two analytical steps generate local run outputs.
+They do not create new hosted datasets. Retaining a synthesis protects its
+upstream assessment during cleanup. The model cache remains separate.
+
+```sh
+.venv/bin/python math_evidence/manage.py show synthesis-3094f307e4ee6425bfeb77a4 --location local
+```
+
 December 16: the same inventory and cleanup paths now recognize `analysis-*`
 runs and schema-3 [analysis datasets](ANALYSIS_DATASETS.md). Listings include
 outcome-case/segment counts, and local analysis runs retain their parent

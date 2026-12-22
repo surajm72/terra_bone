@@ -156,14 +156,14 @@ def no_credentials(value):
 
 
 def validate_spec(spec):
-    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in range(1, 10):
+    if not isinstance(spec, dict) or type(spec.get("schema_version")) is not int or spec["schema_version"] not in range(1, 11):
         raise RunError("Unsupported run spec schema_version.")
     fields = ("schema_version", "name", "mode", "inputs", "scope", "sampling",
               "extraction", "model", "prompts", "code", "taxonomy", "outputs")
-    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",), 7: ("seed_reconciliation",), 8: ("analysis",), 9: ("assessment",)}[spec["schema_version"]]
+    extra = {1: (), 2: ("discovery",), 3: ("paper_discovery",), 4: ("application",), 5: ("reconciliation",), 6: ("application",), 7: ("seed_reconciliation",), 8: ("analysis",), 9: ("assessment",), 10: ("synthesis",)}[spec["schema_version"]]
     object_fields(spec, fields + extra, "Run spec")
     text_value(spec["name"], "name", identifier=True)
-    modes = {5: "reconciliation", 7: "reconciliation", 8: "analysis", 9: "assessment"}
+    modes = {5: "reconciliation", 7: "reconciliation", 8: "analysis", 9: "assessment", 10: "synthesis"}
     required = modes.get(spec["schema_version"])
     if spec["mode"] not in ((required,) if required else ("discovery", "application")):
         raise RunError("Run mode does not match the schema version.")
@@ -225,7 +225,7 @@ def validate_spec(spec):
     object_fields(spec["code"], ("version", "files"), "code")
     text_value(spec["code"]["version"], "code.version")
     strings(spec["code"]["files"], "code.files", nonempty=False)
-    if spec["mode"] in ("discovery", "reconciliation", "analysis", "assessment"):
+    if spec["mode"] in ("discovery", "reconciliation", "analysis", "assessment", "synthesis"):
         if spec["taxonomy"] is not None:
             raise RunError("A discovery run must have taxonomy: null.")
     else:
@@ -269,6 +269,9 @@ def validate_spec(spec):
     if spec["schema_version"] == 9:
         from assessment_model import validate_config
         validate_config(spec)
+    if spec["schema_version"] == 10:
+        from synthesis_config import validate_config
+        validate_config(spec)
     no_credentials(spec)
     return spec
 
@@ -291,7 +294,7 @@ def contained_file(base, reference):
 
 
 def readiness(spec):
-    if spec["schema_version"] in (2, 4, 5, 6, 7, 8, 9):
+    if spec["schema_version"] in (2, 4, 5, 6, 7, 8, 9, 10):
         return []
     issues = []
     if spec["model"] is None:
@@ -388,6 +391,11 @@ def prepare(spec_path):
             "taxonomy.py", "taxonomy_merge.py", "seed_reconciliation.py", "seed_domains.py", "evidence_confidence.py"))
     if spec["schema_version"] == 9:
         code_paths.extend(ROOT / name for name in ("assess.py", "assessment_model.py", "assessment_metrics.py"))
+    if spec["schema_version"] == 10:
+        code_paths.extend(ROOT / name for name in ("synthesis.py", "synthesis_config.py", "synthesis_metrics.py",
+            "synthesis_review.py", "assessment_metrics.py", "assessment_model.py", "assess.py", "analysis_config.py",
+            "taxonomy.py", "paper_api.py", "paper_records.py", "paper_reader.py", "evidence_confidence.py",
+            "outcome_comparability.py"))
     for reference in spec["code"]["files"]:
         path = local_file(base, reference)
         if path not in code_paths:
@@ -506,6 +514,9 @@ def prepare(spec_path):
     if spec["schema_version"] == 9:
         from analysis_config import freeze_inputs
         definition["assessment_inputs"] = freeze_inputs(spec, base, sources, add_asset)
+    if spec["schema_version"] == 10:
+        from synthesis_config import freeze_inputs
+        definition["synthesis_inputs"] = freeze_inputs(spec, base, sources, add_asset)
     fingerprint = digest_bytes(canonical(definition))
     lock = {"schema_version": SCHEMA_VERSION, "run_id": spec["mode"] + "-" + fingerprint[:24],
             "fingerprint": fingerprint, "definition": definition}

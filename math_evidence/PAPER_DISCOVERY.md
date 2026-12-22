@@ -5,6 +5,13 @@ structured study evidence → candidate taxonomy, mappings, proposals, and revie
 reports. It uses OpenAI Responses with a strict JSON schema, the native PDF,
 and text labeled with physical PDF page numbers.
 
+Keep extraction quality separate from the downstream [design and confounding
+checks](EVIDENCE_SYNTHESIS.md). A faithfully transcribed result can still have
+selection bias. For future batches capture who entered and completed each arm,
+which test each adjustment applies to, which groups share students, and the
+precision of the specific contrast. The [metric report](examples/synthesis/three_source_report.md)
+shows these limits for P005 and P007.
+
 After extraction and [source reconciliation](MERGING.md), the
 [seed discovery stage](SEED_DISCOVERY.md) now proposes links to the starting
 concept catalog and value domains, applies explicit review decisions and saves
@@ -25,9 +32,10 @@ Streaming, a bounded per-paper output allowance and citation-only repair now
 handle the cases found in this pilot. API receipts and rejected responses are
 retained alongside the accepted evidence for review.
 
-Inspect the [run receipt](runs/paper_pilot_result.json) for the registered
-artifact paths. The readable review and candidate taxonomy are under that run's
-`outputs/` directory. The
+The three-source rebuild uses `discovery-2524dda58e22def8a7ad6762`.
+Its local receipt `runs/three_source_papers_result.json` lists the registered
+artifact paths. The readable review and candidate taxonomy are under that
+run's `outputs/` directory. The
 [reference cases](examples/papers/pilot_reference_checks.json) are source-reviewed
 evaluation material; they were not provided to the model as extraction input.
 

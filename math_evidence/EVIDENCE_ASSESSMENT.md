@@ -2,6 +2,9 @@
 
 [Read the pilot report](examples/assessment/three_source_report.md) · [Inspect the recipe](run_specs/three_source_assessment.json)
 
+For the complete metric suite see the [v10 guide](EVIDENCE_SYNTHESIS.md)
+and [combined comparison report](examples/synthesis/three_source_report.md).
+
 This local **v9** stage reads a completed [analysis dataset](ANALYSIS_DATASETS.md).
 It answers “what evidence do we have for X → Y?” without treating every mention
 of X as a test of X. A variable can be an assignment in one study, a component
@@ -98,14 +101,12 @@ prepare any explicit choices. Run the revised recipe as a new version.
   positive reporting increment and rationale. The first pass excludes derived
   classroom rows to avoid counting their source rows again.
 
-## What remains open
+## From assessment to synthesis
 
-We need to choose a target population and weighting for diversity, a
-design-specific bias rubric for causal credibility, and a justified control
-set per question. Repeated results within a study are not replications.
-The index groups exact contrasts for review; it does not synthesize even
-matching records. Before estimating a pooled effect or heterogeneity (τ² or
-I²), review the measurement, estimand, adjustment, population, sampling
-uncertainty and dependence of each estimate. [Cochrane’s synthesis guidance](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)
-describes the limitations of heterogeneity estimates with few studies.
-No mediation or instrumental-variable effects are estimated.
+The v9 index preserves original statistics and within-finding matches.
+The [v10 stage](EVIDENCE_SYNTHESIS.md) adds provisional setting dimensions,
+design checks, weighted control coverage and qualitative reviews. It also
+distinguishes descriptive arm summaries from assignment comparisons using
+the original claim basis. Read the v10 top-level question for this distinction.
+Ten findings in the pilot lack matched arm differences. They remain available
+in the review report and the v9 index. No pilot estimates were pooled.

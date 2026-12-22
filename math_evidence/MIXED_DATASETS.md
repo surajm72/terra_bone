@@ -2,6 +2,12 @@
 
 Implementation checkpoint: December 7, 2026.
 
+December 21, 2026 — The [metric report](examples/synthesis/three_source_report.md)
+follows this pilot through v8 analysis, v9 assessment and [v10 synthesis](EVIDENCE_SYNTHESIS.md).
+The 28 paper differences and two school associations are calculated summaries.
+The two school results use the same 1,723 schools. Counting them twice would
+overstate the amount of independent evidence.
+
 December 16: the concept-enriched application version is
 `dataset-1154b24b7e41edd435d16582`. Its [analysis view](ANALYSIS_DATASETS.md),
 `dataset-3d5a0c33aade20803b682e15`, adds comparison segments, coverage/design

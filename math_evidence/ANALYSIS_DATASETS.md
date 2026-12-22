@@ -10,6 +10,10 @@ calls and computes no causal effects.
 
 The next stage, [evidence assessment](EVIDENCE_ASSESSMENT.md), reads this
 completed analysis to calculate descriptive comparisons and index evidence by X/Y.
+The [v10 metric guide](EVIDENCE_SYNTHESIS.md) explains how those estimates
+use assignment roles, candidate instruments, coverage profiles and study
+identifiers. Keep independent sample IDs, each outcome denominator and
+cluster information when preparing additional inputs.
 
 ## Run the existing pilot
 

@@ -54,6 +54,17 @@ review report. The input dataset and comparison choices are frozen with the run.
 .venv/bin/python math_evidence/assess.py run math_evidence/run_specs/three_source_assessment.json
 ```
 
+Version 10 adds [evidence synthesis and the metric guide](EVIDENCE_SYNTHESIS.md).
+It pins the completed v9 run and assessment artifact, freezes comparison policies
+and adds a metric report, queryable estimates and review notes. The preflight
+checks review capacity without contacting the model. The pilot recipe uses
+OpenAI for draft notes during execution. An offline option is documented in the guide.
+
+```sh
+.venv/bin/python math_evidence/synthesis.py preflight math_evidence/run_specs/three_source_synthesis.json
+.venv/bin/python math_evidence/synthesis.py run math_evidence/run_specs/three_source_synthesis.json
+```
+
 ## Reconcile source taxonomies
 
 Run-specification version 5 freezes completed v2/v3 discoveries and explicit

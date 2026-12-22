@@ -2,6 +2,12 @@
 
 Planning checkpoint: December 3, 2026, America/Los_Angeles.
 
+December 21, 2026 — [Review the metric requirements](../EVIDENCE_SYNTHESIS.md#before-a-larger-analysis)
+before expanding extraction. Preserve assignment, receipt, the population
+actually analyzed, arm-specific Ns, contrast uncertainty, clustering, baseline
+timing and which adjusted test each covariate belongs to. Record shared sample
+identities across reports and site-specific results where available.
+
 Status: dataset field profiling and deterministic sampling are implemented in
 the [dataset discovery pipeline](../DISCOVERY.md). The
 [paper executor](../PAPER_DISCOVERY.md) now implements PDF reading, structured
@@ -9,7 +15,7 @@ evidence, OpenAI integration, source checks and finding-level confidence. Both
 real pilot PDFs completed model extraction and source validation, producing 3
 study records and 32 findings with candidate taxonomy definitions. Eleven
 representative source checks and completed replay passed. Typed row-observation
-exports from raw tabular sources remain planned. The
+exports from raw tabular sources are available in the [mixed dataset](../MIXED_DATASETS.md). The
 [application layer](../APPLICATION.md) now generates and stores a versioned
 paper-evidence dataset with X/Y role links and unchanged reported statistics. The broader
 [pilot spec](../run_specs/pilot_discovery.json) supplies the selected inputs and

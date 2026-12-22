@@ -1,0 +1,254 @@
+{
+  "schema_version": 10,
+  "name": "three-source-synthesis",
+  "mode": "synthesis",
+  "inputs": {
+    "data_root": "..",
+    "manifest": "../batches/001/manifest.json",
+    "source_ids": [
+      "D002",
+      "P005",
+      "P007"
+    ]
+  },
+  "scope": {
+    "description": "Review design-specific Algebra I evidence with provisional setting and control policies.",
+    "inclusion_criteria": [
+      "Retain separate assignment comparisons, descriptive arm results and school associations."
+    ],
+    "exclusion_criteria": [
+      "No automatic pooling, IV estimation or certification of causal effects."
+    ],
+    "outcome_families": [
+      "performance",
+      "engagement"
+    ]
+  },
+  "sampling": {
+    "D002": {
+      "method": "all",
+      "partition": null
+    },
+    "P005": {
+      "method": "all",
+      "partition": null
+    },
+    "P007": {
+      "method": "all",
+      "partition": null
+    }
+  },
+  "extraction": {
+    "version": "evidence-synthesis-v1",
+    "settings": {
+      "policy": "separate_designs"
+    }
+  },
+  "model": {
+    "provider": "openai",
+    "model_id": "gpt-6.2-sol",
+    "parameters": {
+      "max_output_tokens": 11000,
+      "reasoning_effort": "low"
+    }
+  },
+  "prompts": [
+    {
+      "name": "synthesis_review",
+      "version": "1",
+      "path": "../prompts/synthesis_review_v1.md"
+    }
+  ],
+  "code": {
+    "files": [],
+    "version": "evidence-synthesis-v1"
+  },
+  "taxonomy": null,
+  "outputs": [
+    {
+      "name": "synthesis",
+      "required": true,
+      "description": "Separate estimates, diagnostic metrics and pooling decisions."
+    },
+    {
+      "name": "qualitative_reviews",
+      "required": true,
+      "description": "Grounded review drafts and optional human assessments."
+    },
+    {
+      "name": "review_report",
+      "required": true,
+      "description": "Human-readable metric overlay."
+    }
+  ],
+  "synthesis": {
+    "assessment_run": {
+      "path": "../runs/assessment-44f3aa3ac42603d056322d69",
+      "fingerprint": "44f3aa3ac42603d056322d69c1017dde338933e7dfe261ce0d71a9d1c3849c63",
+      "sha256": "a924be44a27aa9ebe500dd036427f8f01bbabf1a1bb4e84eff5e8ada47efb889"
+    },
+    "dimensions": [
+      {
+        "id": "course",
+        "kind": "categorical",
+        "domain": [
+          "credit_recovery",
+          "regular",
+          "statewide_assessment"
+        ],
+        "weight": 1
+      },
+      {
+        "id": "setting",
+        "kind": "categorical",
+        "domain": [
+          "urban",
+          "suburban",
+          "rural",
+          "town"
+        ],
+        "weight": 1
+      },
+      {
+        "id": "grade",
+        "kind": "numeric",
+        "domain": [
+          6,
+          12
+        ],
+        "weight": 1
+      },
+      {
+        "id": "baseline_achievement_percent",
+        "kind": "numeric",
+        "domain": [
+          0,
+          100
+        ],
+        "weight": 1
+      },
+      {
+        "id": "economic_disadvantage_percent",
+        "kind": "numeric",
+        "domain": [
+          0,
+          100
+        ],
+        "weight": 1
+      }
+    ],
+    "contexts": [
+      {
+        "scope_id": "study_de5f3aad98aa69fd70d01f6f",
+        "sample_id": "P005-back-on-track",
+        "values": {
+          "course": "credit_recovery",
+          "grade": 9,
+          "setting": "urban"
+        },
+        "sites": 17,
+        "counts": null,
+        "district_id": null,
+        "evidence": "P005 pp. 2, 4–5; study population. Summer credit recovery after ninth grade in Chicago. Urban is a provisional city-level description. No site-specific estimates."
+      },
+      {
+        "scope_id": "study_6299d83110a71ce98ae132a9",
+        "sample_id": "P007-E1",
+        "values": {
+          "course": "regular"
+        },
+        "sites": 3,
+        "counts": {
+          "entered": 134,
+          "analyzed": 116
+        },
+        "district_id": null,
+        "evidence": "P007 p. 10: nine Algebra I classrooms in three US high schools. 18 of 134 did not complete the posttest; 116 analyzed. This is a study count, not an outcome denominator."
+      },
+      {
+        "scope_id": "study_1f00d9657edef3313013b5f4",
+        "sample_id": "P007-E2",
+        "values": {
+          "course": "regular",
+          "grade": 8,
+          "setting": "suburban"
+        },
+        "sites": 1,
+        "counts": null,
+        "district_id": null,
+        "evidence": "P007 pp. 18–19: eighth-grade Algebra I in a suburban Midwestern US school. 64 participated; the analyzed count remains unresolved."
+      },
+      {
+        "scope_id": "D002",
+        "sample_id": "FL-2025-first-time",
+        "values": {
+          "course": "statewide_assessment"
+        },
+        "sites": null,
+        "counts": null,
+        "district_id": "var_6ce692e4f567436eb178e255",
+        "evidence": "D002 Spring 2025 Florida B.E.S.T. Algebra I EOC. One set of school summaries of first-time test takers; district code is a grouping label, not a demographic profile."
+      }
+    ],
+    "max_model_calls": 2,
+    "reviewed_pools": [],
+    "human_reviews": [],
+    "controls": [
+      {
+        "x_ids": [
+          "var_cbcd2197628b2a6f7e275b7d",
+          "var_19e4920b989dfe78bb3986c0",
+          "var_32200f6ca972d754d23b3877"
+        ],
+        "y_ids": [],
+        "rationale": "Proposed equal-weight baseline diagnostics for assignment comparisons. Linked pretest composites count as measured, but their use in an adjusted test does not establish adjustment of a descriptive arm mean.",
+        "slots": [
+          {
+            "id": "baseline_achievement",
+            "weight": 1,
+            "variable_ids": [
+              "var_fc993ce308425d9f6af7c2cf",
+              "var_519060fcb47cf14ca4eb4c42",
+              "var_41d2fdb027bd458f4d21ad6e",
+              "var_0e4c2e8f59529a4d1d76b3e3"
+            ]
+          },
+          {
+            "id": "baseline_engagement",
+            "weight": 1,
+            "variable_ids": []
+          }
+        ]
+      },
+      {
+        "x_ids": [
+          "var_655354410c033c40545e4180"
+        ],
+        "y_ids": [],
+        "rationale": "Proposed school-level common causes of cohort size and results. Candidate domains only; these data cannot establish causal sufficiency.",
+        "slots": [
+          {
+            "id": "prior_achievement_mix",
+            "weight": 1,
+            "variable_ids": []
+          },
+          {
+            "id": "grade_and_course_selection",
+            "weight": 1,
+            "variable_ids": []
+          },
+          {
+            "id": "socioeconomic_composition",
+            "weight": 1,
+            "variable_ids": []
+          },
+          {
+            "id": "school_resources",
+            "weight": 1,
+            "variable_ids": []
+          }
+        ]
+      }
+    ]
+  }
+}
